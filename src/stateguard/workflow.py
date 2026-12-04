@@ -75,6 +75,7 @@ class AttemptTrace:
     execution_blocked: str | None = None
     fault_consumed: bool = False
     affected_stages: list[str] = field(default_factory=list)
+    tool_retry_events: list[dict[str, Any]] = field(default_factory=list)
 
 
 class DeterministicAgentBackend:
@@ -521,7 +522,8 @@ class WorkflowRunner:
                 self.trace.execution_blocked = f"version conflict on {key}"
                 return
             try:
-                action, event = store.update(
+                action, event = self._commit_action(
+                    store,
                     run_id=self.attempt_id, key=key, value=write["value"],
                     expected_version=expected, actor="executor",
                     action_id=action_id, parent_result_ids=(plan.result_id,),
@@ -531,6 +533,10 @@ class WorkflowRunner:
                 return
             self.trace.actions.append(asdict(action))
             self.trace.events.append(asdict(event))
+
+    def _commit_action(self, store: StateStore, **request: Any):
+        """Tool boundary used by the DAG lost-ack experiment."""
+        return store.update(**request)
 
     def _apply_external_updates(self, store: StateStore) -> None:
         if self._external_applied:

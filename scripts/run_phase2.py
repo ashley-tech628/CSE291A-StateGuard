@@ -25,7 +25,7 @@ from stateguard.phase2 import check_deterministic_oracle, comparison, load_suite
 from stateguard.workloads import find_task
 
 MARKER = ".stateguard-phase2-generated"
-EXTRA_FIELDS = ("scenario_id", "cohort", "topology", "external_update_preserved", "oracle_passed", "oracle_errors")
+EXTRA_FIELDS = ("scenario_id", "cohort", "topology", "tool_fault", "external_update_preserved", "oracle_passed", "oracle_errors")
 
 
 def output_root(path: Path) -> Path:
@@ -185,6 +185,7 @@ def main() -> int:
              "task_id": scenario.task_id,
              "case_id": scenario.case_id,
              "topology": scenario.topology,
+             "tool_fault": scenario.tool_fault,
              "external_updates": [asdict(u) for u in scenario.external_updates],
              "oracle": scenario.oracle}
             for scenario in scenarios
@@ -211,6 +212,7 @@ def main() -> int:
                         policy=policy, seed=seed, workdir=workdir,
                         model_adapter=adapter, external_updates=scenario.external_updates,
                         topology=scenario.topology,
+                        tool_fault=scenario.tool_fault,
                     )
                     write_paired_artifacts(pair, workdir)
                     row = paired_row(pair)
@@ -223,6 +225,7 @@ def main() -> int:
                         "scenario_id": scenario.scenario_id,
                         "cohort": scenario.cohort,
                         "topology": scenario.topology or "legacy",
+                        "tool_fault": scenario.tool_fault or "none",
                         "external_update_preserved": preserved,
                         "oracle_passed": "" if adapter else not oracle_errors,
                         "oracle_errors": " | ".join(oracle_errors),

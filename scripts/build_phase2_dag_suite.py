@@ -140,6 +140,32 @@ def build_planner_extension() -> dict:
             "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios}
 
 
+def build_tool_extension() -> dict:
+    """Cross an upstream error with an executor ACK loss after commit."""
+    scenarios = []
+    for topology in TOPOLOGIES:
+        for family in ("deploy", "repair"):
+            for condition in ("none", "unrelated"):
+                updates = ([{"key": "deploy.change_ticket", "value": "TKT-1",
+                             "actor": "admin"}]
+                           if condition == "unrelated" else [])
+                recomputed, reused = expected_replay(topology, "config", False)
+                scenarios.append({
+                    "id": f"dag-{topology.replace('_', '-')}-{family}-{condition}-lost-ack",
+                    "cohort": "primary", "topology": topology,
+                    "tool_fault": "lost_ack_after_commit",
+                    "task_id": f"graph-{family}-01",
+                    "case_id": "incorrect-db-port-3306",
+                    "external_updates": updates,
+                    "oracle": {"status": "complete", "recomputed": recomputed,
+                               "reused": reused,
+                               "preserved": {item["key"]: item["value"] for item in updates}},
+                })
+    return {"suite_version": "phase2-dag-tool-retry-v1",
+            "event_boundary": "after_initial_execution_or_block_before_recovery",
+            "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios}
+
+
 if __name__ == "__main__":
     target = Path("workloads/phase2_dag_pilot.json")
     target.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
@@ -151,3 +177,7 @@ if __name__ == "__main__":
     planner_target.write_text(json.dumps(build_planner_extension(), indent=2) + "\n",
                               encoding="utf-8")
     print(f"Wrote {planner_target}: {len(build_planner_extension()['scenarios'])} scenarios")
+    tool_target = Path("workloads/phase2_dag_tool_retry.json")
+    tool_target.write_text(json.dumps(build_tool_extension(), indent=2) + "\n",
+                           encoding="utf-8")
+    print(f"Wrote {tool_target}: {len(build_tool_extension()['scenarios'])} scenarios")

@@ -25,6 +25,7 @@ causal state-condition effect from pooled results alone.
 | `workloads/phase2_dag_pilot.json` | 18 | 1 | 5 | 90 |
 | `workloads/phase2_dag_main.json` | 72 | 3 | 5 | 1,080 |
 | `workloads/phase2_dag_planner.json` | 12 | 3 | 5 | 180 |
+| `workloads/phase2_dag_tool_retry.json` | 12 | 3 | 5 | 180 |
 
 The main suite crosses topology (3), task family (2), state condition (4),
 and injected root (3). Conditions are no update, unrelated administrative
@@ -48,6 +49,13 @@ descendant must be recomputed, plus nodes with stale state reads; other nodes
 must be reused. The checker separately grades final state, permitted writes,
 external-event preservation, and action provenance. Simulated tokens in
 deterministic tests are **not** API usage.
+
+The tool-retry suite injects an ACK loss after the first SQLite write commits
+in the faulty attempt. The executor retries with the same action ID; the
+action ledger must return the original event sequence and the trace must
+contain exactly one committed event for that action. This reaches the whole
+DAG workflow, including model stages when run with `--llm`. It does not
+establish exactly-once semantics for remote APIs.
 
 ## Local preflight
 
@@ -100,7 +108,8 @@ and policy order, **not** model sampling.
 ## Current boundary
 
 The DAG uses controlled SQLite effects. It does not claim rollback of remote
-services. Lost acknowledgment/action-ID and irreversible-effect checks remain
-separate controlled experiments; end-to-end LLM tool-failure integration and
-parallel branch scheduling are later extensions. The main suite should not be
-described as having tested those behaviors yet.
+services. The lost-ACK extension has passed deterministic end-to-end tests,
+but no real-LLM run of that extension has been recorded yet. Irreversible
+effects remain a separate controlled experiment. Parallel branch scheduling
+is not implemented. The main suite should not be described as having tested
+those behaviors.

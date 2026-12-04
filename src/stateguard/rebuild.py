@@ -93,6 +93,7 @@ def rebuild_pair(payload: dict[str, Any]) -> PairedResult:
         fault=fault,
         comparison=compare(clean, fault, case),
         topology=payload.get("topology"),
+        tool_fault=payload.get("tool_fault"),
     )
 
 

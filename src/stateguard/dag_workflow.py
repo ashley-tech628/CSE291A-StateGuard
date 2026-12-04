@@ -54,12 +54,17 @@ def _valid_node(name: str, content: Any) -> bool:
 class DAGWorkflowRunner(WorkflowRunner):
     """Run one real dependency graph using the existing SQLite tool layer."""
 
-    def __init__(self, *, topology: str, **kwargs: Any) -> None:
+    def __init__(self, *, topology: str, tool_fault: str | None = None,
+                 **kwargs: Any) -> None:
         if topology not in TOPOLOGIES:
             raise ValueError(f"unsupported topology: {topology}")
+        if tool_fault not in (None, "lost_ack_after_commit"):
+            raise ValueError(f"unsupported tool fault: {tool_fault}")
         model_adapter = kwargs.get("model_adapter")
         super().__init__(**kwargs)
         self.topology = topology
+        self.tool_fault = tool_fault
+        self._tool_fault_fired = False
         self.models["review"] = model_adapter
         self.backend.COSTS = {**DeterministicAgentBackend.COSTS, "review": 55}
 
@@ -73,6 +78,25 @@ class DAGWorkflowRunner(WorkflowRunner):
         state = super()._snapshot(store)
         state["deploy.change_ticket"] = store.read("deploy.change_ticket").value
         return state
+
+    def _commit_action(self, store: StateStore, **request: Any):
+        if self.tool_fault != "lost_ack_after_commit" or self._tool_fault_fired:
+            return super()._commit_action(store, **request)
+        # The first call commits, but its acknowledgement never reaches the
+        # executor. Retrying the same action ID must retrieve that one event.
+        first_action, first_event = super()._commit_action(store, **request)
+        self._tool_fault_fired = True
+        second_action, second_event = super()._commit_action(store, **request)
+        if (first_action.action_id != second_action.action_id
+                or first_event.sequence != second_event.sequence):
+            raise AssertionError("lost-ACK retry duplicated a committed tool effect")
+        self.trace.tool_retry_events.append({
+            "action_id": first_action.action_id,
+            "effect_committed_before_ack_loss": True,
+            "retry_returned_existing_event": True,
+            "event_sequence": first_event.sequence,
+        })
+        return second_action, second_event
 
     def _node(self, name: str, parents: dict[str, AgentResult],
               store: StateStore) -> AgentResult:

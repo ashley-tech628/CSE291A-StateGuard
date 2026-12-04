@@ -201,7 +201,10 @@ def run_attempt(
     model_adapter: Any = None,
     external_updates: tuple[ExternalUpdate, ...] | None = None,
     topology: str | None = None,
+    tool_fault: str | None = None,
 ) -> RunOutcome:
+    if tool_fault is not None and topology is None:
+        raise ValueError("tool faults require an executable DAG")
     runner_type = InjectedDAGRunner if topology is not None else InjectedWorkflowRunner
     runner = runner_type(
         schedule=schedule,
@@ -213,6 +216,7 @@ def run_attempt(
         model_adapter=model_adapter,
         external_updates=external_updates,
         **({"topology": topology} if topology is not None else {}),
+        **({"tool_fault": tool_fault} if topology is not None else {}),
     )
     trace = runner.run()
     return RunOutcome(
@@ -237,11 +241,13 @@ class PairedResult:
     fault: RunOutcome
     comparison: dict[str, Any]
     topology: str | None = None
+    tool_fault: str | None = None
 
     @property
     def pair_id(self) -> str:
         graph = f"__{self.topology}" if self.topology is not None else ""
-        return f"{self.task.task_id}__{self.case.case_id}__{self.policy}__seed-{self.seed}{graph}"
+        tool = f"__{self.tool_fault}" if self.tool_fault is not None else ""
+        return f"{self.task.task_id}__{self.case.case_id}__{self.policy}__seed-{self.seed}{graph}{tool}"
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -251,6 +257,7 @@ class PairedResult:
             "policy": self.policy,
             "seed": self.seed,
             "topology": self.topology,
+            "tool_fault": self.tool_fault,
             "comparison": self.comparison,
             "clean": self.clean.as_dict(),
             "fault": self.fault.as_dict(),
@@ -319,6 +326,7 @@ def run_paired(
     model_adapter: Any = None,
     external_updates: tuple[ExternalUpdate, ...] | None = None,
     topology: str | None = None,
+    tool_fault: str | None = None,
 ) -> PairedResult:
     """Run the same workload clean and faulty, and report what differed."""
     workdir.mkdir(parents=True, exist_ok=True)
@@ -334,6 +342,7 @@ def run_paired(
         model_adapter=model_adapter,
         external_updates=external_updates,
         topology=topology,
+        tool_fault=None,
     )
     fault = run_attempt(
         task=task,
@@ -346,6 +355,7 @@ def run_paired(
         model_adapter=model_adapter,
         external_updates=external_updates,
         topology=topology,
+        tool_fault=tool_fault,
     )
     if policy == "full_restart":
         if topology is None:
@@ -367,6 +377,7 @@ def run_paired(
             attempt_id=f"{base}-fault-restart", label="fault-restart",
             model_adapter=model_adapter, external_updates=external_log,
             topology=topology,
+            tool_fault=None,
         )
         fault = replace(fault, check=restart.check,
                         recovery_attempts=(restart.trace,))
@@ -397,6 +408,7 @@ def run_paired(
         fault=fault,
         comparison=compare(clean, fault, case),
         topology=topology,
+        tool_fault=tool_fault,
     )
 
 

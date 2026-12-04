@@ -26,6 +26,7 @@ class Scenario:
     external_updates: tuple[ExternalUpdate, ...]
     oracle: dict[str, Any]
     topology: str | None = None
+    tool_fault: str | None = None
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,9 @@ def load_suite(path: Path) -> Suite:
         find_task(item["task_id"])
         get_case(item["case_id"])
         topology = item.get("topology")
+        tool_fault = item.get("tool_fault")
+        if tool_fault not in (None, "lost_ack_after_commit") or (tool_fault and not topology):
+            raise ValueError(f"unsupported tool fault in {scenario_id}: {tool_fault!r}")
         if topology is not None:
             from .dag_workflow import TOPOLOGIES
             if topology not in TOPOLOGIES:
@@ -97,6 +101,7 @@ def load_suite(path: Path) -> Suite:
             external_updates=updates,
             oracle=oracle,
             topology=topology,
+            tool_fault=tool_fault,
         ))
     if not scenarios:
         raise ValueError("suite contains no scenarios")

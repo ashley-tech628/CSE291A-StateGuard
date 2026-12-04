@@ -118,3 +118,25 @@ def test_model_calls_receive_real_graph_parents(
     assert resource_inputs
     assert set(resource_inputs[0]["parent_results"]) == {resource_parent}
     assert pair.fault.final_trace.actual_tokens > 0
+
+
+@pytest.mark.parametrize("topology", ["chain", "fan_out", "diamond"])
+def test_lost_ack_retries_one_committed_effect(
+    tmp_path: Path, topology: str,
+) -> None:
+    pair = run_paired(
+        task=find_task("graph-deploy-01"),
+        case=get_case("incorrect-db-port-3306"),
+        policy="selective_recovery", seed=7,
+        workdir=tmp_path / topology, topology=topology,
+        tool_fault="lost_ack_after_commit", external_updates=(),
+    )
+    assert pair.clean.check.success and pair.fault.check.success
+    assert not pair.clean.trace.tool_retry_events
+    assert len(pair.fault.trace.tool_retry_events) == 1
+    retry = pair.fault.trace.tool_retry_events[0]
+    assert retry["retry_returned_existing_event"]
+    assert sum(event["action_id"] == retry["action_id"]
+               for event in pair.fault.trace.events) == 1
+    assert len({event["sequence"] for event in pair.fault.trace.events}) == len(
+        pair.fault.trace.events)

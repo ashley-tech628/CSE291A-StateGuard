@@ -130,7 +130,7 @@ Fault detection is intentionally separated from recovery in the core evaluation.
 | Paired clean/fault runner, checker, metrics, and figures | Implemented |
 | Durable agent-result provenance and typed impact graph | Implemented; see [Runtime and recovery notes](C_RUNTIME.md) |
 | State-aware selective replay | Implemented for controlled SQLite actions; conflict and irreversible effects reported |
-| Lost-acknowledgment / action-ID experiment | Controlled SQLite experiment; end-to-end LLM workflow still planned |
+| Lost-acknowledgment / action-ID experiment | Controlled SQLite experiment and executable-DAG paired tool-retry suite; real-model extension pending |
 | Dependency topology expansion | Executable chain, fan-out, and diamond DAGs with structured parent inputs; deterministic end-to-end paired matrix complete; real-model DAG pilot pending; independent-branch graph oracle remains separate |
 | Dependency-only selective recovery | Implemented and evaluated as a fifth policy |
 | State-aware selective recovery | Initial controlled implementation |
