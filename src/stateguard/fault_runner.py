@@ -344,7 +344,7 @@ def run_paired(
         )
         fault = replace(fault, check=restart.check,
                         recovery_attempts=(restart.trace,))
-    elif policy == "selective_recovery":
+    elif policy in ("dependency_only", "selective_recovery"):
         from .recovery import recover_selectively
 
         if len(fault.applied_cases) != 1:
@@ -354,6 +354,7 @@ def run_paired(
             initial=fault.trace,
             faulty_result_id=fault.applied_cases[0]["result_id"],
             model_adapter=model_adapter,
+            mode="dependency_only" if policy == "dependency_only" else "state_aware",
         )
         fault = replace(
             fault, check=recovery.check,

@@ -126,13 +126,13 @@ Fault detection is intentionally separated from recovery in the core evaluation.
 | Always-verify baseline | Implemented |
 | Trace, SQLite, CSV, and JSON export | Implemented |
 | Real LLM adapter and structured-output validation | Implemented; see [LLM setup](LLM_SETUP.md) |
-| Versioned workload and 11-case fault library | Implemented |
+| Versioned workload and 12-case fault library | Implemented |
 | Paired clean/fault runner, checker, metrics, and figures | Implemented |
 | Durable agent-result provenance and typed impact graph | Implemented; see [Runtime and recovery notes](C_RUNTIME.md) |
 | State-aware selective replay | Implemented for controlled SQLite actions; conflict and irreversible effects reported |
-| End-to-end lost-acknowledgment experiment | Planned |
-| Dependency topology expansion | Planned |
-| Dependency-only selective recovery | Planned comparison |
+| Lost-acknowledgment / action-ID experiment | Controlled SQLite experiment; end-to-end LLM workflow still planned |
+| Dependency topology expansion | Chain, fan-out, diamond, and independent-branch graph oracles; end-to-end workflows still planned |
+| Dependency-only selective recovery | Implemented and evaluated as a fifth policy |
 | State-aware selective recovery | Initial controlled implementation |
 | Recovery ablations and conflict-density experiments | Phase 2 |
 
@@ -283,11 +283,11 @@ The <code>fault_consumed</code> metric is true only when the planner actually us
 
 ### Phase 2 work
 
-- Implement dependency-only replay
-- Add a controlled irreversible-effect case and compensation policy
+- Extend the implemented dependency-only replay comparison to more task topologies
+- Extend the controlled irreversible-effect preflight to an end-to-end effect and compensation policy
 - Compare policies under unrelated updates, same-field conflicts, and shared-resource conflicts
 - Measure invalidation precision, retained valid work, stale reuse, and recovery overhead
-- Run ablations for provenance precision, version checks, and action-ID deduplication
+- Extend the version-check and action-ID experiments with end-to-end fault cases and measure online tracking overhead
 
 ## Team Workstreams
 

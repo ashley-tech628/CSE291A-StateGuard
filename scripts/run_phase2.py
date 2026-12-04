@@ -21,7 +21,7 @@ from typing import Any
 from stateguard.fault_runner import run_paired, write_paired_artifacts
 from stateguard.faults import get_case
 from stateguard.metrics import ROW_FIELDS, paired_row
-from stateguard.phase2 import POLICIES, check_deterministic_oracle, comparison, load_suite
+from stateguard.phase2 import check_deterministic_oracle, comparison, load_suite
 from stateguard.workloads import find_task
 
 MARKER = ".stateguard-phase2-generated"
@@ -77,9 +77,10 @@ def write_rows(rows: list[dict[str, Any]], path: Path) -> None:
 
 
 def save_progress(root: Path, rows: list[dict[str, Any]], planned: int,
-                  failures: list[dict[str, Any]], *, complete: bool) -> dict[str, Any]:
+                  failures: list[dict[str, Any]], *, complete: bool,
+                  policies: tuple[str, ...]) -> dict[str, Any]:
     write_rows(rows, root / "summary.csv")
-    report = comparison(rows, POLICIES)
+    report = comparison(rows, policies)
     report["scheduled_runs"] = planned
     report["deterministic_oracle_failures"] = [
         {"scenario_id": row["scenario_id"], "seed": row["seed"],
@@ -129,9 +130,10 @@ def main() -> int:
     if len(seeds) != len(set(seeds)) or not set(seeds) <= set(suite.seeds):
         parser.error("seeds must be distinct and drawn from the pinned suite")
 
-    planned = len(scenarios) * len(seeds) * len(POLICIES)
+    policies = suite.policies
+    planned = len(scenarios) * len(seeds) * len(policies)
     print(f"Phase 2: {len(scenarios)} scenarios x {len(seeds)} seeds x "
-          f"{len(POLICIES)} policies = {planned} clean/fault pairs")
+          f"{len(policies)} policies = {planned} clean/fault pairs")
     for scenario in scenarios:
         print(f"  {scenario.scenario_id}: {scenario.case_id}; "
               f"external={[update.key for update in scenario.external_updates]}")
@@ -156,7 +158,7 @@ def main() -> int:
         "event_boundary": suite.event_boundary,
         "scenario_ids": [scenario.scenario_id for scenario in scenarios],
         "seeds": seeds,
-        "policies": list(POLICIES),
+        "policies": list(policies),
         "planned_pairs": planned,
         "backend": "real-model" if adapter else "deterministic",
         "model": getattr(adapter, "model", None),
@@ -182,11 +184,11 @@ def main() -> int:
 
     rows: list[dict[str, Any]] = []
     failures: list[dict[str, Any]] = []
-    save_progress(root, rows, planned, failures, complete=False)
+    save_progress(root, rows, planned, failures, complete=False, policies=policies)
     stop = False
     for seed in seeds:
-        offset = suite.seeds.index(seed) % len(POLICIES)
-        policy_order = (*POLICIES[offset:], *POLICIES[:offset])
+        offset = suite.seeds.index(seed) % len(policies)
+        policy_order = (*policies[offset:], *policies[:offset])
         for scenario in scenarios:
             for policy in policy_order:
                 workdir = root / "pairs" / scenario.scenario_id / str(seed) / policy
@@ -211,7 +213,7 @@ def main() -> int:
                         "oracle_errors": " | ".join(oracle_errors),
                         **row,
                     })
-                    save_progress(root, rows, planned, failures, complete=False)
+                    save_progress(root, rows, planned, failures, complete=False, policies=policies)
                     print(f"{scenario.scenario_id:34s} seed={seed:2d} "
                           f"{policy:20s} valid={row['pair_valid']} "
                           f"success={row['fault_success']} "
@@ -221,7 +223,7 @@ def main() -> int:
                                          "seed": seed, "policy": policy,
                                          "error_type": "unrecovered_http_429"})
                         stop = True
-                        save_progress(root, rows, planned, failures, complete=False)
+                        save_progress(root, rows, planned, failures, complete=False, policies=policies)
                         break
                 except Exception as exc:
                     failures.append({"scenario_id": scenario.scenario_id,
@@ -229,7 +231,7 @@ def main() -> int:
                                      "error_type": type(exc).__name__,
                                      "message": str(exc)})
                     stop = True
-                    save_progress(root, rows, planned, failures, complete=False)
+                    save_progress(root, rows, planned, failures, complete=False, policies=policies)
                     break
             if stop:
                 break
@@ -237,7 +239,8 @@ def main() -> int:
             break
 
     complete = not failures and len(rows) == planned
-    report = save_progress(root, rows, planned, failures, complete=complete)
+    report = save_progress(root, rows, planned, failures, complete=complete,
+                           policies=policies)
     print(f"Saved {len(rows)}/{planned} pairs to {root}; "
           f"matched cells={report['matched_scenario_seeds']}; "
           f"oracle failures={len(report['deterministic_oracle_failures'])}")

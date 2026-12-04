@@ -1,0 +1,9 @@
+{
+  "experiment": "offline-provenance-cost-v1",
+  "input_root": "/home/ubuntu/CSE291A-StateGuard-phase2-1c13047/results/phase2-triton-main-1c13047",
+  "pairs": 96,
+  "repeats_per_pair": 30,
+  "python_version": "3.12.3",
+  "platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+  "scope": "offline trace reading and graph build; excludes model inference and online logging"
+}

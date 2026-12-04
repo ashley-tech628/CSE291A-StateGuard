@@ -1,0 +1,46 @@
+{
+  "experiment": "controlled-irreversible-preflight-v1",
+  "effect_boundary": "SQLite notification counter; no remote service",
+  "initial_commits": 1,
+  "final_count": 1,
+  "automatic_compensation": false,
+  "assessments": {
+    "dependency_only": {
+      "mode": "dependency_only",
+      "faulty_result_id": "faulty-source",
+      "invalid_result_ids": [
+        "faulty-source",
+        "plan"
+      ],
+      "reusable_result_ids": [],
+      "affected_action_ids": [
+        "notification-1"
+      ],
+      "conflicting_keys": [],
+      "irreversible_action_ids": [
+        "notification-1"
+      ],
+      "provenance_issues": [],
+      "preflight_passed": true
+    },
+    "state_aware": {
+      "mode": "state_aware",
+      "faulty_result_id": "faulty-source",
+      "invalid_result_ids": [
+        "faulty-source",
+        "plan"
+      ],
+      "reusable_result_ids": [],
+      "affected_action_ids": [
+        "notification-1"
+      ],
+      "conflicting_keys": [],
+      "irreversible_action_ids": [
+        "notification-1"
+      ],
+      "provenance_issues": [],
+      "preflight_passed": false
+    }
+  },
+  "oracle_passed": true
+}

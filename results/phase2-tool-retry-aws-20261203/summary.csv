@@ -1,0 +1,13 @@
+seed,admin_intervenes,retry_identity,first_event_sequence,retry_event_sequence,event_count,final_value,final_version,admin_value_preserved,duplicate_executor_commit,oracle_passed
+7,False,stable_id,1,1,1,3306,1,True,False,True
+7,False,fresh_id,1,2,2,3306,2,True,True,True
+7,True,stable_id,1,1,2,6432,2,True,False,True
+7,True,fresh_id,1,3,3,3306,3,False,True,True
+11,False,stable_id,1,1,1,3306,1,True,False,True
+11,False,fresh_id,1,2,2,3306,2,True,True,True
+11,True,stable_id,1,1,2,6432,2,True,False,True
+11,True,fresh_id,1,3,3,3306,3,False,True,True
+19,False,stable_id,1,1,1,3306,1,True,False,True
+19,False,fresh_id,1,2,2,3306,2,True,True,True
+19,True,stable_id,1,1,2,6432,2,True,False,True
+19,True,fresh_id,1,3,3,3306,3,False,True,True

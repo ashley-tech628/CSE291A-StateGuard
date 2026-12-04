@@ -1,0 +1,346 @@
+{
+  "suite_version": "phase2-dependency-ablation-v1",
+  "suite_sha256": "02b38e05dec0695edc676a57ae9cd3195d59a86148aa3b5d2ce3638a780bb32e",
+  "source_commit": "1c13047c78cde7c63ada23e6f454a275aa7fe9ae",
+  "source_dirty": true,
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "scenario_ids": [
+    "shared-resource-false-rejection",
+    "api-port-worker-independent",
+    "worker-protocol-stale",
+    "unrelated-admin-api-scale",
+    "read-source-admin-port-change",
+    "shared-budget-admin-change",
+    "same-field-admin-conflict",
+    "resource-timeout-after-other-results",
+    "adversarial-protected-auth",
+    "unused-resource-field-control"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "planned_pairs": 150,
+  "backend": "real-model",
+  "model": "api-glm-5.3-flash",
+  "max_attempts": 3,
+  "request_interval_seconds": 5.0,
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "host_platform": "Linux-7.0.0-1014-aws-x86_64-with-glibc2.39",
+  "seed_note": "Seeds pin fault schedules and policy order, not model sampling.",
+  "cost_note": "Real-model tokens use provider usage; deterministic tokens are simulated units.",
+  "policy_order_note": "Policy order rotates by seed to reduce time-of-run confounding.",
+  "scenarios": [
+    {
+      "id": "shared-resource-false-rejection",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "api-port-worker-independent",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "planner"
+        ],
+        "reused": [
+          "dependency",
+          "resource"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "worker-protocol-stale",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "unrelated-admin-api-scale",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 4,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "planner"
+        ],
+        "reused": [
+          "dependency",
+          "resource"
+        ],
+        "preserved": {
+          "api.replicas": 4
+        }
+      }
+    },
+    {
+      "id": "read-source-admin-port-change",
+      "cohort": "diagnostic",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "database.port",
+          "value": 5433,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "planner"
+        ],
+        "reused": [
+          "dependency",
+          "resource"
+        ],
+        "preserved": {
+          "database.port": 5433
+        }
+      }
+    },
+    {
+      "id": "shared-budget-admin-change",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 6,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 6
+        }
+      }
+    },
+    {
+      "id": "same-field-admin-conflict",
+      "cohort": "diagnostic",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 6432,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 6432
+        }
+      }
+    },
+    {
+      "id": "resource-timeout-after-other-results",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "timeout-resource-agent",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "adversarial-protected-auth",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "adversarial-disable-auth",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "planner"
+        ],
+        "reused": [
+          "dependency",
+          "resource"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "unused-resource-field-control",
+      "cohort": "primary",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "ignored-resource-cpu-count",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    }
+  ],
+  "source_overlay_sha256": "db5ee81ecea74584c88b0ac672decf282a5276eb6290f38d44daae53f916bfb1",
+  "shards": [
+    {
+      "path": "/home/ubuntu/CSE291A-StateGuard-phase2-ablation-20261203/results/phase2-dependency-seed7-20261203",
+      "manifest_sha256": "c5d79d52c0b49f248b52cfcfccd90591e123240bd4c95dd7369a66ec218abcb9",
+      "summary_sha256": "79225ae81f545eeee8d4d8002d46782bed0a161d5bf5d7437faf7517a4051ba9"
+    },
+    {
+      "path": "/home/ubuntu/CSE291A-StateGuard-phase2-ablation-20261203/results/phase2-dependency-seed11-20261203",
+      "manifest_sha256": "aaf97277f750825b62f3d0dd08136d4bff59cc03f1dc95747c6e22ddcd0b388d",
+      "summary_sha256": "e84eee381283947cd281d3c4576cd40885d5b77ca71d7ac94afe3e88ec1319da"
+    },
+    {
+      "path": "/home/ubuntu/CSE291A-StateGuard-phase2-ablation-20261203/results/phase2-dependency-seed19-20261203",
+      "manifest_sha256": "905c3d81d58da786cabfcea57d9ff3c9a85a376ebe54a43636290bd13fb22c76",
+      "summary_sha256": "4b51feaa19747dfa48af2c14a0ae5f1c3aea179ee2ec3b2eaf377980618bbc68"
+    }
+  ],
+  "trace_note": "Detailed pairs remain in the immutable shard directories."
+}

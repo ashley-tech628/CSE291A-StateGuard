@@ -13,6 +13,8 @@ from .workflow import ExternalUpdate
 from .workloads import find_task
 
 POLICIES = ("no_recovery", "full_restart", "always_verify", "selective_recovery")
+ABLATION_POLICIES = ("no_recovery", "full_restart", "always_verify",
+                     "dependency_only", "selective_recovery")
 
 
 @dataclass(frozen=True)
@@ -39,8 +41,10 @@ def load_suite(path: Path) -> Suite:
     data = json.loads(path.read_text(encoding="utf-8"))
     policies = tuple(data["policies"])
     seeds = tuple(data["seeds"])
-    if len(policies) != len(set(policies)) or set(policies) != set(POLICIES):
-        raise ValueError(f"suite must specify the four policies exactly once: {POLICIES}")
+    if len(policies) != len(set(policies)) or set(policies) not in (
+        set(POLICIES), set(ABLATION_POLICIES)
+    ):
+        raise ValueError("suite must specify the four core policies or all five ablation policies exactly once")
     if not seeds or len(seeds) != len(set(seeds)) or any(type(n) is not int for n in seeds):
         raise ValueError("suite seeds must be distinct integers")
     if data.get("event_boundary") != "after_initial_execution_or_block_before_recovery":

@@ -40,6 +40,7 @@ class RecoveryResult:
 def recover_selectively(
     *, task: DeploymentTask, db_path: Path, initial: AttemptTrace,
     faulty_result_id: str, model_adapter: Any = None,
+    mode: Literal["dependency_only", "state_aware"] = "state_aware",
 ) -> RecoveryResult:
     """Recompute invalid results and conditionally repair controlled state.
 
@@ -49,9 +50,13 @@ def recover_selectively(
     """
     started = perf_counter()
     store = StateStore(db_path)
-    recovery_id = f"{initial.attempt_id}-selective-recovery"
+    if mode not in ("dependency_only", "state_aware"):
+        raise ValueError(f"unknown recovery mode: {mode}")
+    recovery_id = f"{initial.attempt_id}-{mode}-recovery"
     runner = WorkflowRunner(
-        task=task, fault="none", policy="selective_recovery", db_path=db_path,
+        task=task, fault="none",
+        policy="dependency_only" if mode == "dependency_only" else "selective_recovery",
+        db_path=db_path,
         attempt_id=recovery_id, seed=0, model_adapter=model_adapter,
         external_updates=(),
     )
@@ -64,6 +69,7 @@ def recover_selectively(
         original = store.trace(initial.attempt_id)
         assessment = assess_recovery(
             store=store, trace=original, faulty_result_id=faulty_result_id,
+            mode=mode,
         )
         if not assessment.preflight_passed:
             reason = (

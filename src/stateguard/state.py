@@ -5,7 +5,7 @@ import sqlite3
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from .schemas import AgentResult, ExecutionTrace, StateEvent, ToolAction
 
@@ -74,10 +74,17 @@ class StateStore:
     def update(
         self, *, run_id: str, key: str, value: Any, expected_version: int,
         actor: str, action_id: str, parent_result_ids: tuple[str, ...] = (),
+        effect_class: Literal["reversible", "compensatable", "irreversible"] = "reversible",
     ) -> tuple[ToolAction, StateEvent]:
+        if effect_class not in ("reversible", "compensatable", "irreversible"):
+            raise ValueError(f"invalid effect class: {effect_class}")
         request = dict(run_id=run_id, key=key, value=value,
                        expected_version=expected_version, actor=actor,
                        parent_result_ids=parent_result_ids)
+        # Preserve the historical request fingerprint for reversible writes,
+        # so a lost-ack retry remains idempotent after a code upgrade.
+        if effect_class != "reversible":
+            request["effect_class"] = effect_class
         request_json = json.dumps(request, sort_keys=True)
         self.connection.execute("BEGIN IMMEDIATE")
         try:
@@ -119,6 +126,7 @@ class StateStore:
                 run_id=run_id, action_id=action_id, operation="update_config",
                 args={"key": key, "value": value}, expected_version=expected_version,
                 parent_result_ids=parent_result_ids, write_set=(key,), outcome="committed",
+                effect_class=effect_class,
             )
             self.connection.execute(
                 "INSERT INTO tool_actions VALUES (?, ?, ?, ?)",

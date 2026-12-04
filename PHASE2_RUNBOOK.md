@@ -75,10 +75,34 @@ set +a
 
 Run a one-scenario/one-seed pilot before the full matrix by adding
 `--scenarios api-port-worker-independent --seeds 7` and using a separate
-output directory. A full run schedules 120 clean/fault pairs. The runner
+output directory. The eight-scenario primary real-model run schedules 96
+clean/fault pairs (8 scenarios x 3 seeds x 4 policies). Including both
+diagnostic scenarios schedules 120 pairs; those diagnostic cells are excluded
+from the matched policy summary because their clean controls can fail. The runner
 checkpoints `summary.csv`, `comparison.json`, and `run_status.json` after
 each pair. It stops after unrecovered HTTP 429 or another execution error.
 Never reuse an output directory: a rerun must have a new unique name.
+
+## Five-policy dependency ablation
+
+`workloads/phase2_dependency_ablation.json` adds `dependency_only` to the four
+core policies without changing the frozen `phase2-core-v1` suite. The ablation
+runs all ten scenarios, including the two diagnostic cases, for each of the
+three seeds. Each seed shard contains 50 clean/fault pairs. The three completed
+TritonAI shards are in `results/phase2-dependency-seed{7,11,19}-20261203/`.
+The combined summary is in `results/phase2-dependency-merged-20261204/`; the
+raw traces remain in the three shard directories. Its source overlay archive
+reconstructs the experiment code from base commit `1c13047` and is verified
+by the SHA-256 in the merged manifest.
+
+All 150 pairs were recorded and all three shard runs completed without a runner
+failure. The matched five-policy primary cohort has 23 scenario/seed cells.
+Six diagnostic cells are excluded by design; one primary cell is excluded
+because a clean model request had a transient API connection failure before
+the adapter's successful retry. The original pair is retained. Do not count
+that cell as a task failure or silently include it in the matched comparison.
+The controlled tool-retry and graph-topology experiments have separate output
+directories and are not real-model end-to-end topology tests.
 
 ## Reporting checklist
 
