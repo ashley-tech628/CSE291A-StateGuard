@@ -137,16 +137,16 @@ class WorkflowRunner:
             self._seed(store)
             analysis = self._run_analysis_agents(store)
             if analysis is None:
-                if self.policy in ("full_restart", "selective_recovery"):
-                    self._apply_external_updates(store)
+                # The environment advances at the scheduled attempt boundary
+                # even when this policy stops before planning.
+                self._apply_external_updates(store)
                 self.trace.checker = self._check(store, plan_completed=False)
                 return self._finish(store, started)
 
             plan = self._plan(analysis)
             if plan.status != "ok":
                 self.trace.affected_stages.append("planner")
-                if self.policy in ("full_restart", "selective_recovery"):
-                    self._apply_external_updates(store)
+                self._apply_external_updates(store)
                 self.trace.checker = self._check(store, plan_completed=False)
                 return self._finish(store, started)
             self._execute(store, plan)

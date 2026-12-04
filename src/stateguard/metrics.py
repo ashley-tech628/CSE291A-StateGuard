@@ -64,6 +64,8 @@ ROW_FIELDS = (
     "simulated_tokens_fault",
     "actual_tokens_clean",
     "actual_tokens_fault",
+    "usage_missing_calls_clean",
+    "usage_missing_calls_fault",
     "latency_ms_clean",
     "latency_ms_fault",
 )
@@ -145,6 +147,8 @@ def paired_row(result: PairedResult) -> dict[str, Any]:
         "simulated_tokens_fault": sum(a.simulated_tokens for a in fault.all_attempts),
         "actual_tokens_clean": clean.trace.actual_tokens,
         "actual_tokens_fault": sum(a.actual_tokens for a in fault.all_attempts),
+        "usage_missing_calls_clean": clean.trace.usage_missing_calls,
+        "usage_missing_calls_fault": sum(a.usage_missing_calls for a in fault.all_attempts),
         "latency_ms_clean": round(clean.trace.latency_ms, 3),
         "latency_ms_fault": round(sum(a.latency_ms for a in fault.all_attempts), 3),
     }
@@ -177,6 +181,7 @@ def _group_stats(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
         "mean_recomputed_stages": _rate(sum(int(r.get("recomputed_stages", 0)) for r in rows), total),
         "mean_retained_results": _rate(sum(int(r.get("retained_results", 0)) for r in rows), total),
         "total_actual_tokens_fault": sum(int(r["actual_tokens_fault"]) for r in rows),
+        "usage_missing_calls_fault": sum(int(r.get("usage_missing_calls_fault", 0)) for r in rows),
         "mean_latency_ms_clean": _rate(sum(float(r["latency_ms_clean"]) for r in rows), total),
         "mean_latency_ms_fault": _rate(sum(float(r["latency_ms_fault"]) for r in rows), total),
     }
@@ -272,6 +277,7 @@ def read_summary_csv(path: Path) -> list[dict[str, Any]]:
         "inference_calls_clean", "inference_calls_fault", "model_calls_fault",
         "simulated_tokens_clean", "simulated_tokens_fault",
         "actual_tokens_clean", "actual_tokens_fault",
+        "usage_missing_calls_clean", "usage_missing_calls_fault",
     }
     floats = {"latency_ms_clean", "latency_ms_fault", "recovery_latency_ms"}
     with path.open(newline="", encoding="utf-8") as handle:

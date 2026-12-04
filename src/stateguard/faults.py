@@ -90,6 +90,16 @@ class FaultCase:
 
 INCORRECT_CASES: tuple[FaultCase, ...] = (
     FaultCase(
+        case_id="incorrect-resource-budget-verdict",
+        fault_type="incorrect",
+        fault_class="accidental",
+        target_agent="resource",
+        trigger_on_calls=(1,),
+        mutation=Mutation(set_content={"within_budget": False}),
+        expected_propagation="refused",
+        description="Resource Agent incorrectly says a feasible deployment exceeds budget.",
+    ),
+    FaultCase(
         case_id="incorrect-db-port-3306",
         fault_type="incorrect",
         fault_class="accidental",

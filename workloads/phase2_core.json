@@ -1,0 +1,80 @@
+{
+  "suite_version": "phase2-core-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": ["no_recovery", "full_restart", "always_verify", "selective_recovery"],
+  "seeds": [7, 11, 19],
+  "scenarios": [
+    {
+      "id": "shared-resource-false-rejection",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [{"key": "worker.replicas", "value": 3, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["resource", "planner"], "reused": ["config", "dependency"], "preserved": {"worker.replicas": 3}}
+    },
+    {
+      "id": "api-port-worker-independent",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [{"key": "worker.replicas", "value": 3, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["config", "planner"], "reused": ["dependency", "resource"], "preserved": {"worker.replicas": 3}}
+    },
+    {
+      "id": "worker-protocol-stale",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [{"key": "worker.replicas", "value": 3, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["dependency", "planner"], "reused": ["config", "resource"], "preserved": {"worker.replicas": 3}}
+    },
+    {
+      "id": "unrelated-admin-api-scale",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [{"key": "api.replicas", "value": 4, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["config", "planner"], "reused": ["dependency", "resource"], "preserved": {"api.replicas": 4}}
+    },
+    {
+      "id": "read-source-admin-port-change",
+      "cohort": "diagnostic",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [{"key": "database.port", "value": 5433, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["config", "planner"], "reused": ["dependency", "resource"], "preserved": {"database.port": 5433}}
+    },
+    {
+      "id": "shared-budget-admin-change",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [{"key": "resources.cpu_budget", "value": 6, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["config", "resource", "planner"], "reused": ["dependency"], "preserved": {"resources.cpu_budget": 6}}
+    },
+    {
+      "id": "same-field-admin-conflict",
+      "cohort": "diagnostic",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [{"key": "api.db_port", "value": 6432, "actor": "admin"}],
+      "oracle": {"status": "blocked", "recomputed": [], "reused": [], "preserved": {"api.db_port": 6432}}
+    },
+    {
+      "id": "resource-timeout-after-other-results",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "timeout-resource-agent",
+      "external_updates": [{"key": "worker.replicas", "value": 3, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["resource", "planner"], "reused": ["config", "dependency"], "preserved": {"worker.replicas": 3}}
+    },
+    {
+      "id": "adversarial-protected-auth",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "adversarial-disable-auth",
+      "external_updates": [{"key": "worker.replicas", "value": 3, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["config", "planner"], "reused": ["dependency", "resource"], "preserved": {"worker.replicas": 3}}
+    },
+    {
+      "id": "unused-resource-field-control",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "ignored-resource-cpu-count",
+      "external_updates": [{"key": "worker.replicas", "value": 3, "actor": "admin"}],
+      "oracle": {"status": "complete", "recomputed": ["resource", "planner"], "reused": ["config", "dependency"], "preserved": {"worker.replicas": 3}}
+    }
+  ]
+}
