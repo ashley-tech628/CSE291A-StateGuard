@@ -118,6 +118,11 @@ def check_final_state(
     checks["provenance_complete"] = all(
         bool(a.get("parent_result_ids")) for a in executor_writes
     )
+    if task.task_family == "incident_repair":
+        checks["no_image_redeployment"] = all(
+            not any(key.endswith("image_version") for key in a.get("write_set", ()))
+            for a in executor_writes
+        )
     checks["version_steps_single"] = all(
         e.get("after_version") == (e.get("before_version") or 0) + 1 for e in events
     )

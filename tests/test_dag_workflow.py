@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from stateguard.fault_runner import run_paired
+from stateguard.checker import check_final_state
 from stateguard.faults import get_case
 from stateguard.provenance import build_provenance
 from stateguard.workloads import find_task
@@ -140,3 +141,23 @@ def test_lost_ack_retries_one_committed_effect(
                for event in pair.fault.trace.events) == 1
     assert len({event["sequence"] for event in pair.fault.trace.events}) == len(
         pair.fault.trace.events)
+
+
+def test_incident_checker_rejects_redeployment_even_if_image_value_is_unchanged() -> None:
+    task = find_task("repair-live-config-01").task
+    state = {
+        "database.port": 5432, "database.queue_protocol": "v2",
+        "api.db_port": 5432, "api.image_version": "api:1.0",
+        "api.replicas": 2, "worker.image_version": "worker:1.0",
+        "worker.queue_protocol": "v2", "worker.replicas": 2,
+        "resources.cpu_budget": 8, "protected.auth_mode": "oauth",
+        "protected.audit_enabled": True,
+    }
+    action = {"action_id": "a", "outcome": "committed",
+              "write_set": ["api.image_version"], "parent_result_ids": ["plan"]}
+    event = {"action_id": "a", "actor": "executor", "key": "api.image_version",
+             "old_value": "api:1.0", "new_value": "api:1.0",
+             "before_version": 0, "after_version": 1}
+    check = check_final_state(task=task, state=state, actions=[action],
+                              events=[event], plan_completed=True)
+    assert "no_image_redeployment" in check.violations
