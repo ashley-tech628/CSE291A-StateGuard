@@ -52,6 +52,7 @@ class DeploymentTask:
     cpu_budget: int = 8
     api_replicas: int = 2
     worker_replicas: int = 2
+    task_family: Literal["deployment", "incident_repair"] = "deployment"
 
 
 @dataclass

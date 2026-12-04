@@ -131,7 +131,7 @@ Fault detection is intentionally separated from recovery in the core evaluation.
 | Durable agent-result provenance and typed impact graph | Implemented; see [Runtime and recovery notes](C_RUNTIME.md) |
 | State-aware selective replay | Implemented for controlled SQLite actions; conflict and irreversible effects reported |
 | Lost-acknowledgment / action-ID experiment | Controlled SQLite experiment; end-to-end LLM workflow still planned |
-| Dependency topology expansion | Chain, fan-out, diamond, and independent-branch graph oracles; end-to-end workflows still planned |
+| Dependency topology expansion | Executable chain, fan-out, and diamond DAGs with structured parent inputs; deterministic end-to-end paired matrix complete; real-model DAG pilot pending; independent-branch graph oracle remains separate |
 | Dependency-only selective recovery | Implemented and evaluated as a fifth policy |
 | State-aware selective recovery | Initial controlled implementation |
 | Recovery ablations and conflict-density experiments | Phase 2 |
@@ -283,6 +283,7 @@ The <code>fault_consumed</code> metric is true only when the planner actually us
 
 ### Phase 2 work
 
+- Run the [executable DAG experiment](PHASE2_DAG_RUNBOOK.md) on TritonAI after its deterministic oracle preflight
 - Extend the implemented dependency-only replay comparison to more task topologies
 - Extend the controlled irreversible-effect preflight to an end-to-end effect and compensation policy
 - Compare policies under unrelated updates, same-field conflicts, and shared-resource conflicts

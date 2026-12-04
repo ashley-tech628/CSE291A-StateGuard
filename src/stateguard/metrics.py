@@ -84,7 +84,7 @@ def paired_row(result: PairedResult) -> dict[str, Any]:
         len(decision["recomputed_agents"]) if decision
         else sum(1 for attempt in fault.recovery_attempts
                  for item in attempt.results
-                 if item["agent_id"] in ("config", "dependency", "resource", "planner"))
+                 if item["agent_id"] in ("config", "dependency", "resource", "review", "planner"))
     )
     return {
         "pair_id": result.pair_id,

@@ -89,6 +89,13 @@ class InjectedWorkflowRunner(WorkflowRunner):
         )
 
 
+from .dag_workflow import DAGWorkflowRunner  # noqa: E402
+
+
+class InjectedDAGRunner(InjectedWorkflowRunner, DAGWorkflowRunner):
+    """Schedule-driven faults on real DAG node inputs and outputs."""
+
+
 def planner_writes(trace: AttemptTrace) -> tuple[dict[str, Any], ...]:
     """The write list of the last successful planner result, if there is one."""
     for result in reversed(trace.results):
@@ -193,8 +200,10 @@ def run_attempt(
     label: str,
     model_adapter: Any = None,
     external_updates: tuple[ExternalUpdate, ...] | None = None,
+    topology: str | None = None,
 ) -> RunOutcome:
-    runner = InjectedWorkflowRunner(
+    runner_type = InjectedDAGRunner if topology is not None else InjectedWorkflowRunner
+    runner = runner_type(
         schedule=schedule,
         task=task.task,
         policy=policy,
@@ -203,6 +212,7 @@ def run_attempt(
         seed=seed,
         model_adapter=model_adapter,
         external_updates=external_updates,
+        **({"topology": topology} if topology is not None else {}),
     )
     trace = runner.run()
     return RunOutcome(
@@ -226,10 +236,12 @@ class PairedResult:
     clean: RunOutcome
     fault: RunOutcome
     comparison: dict[str, Any]
+    topology: str | None = None
 
     @property
     def pair_id(self) -> str:
-        return f"{self.task.task_id}__{self.case.case_id}__{self.policy}__seed-{self.seed}"
+        graph = f"__{self.topology}" if self.topology is not None else ""
+        return f"{self.task.task_id}__{self.case.case_id}__{self.policy}__seed-{self.seed}{graph}"
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -238,6 +250,7 @@ class PairedResult:
             "case": self.case.as_dict(),
             "policy": self.policy,
             "seed": self.seed,
+            "topology": self.topology,
             "comparison": self.comparison,
             "clean": self.clean.as_dict(),
             "fault": self.fault.as_dict(),
@@ -305,6 +318,7 @@ def run_paired(
     workdir: Path,
     model_adapter: Any = None,
     external_updates: tuple[ExternalUpdate, ...] | None = None,
+    topology: str | None = None,
 ) -> PairedResult:
     """Run the same workload clean and faulty, and report what differed."""
     workdir.mkdir(parents=True, exist_ok=True)
@@ -319,6 +333,7 @@ def run_paired(
         label="clean",
         model_adapter=model_adapter,
         external_updates=external_updates,
+        topology=topology,
     )
     fault = run_attempt(
         task=task,
@@ -330,17 +345,28 @@ def run_paired(
         label="fault",
         model_adapter=model_adapter,
         external_updates=external_updates,
+        topology=topology,
     )
     if policy == "full_restart":
-        external_log = tuple(
-            ExternalUpdate.from_event(event) for event in fault.trace.events
-            if event["actor"] != "executor"
-        )
+        if topology is None:
+            external_log = tuple(
+                ExternalUpdate.from_event(event) for event in fault.trace.events
+                if event["actor"] != "executor"
+            )
+        else:
+            # The restart begins from the clean initial state. Its intermediate
+            # versions need not equal those of the failed attempt, but the
+            # ordered administrator events must still take effect.
+            external_log = tuple(
+                ExternalUpdate(event["key"], event["new_value"], event["actor"])
+                for event in fault.trace.events if event["actor"] != "executor"
+            )
         restart = run_attempt(
             task=task, schedule=FaultSchedule.clean(seed), policy=policy,
             seed=seed, db_path=workdir / "fault-restart.sqlite3",
             attempt_id=f"{base}-fault-restart", label="fault-restart",
             model_adapter=model_adapter, external_updates=external_log,
+            topology=topology,
         )
         fault = replace(fault, check=restart.check,
                         recovery_attempts=(restart.trace,))
@@ -355,6 +381,7 @@ def run_paired(
             faulty_result_id=fault.applied_cases[0]["result_id"],
             model_adapter=model_adapter,
             mode="dependency_only" if policy == "dependency_only" else "state_aware",
+            topology=topology,
         )
         fault = replace(
             fault, check=recovery.check,
@@ -369,6 +396,7 @@ def run_paired(
         clean=clean,
         fault=fault,
         comparison=compare(clean, fault, case),
+        topology=topology,
     )
 
 

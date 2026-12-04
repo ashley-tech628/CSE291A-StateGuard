@@ -41,6 +41,7 @@ def recover_selectively(
     *, task: DeploymentTask, db_path: Path, initial: AttemptTrace,
     faulty_result_id: str, model_adapter: Any = None,
     mode: Literal["dependency_only", "state_aware"] = "state_aware",
+    topology: str | None = None,
 ) -> RecoveryResult:
     """Recompute invalid results and conditionally repair controlled state.
 
@@ -53,12 +54,18 @@ def recover_selectively(
     if mode not in ("dependency_only", "state_aware"):
         raise ValueError(f"unknown recovery mode: {mode}")
     recovery_id = f"{initial.attempt_id}-{mode}-recovery"
-    runner = WorkflowRunner(
+    if topology is None:
+        runner_type = WorkflowRunner
+    else:
+        from .dag_workflow import DAGWorkflowRunner
+        runner_type = DAGWorkflowRunner
+    runner = runner_type(
         task=task, fault="none",
         policy="dependency_only" if mode == "dependency_only" else "selective_recovery",
         db_path=db_path,
         attempt_id=recovery_id, seed=0, model_adapter=model_adapter,
         external_updates=(),
+        **({"topology": topology} if topology is not None else {}),
     )
     runner._store = store
     recomputed: list[str] = []
@@ -88,27 +95,48 @@ def recover_selectively(
                 result.agent_id: result for result in original.results
                 if result.agent_id in ("config", "dependency", "resource")
             }
-            analysis: dict[str, AgentResult] = {}
-            for name in ("config", "dependency", "resource"):
-                prior = prior_by_agent.get(name)
-                if prior is not None and prior.result_id in assessment.reusable_result_ids:
-                    copied = replace(
-                        prior, run_id=recovery_id,
-                        result_id=f"{recovery_id}-reused-{name}",
-                        tokens=0, latency_ms=0.0,
-                    )
-                    analysis[name] = runner._record_result(copied)
-                    reused.append(name)
-                    reused_from[copied.result_id] = prior.result_id
-                else:
-                    if name == "config":
-                        analysis[name] = runner._config_agent(store)
-                    elif name == "dependency":
-                        analysis[name] = runner._dependency_agent(store)
+            if topology is not None:
+                from .dag_workflow import TOPOLOGIES
+                prior_by_agent = {result.agent_id: result for result in original.results
+                                  if result.agent_id in TOPOLOGIES[topology]}
+                analysis = runner.replay_analysis(
+                    store, prior=prior_by_agent,
+                    reusable=set(assessment.reusable_result_ids),
+                )
+                for name in TOPOLOGIES[topology]:
+                    if name == "planner":
+                        break
+                    result = next((r for r in runner.trace.results
+                                   if r["agent_id"] == name), None)
+                    if result is None:
+                        continue
+                    if "-reused-" in result["result_id"]:
+                        reused.append(name)
+                        reused_from[result["result_id"]] = prior_by_agent[name].result_id
                     else:
-                        analysis[name] = runner._resource_agent(store)
-                    recomputed.append(name)
-            if any(result.status != "ok" for result in analysis.values()):
+                        recomputed.append(name)
+            else:
+                analysis = {}
+                for name in ("config", "dependency", "resource"):
+                    prior = prior_by_agent.get(name)
+                    if prior is not None and prior.result_id in assessment.reusable_result_ids:
+                        copied = replace(
+                            prior, run_id=recovery_id,
+                            result_id=f"{recovery_id}-reused-{name}",
+                            tokens=0, latency_ms=0.0,
+                        )
+                        analysis[name] = runner._record_result(copied)
+                        reused.append(name)
+                        reused_from[copied.result_id] = prior.result_id
+                    else:
+                        if name == "config":
+                            analysis[name] = runner._config_agent(store)
+                        elif name == "dependency":
+                            analysis[name] = runner._dependency_agent(store)
+                        else:
+                            analysis[name] = runner._resource_agent(store)
+                        recomputed.append(name)
+            if analysis is None or any(result.status != "ok" for result in analysis.values()):
                 reason = "analysis recomputation did not produce valid results"
             else:
                 plan = runner._plan(analysis)

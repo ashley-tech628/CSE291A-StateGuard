@@ -1,0 +1,153 @@
+"""Freeze a small, independently specified DAG cohort before model calls."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from stateguard.dag_workflow import TOPOLOGIES
+from stateguard.workloads import find_task
+
+
+CASES = {
+    "config": "incorrect-db-port-3306",
+    "dependency": "stale-protocol-superseded-doc",
+    "resource": "incorrect-resource-budget-verdict",
+}
+POLICIES = ["no_recovery", "full_restart", "always_verify",
+            "dependency_only", "selective_recovery"]
+
+
+def expected_replay(topology: str, faulty: str, worker_update: bool) -> tuple[list[str], list[str]]:
+    """Hand-pinned semantic dependency oracle; never reads the recovery output."""
+    parents = TOPOLOGIES[topology]
+    invalid = {faulty}
+    if worker_update:
+        invalid.add("resource")  # It read worker.replicas before the admin write.
+    for name, ancestors in parents.items():
+        if any(parent in invalid for parent in ancestors):
+            invalid.add(name)
+    recomputed = [name for name in parents if name in invalid]
+    reused = [name for name in parents if name not in invalid and name != "planner"]
+    return recomputed, reused
+
+
+def build() -> dict:
+    scenarios = []
+    for topology in TOPOLOGIES:
+        for faulty, case_id in CASES.items():
+            for worker_update in (False, True):
+                suffix = "worker-update" if worker_update else "no-update"
+                updates = ([{"key": "worker.replicas", "value": 3, "actor": "admin"}]
+                           if worker_update else [])
+                recomputed, reused = expected_replay(topology, faulty, worker_update)
+                scenarios.append({
+                    "id": f"dag-{topology.replace('_', '-')}-{faulty}-{suffix}",
+                    "cohort": "primary", "topology": topology,
+                    "task_id": "deploy-api-v2-01", "case_id": case_id,
+                    "external_updates": updates,
+                    "oracle": {"status": "complete", "recomputed": recomputed,
+                               "reused": reused,
+                               "preserved": {"worker.replicas": 3} if worker_update else {}},
+                })
+    return {
+        "suite_version": "phase2-dag-pilot-v1",
+        "event_boundary": "after_initial_execution_or_block_before_recovery",
+        "policies": POLICIES, "seeds": [7], "scenarios": scenarios,
+    }
+
+
+def build_main() -> dict:
+    """24 topology/family/state cells, three fault roots, three repetitions.
+
+    Each topology sees the identical task variant within a family/state cell,
+    so a topology comparison does not quietly change port or CPU budget.
+    """
+    scenarios = []
+    for topology in TOPOLOGIES:
+        for family in ("deploy", "repair"):
+            for condition_index, condition in enumerate(
+                ("none", "unrelated", "shared-budget", "relevant-field")
+            ):
+                task_id = f"graph-{family}-{condition_index + 1:02d}"
+                task = find_task(task_id).task
+                for faulty, case_id in CASES.items():
+                    updates: list[dict] = []
+                    if condition == "unrelated":
+                        updates = [{"key": "deploy.change_ticket", "value": "TKT-1",
+                                    "actor": "admin"}]
+                    elif condition == "shared-budget":
+                        updates = [{"key": "resources.cpu_budget", "value": task.cpu_budget - 1,
+                                    "actor": "admin"}]
+                    elif condition == "relevant-field":
+                        key, value = {
+                            "config": ("api.db_port", task.database_port),
+                            "dependency": ("worker.queue_protocol", "v2"),
+                            "resource": ("worker.replicas", task.worker_replicas + 1),
+                        }[faulty]
+                        updates = [{"key": key, "value": value, "actor": "admin"}]
+                    is_conflict = condition == "relevant-field" and faulty != "resource"
+                    recomputed, reused = expected_replay(
+                        topology, faulty,
+                        condition == "shared-budget" or
+                        (condition == "relevant-field" and faulty == "resource"),
+                    )
+                    if is_conflict:
+                        recomputed, reused = [], []
+                    scenarios.append({
+                        "id": (f"dag-{topology.replace('_', '-')}-"
+                               f"{family}-"
+                               f"{condition}-{faulty}"),
+                        "cohort": "diagnostic" if is_conflict else "primary",
+                        "topology": topology, "task_id": task_id,
+                        "case_id": case_id, "external_updates": updates,
+                        "oracle": {
+                            "status": "blocked" if is_conflict else "complete",
+                            "recomputed": recomputed, "reused": reused,
+                            "preserved": {item["key"]: item["value"] for item in updates},
+                        },
+                    })
+    return {
+        "suite_version": "phase2-dag-main-v1",
+        "event_boundary": "after_initial_execution_or_block_before_recovery",
+        "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios,
+    }
+
+
+def build_planner_extension() -> dict:
+    scenarios = []
+    for topology in TOPOLOGIES:
+        for task_id in ("deploy-api-v2-01", "repair-live-config-01"):
+            for condition in ("none", "shared-budget"):
+                updates = ([{"key": "resources.cpu_budget", "value": 7,
+                             "actor": "admin"}]
+                           if condition == "shared-budget" else [])
+                recomputed, reused = expected_replay(
+                    topology, "planner", condition == "shared-budget")
+                scenarios.append({
+                    "id": (f"dag-{topology.replace('_', '-')}-"
+                           f"{'deploy' if task_id.startswith('deploy') else 'repair'}-"
+                           f"{condition}-planner"),
+                    "cohort": "primary", "topology": topology,
+                    "task_id": task_id, "case_id": "planner-corrupt-api-port",
+                    "external_updates": updates,
+                    "oracle": {"status": "complete", "recomputed": recomputed,
+                               "reused": reused,
+                               "preserved": {item["key"]: item["value"] for item in updates}},
+                })
+    return {"suite_version": "phase2-dag-planner-v1",
+            "event_boundary": "after_initial_execution_or_block_before_recovery",
+            "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios}
+
+
+if __name__ == "__main__":
+    target = Path("workloads/phase2_dag_pilot.json")
+    target.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {target}: {len(build()['scenarios'])} scenarios")
+    main_target = Path("workloads/phase2_dag_main.json")
+    main_target.write_text(json.dumps(build_main(), indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {main_target}: {len(build_main()['scenarios'])} scenarios")
+    planner_target = Path("workloads/phase2_dag_planner.json")
+    planner_target.write_text(json.dumps(build_planner_extension(), indent=2) + "\n",
+                              encoding="utf-8")
+    print(f"Wrote {planner_target}: {len(build_planner_extension()['scenarios'])} scenarios")

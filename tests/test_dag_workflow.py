@@ -1,0 +1,120 @@
+"""Actual DAG execution and recovery must match an independent impact oracle."""
+
+from pathlib import Path
+
+import pytest
+
+from stateguard.fault_runner import run_paired
+from stateguard.faults import get_case
+from stateguard.provenance import build_provenance
+from stateguard.workloads import find_task
+
+
+class StructuredModelFixture:
+    """Exercise the actual adapter boundary without spending API credits."""
+
+    model = "structured-fixture"
+
+    def __init__(self) -> None:
+        self.inputs: list[dict] = []
+
+    def generate_json(self, _prompt: str, inputs: dict) -> dict:
+        self.inputs.append(inputs)
+        stage = inputs.get("stage", "planner")
+        parents = {name: record["content"] for name, record in
+                   inputs.get("parent_results", {}).items()}
+        observed = {key: value["value"] for key, value in
+                    inputs.get("observed_state", {}).items()}
+        if stage == "config":
+            parsed = {"db_port": observed["database.port"],
+                      "queue_protocol": observed["database.queue_protocol"]}
+        elif stage == "dependency":
+            config = parents["config"]
+            parsed = {**config, "compatible":
+                      config["queue_protocol"] == observed["database.queue_protocol"]}
+        elif stage == "resource":
+            upstream = next(iter(parents.values()))
+            requested = observed["api.replicas"] + observed["worker.replicas"]
+            parsed = {"db_port": upstream["db_port"],
+                      "queue_protocol": upstream["queue_protocol"],
+                      "requested_cpu": requested,
+                      "within_budget": requested <= observed["resources.cpu_budget"]}
+        elif stage == "review":
+            parsed = {**parents["dependency"],
+                      "requested_cpu": parents["resource"]["requested_cpu"],
+                      "within_budget": parents["resource"]["within_budget"]}
+        else:
+            parsed = {"writes": inputs["required_writes"],
+                      "resource_ok": inputs["planner_facts"]["within_budget"]}
+        return {"model": self.model, "parsed": parsed, "status": "ok",
+                "usage": {"total_tokens": 10}, "latency_ms": 1.0}
+
+
+@pytest.mark.parametrize("topology,expected_recomputed", [
+    ("chain", {"dependency", "resource", "planner"}),
+    ("fan_out", {"dependency", "planner"}),
+    ("diamond", {"dependency", "review", "planner"}),
+])
+def test_dependency_fault_replays_only_descendants(
+    tmp_path: Path, topology: str, expected_recomputed: set[str],
+) -> None:
+    pair = run_paired(
+        task=find_task("deploy-api-v2-01"),
+        case=get_case("stale-protocol-superseded-doc"),
+        policy="selective_recovery", seed=7,
+        workdir=tmp_path / topology, topology=topology,
+        external_updates=(),
+    )
+    assert pair.clean.check.success
+    assert pair.fault.check.success
+    decision = pair.fault.recovery_decision
+    assert decision is not None
+    assert set(decision["recomputed_agents"]) == expected_recomputed
+    graph = build_provenance(pair.fault.trace)
+    # The stale-doc mutation deliberately records version -1. It should be
+    # reported as unobserved, while every parent link remains intact.
+    assert all(issue.startswith("unobserved read version:") for issue in graph.issues)
+    impact = graph.impacted_by(pair.fault.applied_cases[0]["result_id"])
+    impacted_agents = {result["agent_id"] for result in pair.fault.trace.results
+                       if result["result_id"] in impact.result_ids}
+    assert impacted_agents == expected_recomputed
+
+
+@pytest.mark.parametrize("topology", ["chain", "fan_out", "diamond"])
+def test_planner_fault_reuses_all_correct_analysis(tmp_path: Path, topology: str) -> None:
+    pair = run_paired(
+        task=find_task("repair-live-config-01"),
+        case=get_case("planner-corrupt-api-port"),
+        policy="selective_recovery", seed=7,
+        workdir=tmp_path / topology, topology=topology,
+        external_updates=(),
+    )
+    assert pair.clean.check.success
+    assert pair.fault.check.success
+    decision = pair.fault.recovery_decision
+    assert decision is not None
+    assert decision["recomputed_agents"] == ["planner"]
+    assert len(decision["reused_agents"]) == (4 if topology == "diamond" else 3)
+    assert not any(action["args"]["key"].endswith("image_version")
+                   for action in pair.clean.trace.actions)
+
+
+@pytest.mark.parametrize("topology,resource_parent", [
+    ("chain", "dependency"), ("fan_out", "config"), ("diamond", "config"),
+])
+def test_model_calls_receive_real_graph_parents(
+    tmp_path: Path, topology: str, resource_parent: str,
+) -> None:
+    model = StructuredModelFixture()
+    pair = run_paired(
+        task=find_task("graph-deploy-01"),
+        case=get_case("stale-protocol-superseded-doc"),
+        policy="selective_recovery", seed=7,
+        workdir=tmp_path / topology, topology=topology,
+        external_updates=(), model_adapter=model,
+    )
+    assert pair.clean.check.success and pair.fault.check.success
+    resource_inputs = [call for call in model.inputs if call.get("stage") == "resource"]
+    assert resource_inputs
+    assert set(resource_inputs[0]["parent_results"]) == {resource_parent}
+    assert pair.fault.final_trace.actual_tokens > 0

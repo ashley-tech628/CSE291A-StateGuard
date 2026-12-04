@@ -92,6 +92,7 @@ def rebuild_pair(payload: dict[str, Any]) -> PairedResult:
         clean=clean,
         fault=fault,
         comparison=compare(clean, fault, case),
+        topology=payload.get("topology"),
     )
 
 

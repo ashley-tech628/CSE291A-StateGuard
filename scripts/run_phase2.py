@@ -25,7 +25,7 @@ from stateguard.phase2 import check_deterministic_oracle, comparison, load_suite
 from stateguard.workloads import find_task
 
 MARKER = ".stateguard-phase2-generated"
-EXTRA_FIELDS = ("scenario_id", "cohort", "external_update_preserved", "oracle_passed", "oracle_errors")
+EXTRA_FIELDS = ("scenario_id", "cohort", "topology", "external_update_preserved", "oracle_passed", "oracle_errors")
 
 
 def output_root(path: Path) -> Path:
@@ -78,7 +78,7 @@ def write_rows(rows: list[dict[str, Any]], path: Path) -> None:
 
 def save_progress(root: Path, rows: list[dict[str, Any]], planned: int,
                   failures: list[dict[str, Any]], *, complete: bool,
-                  policies: tuple[str, ...]) -> dict[str, Any]:
+                  policies: tuple[str, ...], stop_reason: str | None = None) -> dict[str, Any]:
     write_rows(rows, root / "summary.csv")
     report = comparison(rows, policies)
     report["scheduled_runs"] = planned
@@ -93,12 +93,18 @@ def save_progress(root: Path, rows: list[dict[str, Any]], planned: int,
         for row in rows if not row["external_update_preserved"]
     ]
     report["execution_failures"] = failures
+    report["stop_reason"] = stop_reason
     (root / "comparison.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8",
     )
     (root / "run_status.json").write_text(
         json.dumps({"complete": complete, "planned_pairs": planned,
-                    "recorded_pairs": len(rows), "failures": failures}, indent=2),
+                    "recorded_pairs": len(rows),
+                    "actual_tokens_recorded": sum(
+                        int(row["actual_tokens_clean"]) + int(row["actual_tokens_fault"])
+                        for row in rows),
+                    "fault_model_calls_recorded": sum(int(row["model_calls_fault"]) for row in rows),
+                    "stop_reason": stop_reason, "failures": failures}, indent=2),
         encoding="utf-8",
     )
     return report
@@ -115,10 +121,14 @@ def main() -> int:
     parser.add_argument("--model")
     parser.add_argument("--max-attempts", type=int, default=3)
     parser.add_argument("--request-interval", type=float, default=5.0)
+    parser.add_argument("--max-total-tokens", type=int,
+                        help="stop before the next pair once recorded clean+fault usage reaches this cap")
     args = parser.parse_args()
 
     if args.max_attempts < 1 or args.request_interval < 0:
         parser.error("max-attempts must be positive and request-interval nonnegative")
+    if args.max_total_tokens is not None and args.max_total_tokens < 1:
+        parser.error("max-total-tokens must be positive")
     suite = load_suite(args.suite)
     scenarios = [s for s in suite.scenarios
                  if args.scenarios is None or s.scenario_id in args.scenarios]
@@ -164,6 +174,7 @@ def main() -> int:
         "model": getattr(adapter, "model", None),
         "max_attempts": args.max_attempts if adapter else None,
         "request_interval_seconds": args.request_interval if adapter else None,
+        "max_total_tokens": args.max_total_tokens,
         "python_version": sys.version,
         "host_platform": platform.platform(),
         "seed_note": "Seeds pin fault schedules and policy order, not model sampling.",
@@ -173,6 +184,7 @@ def main() -> int:
             {"id": scenario.scenario_id, "cohort": scenario.cohort,
              "task_id": scenario.task_id,
              "case_id": scenario.case_id,
+             "topology": scenario.topology,
              "external_updates": [asdict(u) for u in scenario.external_updates],
              "oracle": scenario.oracle}
             for scenario in scenarios
@@ -186,6 +198,7 @@ def main() -> int:
     failures: list[dict[str, Any]] = []
     save_progress(root, rows, planned, failures, complete=False, policies=policies)
     stop = False
+    stop_reason: str | None = None
     for seed in seeds:
         offset = suite.seeds.index(seed) % len(policies)
         policy_order = (*policies[offset:], *policies[:offset])
@@ -197,6 +210,7 @@ def main() -> int:
                         task=find_task(scenario.task_id), case=get_case(scenario.case_id),
                         policy=policy, seed=seed, workdir=workdir,
                         model_adapter=adapter, external_updates=scenario.external_updates,
+                        topology=scenario.topology,
                     )
                     write_paired_artifacts(pair, workdir)
                     row = paired_row(pair)
@@ -208,6 +222,7 @@ def main() -> int:
                     rows.append({
                         "scenario_id": scenario.scenario_id,
                         "cohort": scenario.cohort,
+                        "topology": scenario.topology or "legacy",
                         "external_update_preserved": preserved,
                         "oracle_passed": "" if adapter else not oracle_errors,
                         "oracle_errors": " | ".join(oracle_errors),
@@ -225,6 +240,15 @@ def main() -> int:
                         stop = True
                         save_progress(root, rows, planned, failures, complete=False, policies=policies)
                         break
+                    if (args.max_total_tokens is not None and len(rows) < planned and sum(
+                        int(item["actual_tokens_clean"]) + int(item["actual_tokens_fault"])
+                        for item in rows
+                    ) >= args.max_total_tokens):
+                        stop_reason = "token_cap_reached"
+                        stop = True
+                        save_progress(root, rows, planned, failures, complete=False,
+                                      policies=policies, stop_reason=stop_reason)
+                        break
                 except Exception as exc:
                     failures.append({"scenario_id": scenario.scenario_id,
                                      "seed": seed, "policy": policy,
@@ -238,9 +262,9 @@ def main() -> int:
         if stop:
             break
 
-    complete = not failures and len(rows) == planned
+    complete = not failures and stop_reason is None and len(rows) == planned
     report = save_progress(root, rows, planned, failures, complete=complete,
-                           policies=policies)
+                           policies=policies, stop_reason=stop_reason)
     print(f"Saved {len(rows)}/{planned} pairs to {root}; "
           f"matched cells={report['matched_scenario_seeds']}; "
           f"oracle failures={len(report['deterministic_oracle_failures'])}")

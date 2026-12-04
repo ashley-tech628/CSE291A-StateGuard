@@ -25,6 +25,7 @@ class Scenario:
     case_id: str
     external_updates: tuple[ExternalUpdate, ...]
     oracle: dict[str, Any]
+    topology: str | None = None
 
 
 @dataclass(frozen=True)
@@ -64,17 +65,27 @@ def load_suite(path: Path) -> Suite:
             raise ValueError(f"invalid cohort in {scenario_id}: {cohort!r}")
         find_task(item["task_id"])
         get_case(item["case_id"])
+        topology = item.get("topology")
+        if topology is not None:
+            from .dag_workflow import TOPOLOGIES
+            if topology not in TOPOLOGIES:
+                raise ValueError(f"unsupported topology in {scenario_id}: {topology!r}")
         updates = tuple(ExternalUpdate(**entry) for entry in item["external_updates"])
-        if any(update.key not in STATE_KEYS for update in updates):
+        allowed_update_keys = set(STATE_KEYS)
+        if topology is not None:
+            allowed_update_keys.add("deploy.change_ticket")
+        if any(update.key not in allowed_update_keys for update in updates):
             raise ValueError(f"unknown external-update field in {scenario_id}")
         if len({update.key for update in updates}) != len(updates):
             raise ValueError(f"repeated external-update field in {scenario_id}")
         oracle = item["oracle"]
         if oracle["status"] not in ("complete", "partial", "blocked"):
             raise ValueError(f"invalid oracle status in {scenario_id}")
-        if not set(oracle["recomputed"]) <= {"config", "dependency", "resource", "planner"}:
+        stages = ({"config", "dependency", "resource", "planner"}
+                  if topology is None else set(TOPOLOGIES[topology]))
+        if not set(oracle["recomputed"]) <= stages:
             raise ValueError(f"invalid recomputed stage in {scenario_id}")
-        if not set(oracle["reused"]) <= {"config", "dependency", "resource"}:
+        if not set(oracle["reused"]) <= stages - {"planner"}:
             raise ValueError(f"invalid reused stage in {scenario_id}")
         if not set(oracle["preserved"]) <= {update.key for update in updates}:
             raise ValueError(f"oracle preservation field is not an external update in {scenario_id}")
@@ -85,6 +96,7 @@ def load_suite(path: Path) -> Suite:
             case_id=item["case_id"],
             external_updates=updates,
             oracle=oracle,
+            topology=topology,
         ))
     if not scenarios:
         raise ValueError("suite contains no scenarios")

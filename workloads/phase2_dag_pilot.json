@@ -1,0 +1,448 @@
+{
+  "suite_version": "phase2-dag-pilot-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "seeds": [
+    7
+  ],
+  "scenarios": [
+    {
+      "id": "dag-chain-config-no-update",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-config-worker-update",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-dependency-no-update",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-dependency-worker-update",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-resource-no-update",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-resource-worker-update",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-config-no-update",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-config-worker-update",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-dependency-no-update",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-dependency-worker-update",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-resource-no-update",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-resource-worker-update",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-config-no-update",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-config-worker-update",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-dependency-no-update",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-dependency-worker-update",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-resource-no-update",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-resource-worker-update",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "worker.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "worker.replicas": 3
+        }
+      }
+    }
+  ]
+}

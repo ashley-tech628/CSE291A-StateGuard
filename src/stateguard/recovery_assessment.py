@@ -55,7 +55,9 @@ def assess_recovery(
             invalid_roots.add(result.result_id)
         if mode == "dependency_only":
             continue
-        if result.agent_id != "planner" and not result.read_set:
+        # A pure join/review node may read only its recorded parent results.
+        # A parentless node with no observed state remains unsafe to reuse.
+        if not result.read_set and not result.parent_result_ids:
             invalid_roots.add(result.result_id)
         if any(parent not in by_id for parent in result.parent_result_ids):
             invalid_roots.add(result.result_id)
