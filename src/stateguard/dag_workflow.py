@@ -262,6 +262,9 @@ class DAGWorkflowRunner(WorkflowRunner):
             {"key": "api.db_port", "value": plan_facts["db_port"]},
             {"key": "worker.queue_protocol", "value": plan_facts["queue_protocol"]},
         ]
+        if self.task.plan_replica_scale:
+            normal_writes.append(
+                {"key": "api.replicas", "value": self.task.api_replicas})
         if self.task.task_family == "deployment":
             normal_writes.extend((
                 {"key": "api.image_version", "value": self.task.target_api_image},

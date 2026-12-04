@@ -22,6 +22,7 @@ class RecoveryResult:
     recomputed_agents: tuple[str, ...]
     reused_agents: tuple[str, ...]
     reused_from: dict[str, str]
+    preserved_external_keys: tuple[str, ...]
     trace: AttemptTrace
     check: CheckResult
 
@@ -33,6 +34,7 @@ class RecoveryResult:
             "recomputed_agents": list(self.recomputed_agents),
             "reused_agents": list(self.reused_agents),
             "reused_from": self.reused_from,
+            "preserved_external_keys": list(self.preserved_external_keys),
             "checker": self.check.as_dict(),
         }
 
@@ -78,7 +80,23 @@ def recover_selectively(
             store=store, trace=original, faulty_result_id=faulty_result_id,
             mode=mode,
         )
-        if not assessment.preflight_passed:
+        preserved_keys = (
+            {event.key for event in original.events
+             if event.actor != "executor" and event.key == "api.replicas"}
+            if topology is not None and mode == "state_aware" else set()
+        )
+        # A later administrator scale can remain authoritative: the deployment
+        # goal constrains total CPU, not an exact replica count. Other conflicts
+        # still block; provenance or irreversible-effect problems are never
+        # waived by this exception.
+        compatible_admin_conflict = bool(
+            preserved_keys and assessment.conflicting_keys
+            and set(assessment.conflicting_keys) <= preserved_keys
+            and not assessment.irreversible_action_ids
+            and all(issue.startswith("unobserved read version:")
+                    for issue in assessment.provenance_issues)
+        )
+        if not assessment.preflight_passed and not compatible_admin_conflict:
             reason = (
                 "recovery preflight blocked: "
                 f"conflicts={assessment.conflicting_keys}, "
@@ -86,6 +104,11 @@ def recover_selectively(
                 f"provenance={assessment.provenance_issues}"
             )
         else:
+            if preserved_keys and (
+                store.read("api.replicas").value + store.read("worker.replicas").value
+                > store.read("resources.cpu_budget").value
+            ):
+                reason = "administrator scale exceeds current CPU budget"
             # Capture versions before any model call. A concurrent write during
             # planning will fail the expected-version check in the tool layer.
             expected = {
@@ -95,7 +118,8 @@ def recover_selectively(
                 result.agent_id: result for result in original.results
                 if result.agent_id in ("config", "dependency", "resource")
             }
-            if topology is not None:
+            analysis = None
+            if reason is None and topology is not None:
                 from .dag_workflow import TOPOLOGIES
                 prior_by_agent = {result.agent_id: result for result in original.results
                                   if result.agent_id in TOPOLOGIES[topology]}
@@ -115,7 +139,7 @@ def recover_selectively(
                         reused_from[result["result_id"]] = prior_by_agent[name].result_id
                     else:
                         recomputed.append(name)
-            else:
+            elif reason is None:
                 analysis = {}
                 for name in ("config", "dependency", "resource"):
                     prior = prior_by_agent.get(name)
@@ -136,14 +160,29 @@ def recover_selectively(
                         else:
                             analysis[name] = runner._resource_agent(store)
                         recomputed.append(name)
-            if analysis is None or any(result.status != "ok" for result in analysis.values()):
+            if reason is None and (
+                analysis is None or any(result.status != "ok" for result in analysis.values())
+            ):
                 reason = "analysis recomputation did not produce valid results"
-            else:
+            if reason is None:
                 plan = runner._plan(analysis)
                 recomputed.append("planner")
                 if plan.status != "ok":
                     reason = "planner recomputation failed"
                 else:
+                    if preserved_keys:
+                        filtered = [write for write in plan.content["writes"]
+                                    if write["key"] not in preserved_keys]
+                        if len(filtered) != len(plan.content["writes"]):
+                            plan = runner._record_result(AgentResult(
+                                run_id=recovery_id,
+                                result_id=f"{recovery_id}-preserve-admin-scale",
+                                agent_id="recovery_filter",
+                                parent_result_ids=(plan.result_id,),
+                                read_set={key: store.read(key).version
+                                          for key in preserved_keys},
+                                content={**plan.content, "writes": filtered},
+                            ))
                     runner._execute(
                         store, plan, expected_versions=expected, skip_equal=True,
                     )
@@ -174,6 +213,7 @@ def recover_selectively(
             status=status, reason=reason, assessment=assessment,
             recomputed_agents=tuple(recomputed), reused_agents=tuple(reused),
             reused_from=reused_from,
+            preserved_external_keys=tuple(sorted(preserved_keys)),
             trace=runner.trace, check=check,
         )
     finally:

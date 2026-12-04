@@ -120,6 +120,7 @@ class VersionedTask:
                 "api_replicas": self.task.api_replicas,
                 "worker_replicas": self.task.worker_replicas,
                 "task_family": self.task.task_family,
+                "plan_replica_scale": self.task.plan_replica_scale,
             },
         }
 
@@ -168,6 +169,7 @@ def graph_task(task_id: str) -> VersionedTask:
         cpu_budget=8 + (number % 3),
         api_replicas=2,
         worker_replicas=2 + (number % 2),
+        plan_replica_scale=number % 4 == 0,
     )
     return VersionedTask(
         task=task, task_version="phase2-graph-v1", knowledge=CURRENT_KNOWLEDGE,

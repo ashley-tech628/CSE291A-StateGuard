@@ -80,29 +80,22 @@ def build_main() -> dict:
                         updates = [{"key": "resources.cpu_budget", "value": task.cpu_budget - 1,
                                     "actor": "admin"}]
                     elif condition == "relevant-field":
-                        key, value = {
-                            "config": ("api.db_port", task.database_port),
-                            "dependency": ("worker.queue_protocol", "v2"),
-                            "resource": ("worker.replicas", task.worker_replicas + 1),
-                        }[faulty]
-                        updates = [{"key": key, "value": value, "actor": "admin"}]
-                    is_conflict = condition == "relevant-field" and faulty != "resource"
+                        updates = [{"key": "api.replicas",
+                                    "value": task.api_replicas + 1, "actor": "admin"}]
                     recomputed, reused = expected_replay(
                         topology, faulty,
                         condition == "shared-budget" or
-                        (condition == "relevant-field" and faulty == "resource"),
+                        condition == "relevant-field",
                     )
-                    if is_conflict:
-                        recomputed, reused = [], []
                     scenarios.append({
                         "id": (f"dag-{topology.replace('_', '-')}-"
                                f"{family}-"
                                f"{condition}-{faulty}"),
-                        "cohort": "diagnostic" if is_conflict else "primary",
+                        "cohort": "primary",
                         "topology": topology, "task_id": task_id,
                         "case_id": case_id, "external_updates": updates,
                         "oracle": {
-                            "status": "blocked" if is_conflict else "complete",
+                            "status": "complete",
                             "recomputed": recomputed, "reused": reused,
                             "preserved": {item["key"]: item["value"] for item in updates},
                         },
@@ -166,6 +159,31 @@ def build_tool_extension() -> dict:
             "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios}
 
 
+def build_conflict_diagnostics() -> dict:
+    """Same-field administrator corrections, outside the matched primary cohort."""
+    scenarios = []
+    for topology in TOPOLOGIES:
+        for family in ("deploy", "repair"):
+            task_id = f"graph-{family}-04"
+            task = find_task(task_id).task
+            for faulty, key, value in (
+                ("config", "api.db_port", task.database_port),
+                ("dependency", "worker.queue_protocol", "v2"),
+            ):
+                scenarios.append({
+                    "id": f"dag-{topology.replace('_', '-')}-{family}-admin-corrects-{faulty}",
+                    "cohort": "diagnostic", "topology": topology,
+                    "task_id": task_id, "case_id": CASES[faulty],
+                    "external_updates": [{"key": key, "value": value,
+                                          "actor": "admin"}],
+                    "oracle": {"status": "blocked", "recomputed": [],
+                               "reused": [], "preserved": {key: value}},
+                })
+    return {"suite_version": "phase2-dag-admin-correction-v1",
+            "event_boundary": "after_initial_execution_or_block_before_recovery",
+            "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios}
+
+
 if __name__ == "__main__":
     target = Path("workloads/phase2_dag_pilot.json")
     target.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
@@ -181,3 +199,7 @@ if __name__ == "__main__":
     tool_target.write_text(json.dumps(build_tool_extension(), indent=2) + "\n",
                            encoding="utf-8")
     print(f"Wrote {tool_target}: {len(build_tool_extension()['scenarios'])} scenarios")
+    conflict_target = Path("workloads/phase2_dag_conflicts.json")
+    conflict_target.write_text(json.dumps(build_conflict_diagnostics(), indent=2) + "\n",
+                               encoding="utf-8")
+    print(f"Wrote {conflict_target}: {len(build_conflict_diagnostics()['scenarios'])} scenarios")

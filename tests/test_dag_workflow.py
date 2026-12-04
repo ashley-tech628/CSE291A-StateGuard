@@ -9,6 +9,7 @@ from stateguard.checker import check_final_state
 from stateguard.faults import get_case
 from stateguard.provenance import build_provenance
 from stateguard.workloads import find_task
+from stateguard.workflow import ExternalUpdate
 
 
 class StructuredModelFixture:
@@ -161,3 +162,38 @@ def test_incident_checker_rejects_redeployment_even_if_image_value_is_unchanged(
     check = check_final_state(task=task, state=state, actions=[action],
                               events=[event], plan_completed=True)
     assert "no_image_redeployment" in check.violations
+
+
+def test_state_aware_replay_preserves_later_admin_scale(tmp_path: Path) -> None:
+    common = dict(
+        task=find_task("graph-deploy-04"),
+        case=get_case("incorrect-db-port-3306"), seed=7,
+        topology="fan_out",
+        external_updates=(ExternalUpdate("api.replicas", 3),),
+    )
+    dependency = run_paired(policy="dependency_only",
+                            workdir=tmp_path / "dependency", **common)
+    state_aware = run_paired(policy="selective_recovery",
+                             workdir=tmp_path / "state-aware", **common)
+    assert dependency.clean.check.success and state_aware.clean.check.success
+    assert not dependency.fault.check.success
+    assert "external_update_preserved" in dependency.fault.check.violations
+    assert state_aware.fault.check.success
+    assert state_aware.fault.final_trace.final_state["api.replicas"] == 3
+    assert state_aware.fault.recovery_decision["preserved_external_keys"] == ["api.replicas"]
+    assert any(result["agent_id"] == "recovery_filter"
+               for result in state_aware.fault.final_trace.results)
+
+
+def test_unsafe_admin_scale_blocks_before_replay_writes(tmp_path: Path) -> None:
+    pair = run_paired(
+        task=find_task("graph-deploy-04"),
+        case=get_case("incorrect-db-port-3306"),
+        policy="selective_recovery", seed=7,
+        workdir=tmp_path, topology="chain",
+        external_updates=(ExternalUpdate("api.replicas", 100),),
+    )
+    assert pair.fault.recovery_decision["status"] == "blocked"
+    assert pair.fault.recovery_decision["reason"] == (
+        "administrator scale exceeds current CPU budget")
+    assert not pair.fault.final_trace.actions

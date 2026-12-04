@@ -26,20 +26,25 @@ causal state-condition effect from pooled results alone.
 | `workloads/phase2_dag_main.json` | 72 | 3 | 5 | 1,080 |
 | `workloads/phase2_dag_planner.json` | 12 | 3 | 5 | 180 |
 | `workloads/phase2_dag_tool_retry.json` | 12 | 3 | 5 | 180 |
+| `workloads/phase2_dag_conflicts.json` | 12 | 3 | 5 | 180 |
 
 The main suite crosses topology (3), task family (2), state condition (4),
 and injected root (3). Conditions are no update, unrelated administrative
-metadata, shared CPU-budget update, and a relevant field update. The 12
-same-field admin-correction scenarios are marked diagnostic, since the clean
-and faulty attempts can reach the same correct state before recovery.
-The main matched primary cohort is at most 60 scenario cells per repetition,
-or 900 policy pairs total, before provider and clean-control exclusions.
+metadata, shared CPU-budget update, and a legal administrator scale after the
+initial attempt. The scale modifies a field the Planner also writes. The
+Dependency-Only policy may overwrite it during replay; State-Aware replay
+records a plan-filter result and preserves it after checking the current CPU
+budget. All 72 main scenarios are primary; the matched cohort is at most
+72 scenario cells per repetition, or 1,080 policy pairs, before provider and
+clean-control exclusions. The 12 admin-correction scenarios are in a separate
+diagnostic suite because they can make even No Recovery succeed before replay.
 
 All five policies receive the same known faulty result identity. Full restart
 replays recorded administrator events in order on its own fresh state; it
 does not demand that intermediate SQLite version numbers match the failed
-attempt. State-aware replay conservatively blocks affected writes that a
-later actor changed. The separate Planner suite tests a wrong executable
+attempt. State-aware replay conservatively blocks incompatible later writes;
+the explicit legal-scale case is preserved after a new resource check. The
+separate Planner suite tests a wrong executable
 write after correct upstream analysis. Always Verify only verifies analysis
 nodes and therefore does not automatically catch that Planner fault.
 
@@ -49,6 +54,10 @@ descendant must be recomputed, plus nodes with stale state reads; other nodes
 must be reused. The checker separately grades final state, permitted writes,
 external-event preservation, and action provenance. Simulated tokens in
 deterministic tests are **not** API usage.
+
+The local full-matrix run should use a short output directory on Windows;
+long scenario names combined with Windows path limits can prevent trace files
+from being created. This is a filesystem failure, not an experiment outcome.
 
 The tool-retry suite injects an ACK loss after the first SQLite write commits
 in the faulty attempt. The executor retries with the same action ID; the

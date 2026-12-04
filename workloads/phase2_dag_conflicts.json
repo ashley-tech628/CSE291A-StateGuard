@@ -1,0 +1,282 @@
+{
+  "suite_version": "phase2-dag-admin-correction-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "scenarios": [
+    {
+      "id": "dag-chain-deploy-admin-corrects-config",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-admin-corrects-dependency",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-admin-corrects-config",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-admin-corrects-dependency",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-admin-corrects-config",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-admin-corrects-dependency",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-admin-corrects-config",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-admin-corrects-dependency",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-admin-corrects-config",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-admin-corrects-dependency",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-admin-corrects-config",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-admin-corrects-dependency",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    }
+  ]
+}

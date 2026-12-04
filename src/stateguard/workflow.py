@@ -53,6 +53,7 @@ class DeploymentTask:
     api_replicas: int = 2
     worker_replicas: int = 2
     task_family: Literal["deployment", "incident_repair"] = "deployment"
+    plan_replica_scale: bool = False
 
 
 @dataclass

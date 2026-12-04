@@ -241,45 +241,56 @@
     },
     {
       "id": "dag-chain-deploy-relevant-field-config",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "chain",
       "task_id": "graph-deploy-04",
       "case_id": "incorrect-db-port-3306",
       "external_updates": [
         {
-          "key": "api.db_port",
-          "value": 5732,
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
         "reused": [],
         "preserved": {
-          "api.db_port": 5732
+          "api.replicas": 3
         }
       }
     },
     {
       "id": "dag-chain-deploy-relevant-field-dependency",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "chain",
       "task_id": "graph-deploy-04",
       "case_id": "stale-protocol-superseded-doc",
       "external_updates": [
         {
-          "key": "worker.queue_protocol",
-          "value": "v2",
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
-        "reused": [],
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
         "preserved": {
-          "worker.queue_protocol": "v2"
+          "api.replicas": 3
         }
       }
     },
@@ -291,7 +302,7 @@
       "case_id": "incorrect-resource-budget-verdict",
       "external_updates": [
         {
-          "key": "worker.replicas",
+          "key": "api.replicas",
           "value": 3,
           "actor": "admin"
         }
@@ -307,7 +318,7 @@
           "dependency"
         ],
         "preserved": {
-          "worker.replicas": 3
+          "api.replicas": 3
         }
       }
     },
@@ -538,45 +549,56 @@
     },
     {
       "id": "dag-chain-repair-relevant-field-config",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "chain",
       "task_id": "graph-repair-04",
       "case_id": "incorrect-db-port-3306",
       "external_updates": [
         {
-          "key": "api.db_port",
-          "value": 5732,
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
         "reused": [],
         "preserved": {
-          "api.db_port": 5732
+          "api.replicas": 3
         }
       }
     },
     {
       "id": "dag-chain-repair-relevant-field-dependency",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "chain",
       "task_id": "graph-repair-04",
       "case_id": "stale-protocol-superseded-doc",
       "external_updates": [
         {
-          "key": "worker.queue_protocol",
-          "value": "v2",
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
-        "reused": [],
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
         "preserved": {
-          "worker.queue_protocol": "v2"
+          "api.replicas": 3
         }
       }
     },
@@ -588,7 +610,7 @@
       "case_id": "incorrect-resource-budget-verdict",
       "external_updates": [
         {
-          "key": "worker.replicas",
+          "key": "api.replicas",
           "value": 3,
           "actor": "admin"
         }
@@ -604,7 +626,7 @@
           "dependency"
         ],
         "preserved": {
-          "worker.replicas": 3
+          "api.replicas": 3
         }
       }
     },
@@ -835,45 +857,56 @@
     },
     {
       "id": "dag-fan-out-deploy-relevant-field-config",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "fan_out",
       "task_id": "graph-deploy-04",
       "case_id": "incorrect-db-port-3306",
       "external_updates": [
         {
-          "key": "api.db_port",
-          "value": 5732,
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
         "reused": [],
         "preserved": {
-          "api.db_port": 5732
+          "api.replicas": 3
         }
       }
     },
     {
       "id": "dag-fan-out-deploy-relevant-field-dependency",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "fan_out",
       "task_id": "graph-deploy-04",
       "case_id": "stale-protocol-superseded-doc",
       "external_updates": [
         {
-          "key": "worker.queue_protocol",
-          "value": "v2",
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
-        "reused": [],
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
         "preserved": {
-          "worker.queue_protocol": "v2"
+          "api.replicas": 3
         }
       }
     },
@@ -885,7 +918,7 @@
       "case_id": "incorrect-resource-budget-verdict",
       "external_updates": [
         {
-          "key": "worker.replicas",
+          "key": "api.replicas",
           "value": 3,
           "actor": "admin"
         }
@@ -901,7 +934,7 @@
           "dependency"
         ],
         "preserved": {
-          "worker.replicas": 3
+          "api.replicas": 3
         }
       }
     },
@@ -1132,45 +1165,56 @@
     },
     {
       "id": "dag-fan-out-repair-relevant-field-config",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "fan_out",
       "task_id": "graph-repair-04",
       "case_id": "incorrect-db-port-3306",
       "external_updates": [
         {
-          "key": "api.db_port",
-          "value": 5732,
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
         "reused": [],
         "preserved": {
-          "api.db_port": 5732
+          "api.replicas": 3
         }
       }
     },
     {
       "id": "dag-fan-out-repair-relevant-field-dependency",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "fan_out",
       "task_id": "graph-repair-04",
       "case_id": "stale-protocol-superseded-doc",
       "external_updates": [
         {
-          "key": "worker.queue_protocol",
-          "value": "v2",
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
-        "reused": [],
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
         "preserved": {
-          "worker.queue_protocol": "v2"
+          "api.replicas": 3
         }
       }
     },
@@ -1182,7 +1226,7 @@
       "case_id": "incorrect-resource-budget-verdict",
       "external_updates": [
         {
-          "key": "worker.replicas",
+          "key": "api.replicas",
           "value": 3,
           "actor": "admin"
         }
@@ -1198,7 +1242,7 @@
           "dependency"
         ],
         "preserved": {
-          "worker.replicas": 3
+          "api.replicas": 3
         }
       }
     },
@@ -1438,45 +1482,58 @@
     },
     {
       "id": "dag-diamond-deploy-relevant-field-config",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "diamond",
       "task_id": "graph-deploy-04",
       "case_id": "incorrect-db-port-3306",
       "external_updates": [
         {
-          "key": "api.db_port",
-          "value": 5732,
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
         "reused": [],
         "preserved": {
-          "api.db_port": 5732
+          "api.replicas": 3
         }
       }
     },
     {
       "id": "dag-diamond-deploy-relevant-field-dependency",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "diamond",
       "task_id": "graph-deploy-04",
       "case_id": "stale-protocol-superseded-doc",
       "external_updates": [
         {
-          "key": "worker.queue_protocol",
-          "value": "v2",
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
-        "reused": [],
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
         "preserved": {
-          "worker.queue_protocol": "v2"
+          "api.replicas": 3
         }
       }
     },
@@ -1488,7 +1545,7 @@
       "case_id": "incorrect-resource-budget-verdict",
       "external_updates": [
         {
-          "key": "worker.replicas",
+          "key": "api.replicas",
           "value": 3,
           "actor": "admin"
         }
@@ -1505,7 +1562,7 @@
           "dependency"
         ],
         "preserved": {
-          "worker.replicas": 3
+          "api.replicas": 3
         }
       }
     },
@@ -1745,45 +1802,58 @@
     },
     {
       "id": "dag-diamond-repair-relevant-field-config",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "diamond",
       "task_id": "graph-repair-04",
       "case_id": "incorrect-db-port-3306",
       "external_updates": [
         {
-          "key": "api.db_port",
-          "value": 5732,
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
         "reused": [],
         "preserved": {
-          "api.db_port": 5732
+          "api.replicas": 3
         }
       }
     },
     {
       "id": "dag-diamond-repair-relevant-field-dependency",
-      "cohort": "diagnostic",
+      "cohort": "primary",
       "topology": "diamond",
       "task_id": "graph-repair-04",
       "case_id": "stale-protocol-superseded-doc",
       "external_updates": [
         {
-          "key": "worker.queue_protocol",
-          "value": "v2",
+          "key": "api.replicas",
+          "value": 3,
           "actor": "admin"
         }
       ],
       "oracle": {
-        "status": "blocked",
-        "recomputed": [],
-        "reused": [],
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
         "preserved": {
-          "worker.queue_protocol": "v2"
+          "api.replicas": 3
         }
       }
     },
@@ -1795,7 +1865,7 @@
       "case_id": "incorrect-resource-budget-verdict",
       "external_updates": [
         {
-          "key": "worker.replicas",
+          "key": "api.replicas",
           "value": 3,
           "actor": "admin"
         }
@@ -1812,7 +1882,7 @@
           "dependency"
         ],
         "preserved": {
-          "worker.replicas": 3
+          "api.replicas": 3
         }
       }
     }
