@@ -122,3 +122,43 @@ but no real-LLM run of that extension has been recorded yet. Irreversible
 effects remain a separate controlled experiment. Parallel branch scheduling
 is not implemented. The main suite should not be described as having tested
 those behaviors.
+
+## Auditable summaries
+
+Aggregate one frozen suite at a time (main, pilot, Planner, tool-retry, or
+conflict diagnostics). Different scenario/seed shards of the same suite may
+be combined, but overlapping schedules, mismatched source commits, model
+backends, retry settings, or pacing settings are rejected.
+
+```bash
+python scripts/summarize_dag.py \
+  --input results/dag-seed7 results/dag-seed11 results/dag-seed19 \
+  --output results/dag-matched-summary.json
+```
+
+- `planned_pairs` and `scenario_repetitions_scheduled` come from the frozen
+  manifest, not just CSV rows. Wholly unstarted cells remain in `exclusions`.
+  Legacy manifests without schedule metadata explicitly report that this
+  coverage is unavailable.
+- `by_policy` and the topology/condition/fault/repetition breakdowns use only
+  primary cells valid under every policy. A missing or invalid policy excludes
+  its whole primary cell from those comparisons.
+- `diagnostic_by_policy` and `diagnostic_by_scenario_policy` use valid diagnostic
+  rows separately. `diagnostic_recorded_by_policy` includes invalid rows only
+  for raw inspection; check `valid_pairs` before interpreting its metrics.
+  Diagnostic results never enter primary matched summaries.
+- `recovery_status_counts`, task success, and preservation counts are separate.
+  A safe block is not successful task recovery. Conversely, an administrator
+  may already have corrected a task before replay; inspect traces rather than
+  attributing such success to a recovery policy.
+- Actual provider tokens, simulated cost units, model calls, recovery latency,
+  and total fault-side latency are separate. Missing optional historical CSV
+  measurements are `null`, not zero. Report missing provider usage alongside
+  tokens; those costs are recorded lower bounds when usage is unavailable.
+- Standard deviations describe the observed task/repetition mix. They are not
+  confidence intervals and do not make paired policy rows independent.
+
+The model-boundary lost-ACK regression tests use a structured fixture, not
+TritonAI. They exercise all three topologies and all five policies through
+SQLite execution and verify a single recorded effect for the retried action.
+Real-model evidence still requires a saved run with `--llm`.

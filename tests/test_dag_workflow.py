@@ -197,3 +197,31 @@ def test_unsafe_admin_scale_blocks_before_replay_writes(tmp_path: Path) -> None:
     assert pair.fault.recovery_decision["reason"] == (
         "administrator scale exceeds current CPU budget")
     assert not pair.fault.final_trace.actions
+
+
+@pytest.mark.parametrize("topology", ["chain", "fan_out", "diamond"])
+@pytest.mark.parametrize("policy", ["no_recovery", "full_restart", "always_verify",
+                                   "dependency_only", "selective_recovery"])
+def test_model_boundary_and_lost_ack_cover_every_policy(tmp_path, topology, policy):
+    """A fixture exercises model prompts and real SQLite effects, not a real API."""
+    model = StructuredModelFixture()
+    pair = run_paired(
+        task=find_task("graph-deploy-01"),
+        case=get_case("incorrect-db-port-3306"),
+        policy=policy, seed=7, workdir=tmp_path,
+        topology=topology, tool_fault="lost_ack_after_commit",
+        external_updates=(ExternalUpdate("deploy.change_ticket", "TKT-1"),),
+        model_adapter=model,
+    )
+    assert pair.clean.check.success
+    assert pair.comparison["pair_valid"]
+    assert pair.fault.check.success is (policy != "no_recovery")
+    assert pair.fault.final_trace.final_state["deploy.change_ticket"] == "TKT-1"
+    assert pair.fault.trace.actual_tokens > 0  # Fixture usage, not provider billing.
+    retry, = pair.fault.trace.tool_retry_events
+    action_id = retry["action_id"]
+    assert retry["effect_committed_before_ack_loss"]
+    assert retry["retry_returned_existing_event"]
+    assert sum(event["action_id"] == action_id for event in pair.fault.trace.events) == 1
+    assert sum(action["action_id"] == action_id for action in pair.fault.trace.actions) == 1
+    assert model.inputs
