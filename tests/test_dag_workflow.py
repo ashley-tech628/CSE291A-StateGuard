@@ -52,6 +52,46 @@ class StructuredModelFixture:
                 "usage": {"total_tokens": 10}, "latency_ms": 1.0}
 
 
+@pytest.mark.parametrize("provider_error", [False, True])
+def test_unreached_fault_target_is_recorded_without_aborting_recovery(
+    tmp_path: Path, provider_error: bool,
+) -> None:
+    class FailedFaultConfig(StructuredModelFixture):
+        def __init__(self):
+            super().__init__()
+            self.config_calls = 0
+
+        def generate_json(self, prompt, inputs):
+            if inputs.get("stage") == "config":
+                self.config_calls += 1
+                if self.config_calls == 2:
+                    return {
+                        "model": self.model, "parsed": None,
+                        "error": ("API request failed: TestError" if provider_error
+                                  else "Output parse error: ValueError"),
+                        "status": "error", "usage": None, "latency_ms": 1,
+                    }
+            return super().generate_json(prompt, inputs)
+
+    pair = run_paired(
+        task=find_task("graph-deploy-01"),
+        case=get_case("incorrect-resource-budget-verdict"),
+        policy="dependency_only", seed=7, workdir=tmp_path,
+        topology="chain", model_adapter=FailedFaultConfig(),
+    )
+    assert pair.clean.check.success
+    assert pair.fault.applied_cases == ()
+    assert pair.fault.recovery_decision == {
+        "status": "not_attempted",
+        "reason": "expected one known faulty result before replay",
+        "known_faulty_results": 0,
+    }
+    assert not pair.comparison["pair_valid"]
+    assert pair.comparison["invalid_reason"] == (
+        "api_errors_in_fault_run" if provider_error else "fault_not_injected"
+    )
+
+
 @pytest.mark.parametrize("topology,expected_recomputed", [
     ("chain", {"dependency", "resource", "planner"}),
     ("fan_out", {"dependency", "planner"}),

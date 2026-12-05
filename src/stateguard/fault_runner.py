@@ -277,6 +277,12 @@ def invalid_reason(clean: RunOutcome, fault: RunOutcome) -> str | None:
         return "api_errors_in_fault_run"
     if not clean.check.success:
         return "clean_control_failed"
+    # A failed upstream model call can prevent the scheduled fault from ever
+    # reaching its target. Such a run cannot estimate fault propagation.
+    if not fault.applied_cases:
+        return "fault_not_injected"
+    if (fault.recovery_decision or {}).get("status") == "not_attempted":
+        return "recovery_identity_unavailable"
     return None
 
 
@@ -385,20 +391,25 @@ def run_paired(
         from .recovery import recover_selectively
 
         if len(fault.applied_cases) != 1:
-            raise ValueError("selective recovery requires exactly one known faulty result")
-        recovery = recover_selectively(
-            task=task.task, db_path=workdir / "fault.sqlite3",
-            initial=fault.trace,
-            faulty_result_id=fault.applied_cases[0]["result_id"],
-            model_adapter=model_adapter,
-            mode="dependency_only" if policy == "dependency_only" else "state_aware",
-            topology=topology,
-        )
-        fault = replace(
-            fault, check=recovery.check,
-            recovery_attempts=(recovery.trace,),
-            recovery_decision=recovery.as_dict(),
-        )
+            fault = replace(fault, recovery_decision={
+                "status": "not_attempted",
+                "reason": "expected one known faulty result before replay",
+                "known_faulty_results": len(fault.applied_cases),
+            })
+        else:
+            recovery = recover_selectively(
+                task=task.task, db_path=workdir / "fault.sqlite3",
+                initial=fault.trace,
+                faulty_result_id=fault.applied_cases[0]["result_id"],
+                model_adapter=model_adapter,
+                mode="dependency_only" if policy == "dependency_only" else "state_aware",
+                topology=topology,
+            )
+            fault = replace(
+                fault, check=recovery.check,
+                recovery_attempts=(recovery.trace,),
+                recovery_decision=recovery.as_dict(),
+            )
     return PairedResult(
         task=task,
         case=case,

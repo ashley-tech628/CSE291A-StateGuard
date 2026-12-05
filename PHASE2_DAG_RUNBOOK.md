@@ -162,3 +162,9 @@ The model-boundary lost-ACK regression tests use a structured fixture, not
 TritonAI. They exercise all three topologies and all five policies through
 SQLite execution and verify a single recorded effect for the retried action.
 Real-model evidence still requires a saved run with `--llm`.
+
+If an upstream model call fails before the scheduled fault target runs, no
+fault is injected and selective replay is not attempted. The pair is recorded
+as invalid (`fault_not_injected`, or the more specific provider-error reason)
+with its trace intact; the matrix continues. A provider outage or a failed
+clean control must not be counted as evidence that a recovery policy worked.
