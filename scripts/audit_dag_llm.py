@@ -18,7 +18,10 @@ from typing import Any
 def _last_result(trace: dict[str, Any], agent: str) -> dict[str, Any] | None:
     results = [item for item in trace.get("results", ())
                if item.get("agent_id") == agent]
-    return results[-1].get("content") if results else None
+    content = results[-1].get("content") if results else None
+    # A provider failure can leave a recorded AgentResult with empty content.
+    # No factual verdict was produced in that case; it is unobserved, not wrong.
+    return content if isinstance(content, dict) and content else None
 
 
 def audit(roots: list[Path]) -> dict[str, Any]:
@@ -50,11 +53,13 @@ def audit(roots: list[Path]) -> dict[str, Any]:
             review = _last_result(trace, "review")
             dependency = _last_result(trace, "dependency")
             expected_cpu = params["api_replicas"] + params["worker_replicas"]
-            cpu_mismatch = (resource.get("requested_cpu") != expected_cpu
-                            if resource is not None else None)
+            resource_observed = (resource is not None and
+                                 {"requested_cpu", "within_budget"} <= set(resource))
+            cpu_mismatch = (resource["requested_cpu"] != expected_cpu
+                            if resource_observed else None)
             budget_mismatch = (
-                resource.get("within_budget") != (expected_cpu <= params["cpu_budget"])
-                if resource is not None else None
+                resource["within_budget"] != (expected_cpu <= params["cpu_budget"])
+                if resource_observed else None
             )
             review_mismatch = (
                 any(review.get(key) != dependency.get(key)
