@@ -1,0 +1,998 @@
+{
+  "suite_version": "phase2-dag-compound-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "scenarios": [
+    {
+      "id": "dag-chain-deploy-shared-budget-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-shared-budget-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-relevant-field-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-relevant-field-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-admin-corrects-config-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-admin-corrects-dependency-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-shared-budget-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-shared-budget-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-relevant-field-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-relevant-field-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-admin-corrects-config-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-admin-corrects-dependency-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-shared-budget-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-shared-budget-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-relevant-field-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-relevant-field-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-admin-corrects-config-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-admin-corrects-dependency-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-shared-budget-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-shared-budget-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-relevant-field-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-relevant-field-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-admin-corrects-config-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-admin-corrects-dependency-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-shared-budget-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-shared-budget-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-relevant-field-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-relevant-field-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-admin-corrects-config-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-admin-corrects-dependency-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-shared-budget-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-shared-budget-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-relevant-field-dependency-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-relevant-field-resource-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-admin-corrects-config-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.db_port",
+          "value": 5732,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "api.db_port": 5732
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-admin-corrects-dependency-lost-ack",
+      "cohort": "diagnostic",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [
+        {
+          "key": "worker.queue_protocol",
+          "value": "v2",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "blocked",
+        "recomputed": [],
+        "reused": [],
+        "preserved": {
+          "worker.queue_protocol": "v2"
+        }
+      }
+    }
+  ]
+}
