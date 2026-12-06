@@ -151,8 +151,10 @@ def main() -> int:
         return 0
 
     adapter = None
+    prompt_version = None
     if args.llm:
-        from stateguard.model_adapter import ModelAdapter
+        from stateguard.model_adapter import ModelAdapter, PROMPT_VERSION
+        prompt_version = PROMPT_VERSION
         adapter = ModelAdapter(
             model=args.model, max_attempts=args.max_attempts,
             request_interval_seconds=args.request_interval,
@@ -172,6 +174,7 @@ def main() -> int:
         "planned_pairs": planned,
         "backend": "real-model" if adapter else "deterministic",
         "model": getattr(adapter, "model", None),
+        "prompt_version": prompt_version,
         "max_attempts": args.max_attempts if adapter else None,
         "request_interval_seconds": args.request_interval if adapter else None,
         "max_total_tokens": args.max_total_tokens,

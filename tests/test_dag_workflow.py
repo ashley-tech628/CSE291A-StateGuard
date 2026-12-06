@@ -162,6 +162,57 @@ def test_model_calls_receive_real_graph_parents(
     assert pair.fault.final_trace.actual_tokens > 0
 
 
+def test_model_contract_names_both_resource_inputs_and_review_source(tmp_path: Path) -> None:
+    class CapturePrompts(StructuredModelFixture):
+        def __init__(self) -> None:
+            super().__init__()
+            self.prompts: dict[str, str] = {}
+
+        def generate_json(self, prompt: str, inputs: dict) -> dict:
+            self.prompts[inputs.get("stage", "planner")] = prompt
+            return super().generate_json(prompt, inputs)
+
+    model = CapturePrompts()
+    pair = run_paired(
+        task=find_task("graph-deploy-01"),
+        case=get_case("incorrect-resource-budget-verdict"),
+        policy="selective_recovery", seed=7, workdir=tmp_path,
+        topology="diamond", external_updates=(), model_adapter=model,
+    )
+    assert pair.clean.check.success
+    assert "observed_state['api.replicas']['value'] +" in model.prompts["resource"]
+    assert "observed_state['worker.replicas']['value']" in model.prompts["resource"]
+    assert "parent_results['resource']['content'] exactly" in model.prompts["review"]
+
+
+@pytest.mark.parametrize("corruption", ["resource_cpu", "review_budget"])
+def test_always_verify_rejects_historical_clean_errors(
+    tmp_path: Path, corruption: str,
+) -> None:
+    class WrongFact(StructuredModelFixture):
+        def generate_json(self, prompt: str, inputs: dict) -> dict:
+            output = super().generate_json(prompt, inputs)
+            if corruption == "resource_cpu" and inputs.get("stage") == "resource":
+                output["parsed"]["requested_cpu"] -= 2
+            if corruption == "review_budget" and inputs.get("stage") == "review":
+                output["parsed"]["within_budget"] = not output["parsed"]["within_budget"]
+            return output
+
+    pair = run_paired(
+        task=find_task("graph-deploy-01"),
+        case=get_case("incorrect-resource-budget-verdict"),
+        policy="always_verify", seed=7, workdir=tmp_path,
+        topology="diamond", external_updates=(), model_adapter=WrongFact(),
+    )
+    assert not pair.clean.check.success
+    assert not pair.comparison["pair_valid"]
+    event = next(item for item in pair.clean.trace.verification_events
+                 if item["valid"] is False)
+    assert event["agent_id"] == ("resource" if corruption == "resource_cpu" else "review")
+    assert event["retry_valid"] is False
+    assert not pair.clean.trace.actions
+
+
 @pytest.mark.parametrize("topology", ["chain", "fan_out", "diamond"])
 def test_lost_ack_retries_one_committed_effect(
     tmp_path: Path, topology: str,

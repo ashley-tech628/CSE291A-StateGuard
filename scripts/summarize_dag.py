@@ -122,7 +122,7 @@ def aggregate(run_dirs: list[Path]) -> dict[str, Any]:
     if len(suite_hashes) != 1 or any(tuple(item["policies"]) != policies for item in manifests):
         raise ValueError("shards have different suites or policy sets")
     for field in ("backend", "model", "source_commit", "source_dirty", "max_attempts",
-                  "request_interval_seconds", "event_boundary"):
+                  "request_interval_seconds", "event_boundary", "prompt_version"):
         if any(item.get(field) != manifests[0].get(field) for item in manifests):
             raise ValueError(f"shards have different {field}")
     if len(set(schedule_available)) != 1:
@@ -167,6 +167,7 @@ def aggregate(run_dirs: list[Path]) -> dict[str, Any]:
         "suite_sha256": next(iter(suite_hashes)),
         "source_commit": manifests[0]["source_commit"],
         "backend": manifests[0]["backend"], "model": manifests[0]["model"],
+        "prompt_version": manifests[0].get("prompt_version"),
         "shards": len(run_dirs), "recorded_pairs": len(rows),
         "planned_pairs": sum(item["planned_pairs"] for item in statuses),
         "schedule_coverage_available": all(schedule_available),

@@ -29,6 +29,8 @@ def merge(shards: list[Path], output: Path) -> dict:
                 raise ValueError(f"shards disagree on {field}")
         if len(manifest["seeds"]) != 1:
             raise ValueError("each shard must contain exactly one seed")
+        if manifest.get("prompt_version") != reference.get("prompt_version"):
+            raise ValueError("shards disagree on prompt_version")
     seeds = [manifest["seeds"][0] for manifest in manifests]
     if len(set(seeds)) != len(seeds):
         raise ValueError("overlapping seed shards")
