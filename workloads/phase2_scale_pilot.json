@@ -1,0 +1,113 @@
+{
+  "suite_version": "phase2-scale-pilot-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "seeds": [
+    7
+  ],
+  "workload_note": "Synthetic scaling of fixed-size structured deployment facts. Chain extensions are model handoffs; fan-out extensions are repeated resource assessments. All branch verdicts gate Planner. Agent count includes Planner and excludes Python Executor. Execution is serial. This measures dependency-scope scaling, not parallel speedup, diverse agent capabilities, or real fleet size. Task parameters and fault roots are held fixed across sizes. Within-family scaling is primary; cross-family results change stage roles.",
+  "scenarios": [
+    {
+      "id": "scale-chain-4-dependency",
+      "cohort": "primary",
+      "topology": "scale-chain-4",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-12-dependency",
+      "cohort": "primary",
+      "topology": "scale-chain-12",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "handoff-03",
+          "handoff-04",
+          "handoff-05",
+          "handoff-06",
+          "handoff-07",
+          "handoff-08",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-4-dependency",
+      "cohort": "primary",
+      "topology": "scale-fanout-4",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-12-dependency",
+      "cohort": "primary",
+      "topology": "scale-fanout-12",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource",
+          "resource-01",
+          "resource-02",
+          "resource-03",
+          "resource-04",
+          "resource-05",
+          "resource-06",
+          "resource-07",
+          "resource-08"
+        ],
+        "preserved": {}
+      }
+    }
+  ]
+}
