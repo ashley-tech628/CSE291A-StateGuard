@@ -139,3 +139,12 @@ keep success alongside cost. The oracle's necessary recomputation grows with
 a chain's downstream depth; fan-out recovery can retain more sibling results
 as width increases. These are hypotheses to validate, not prewritten real-model
 conclusions. Back up traces and manifests before stopping the EC2 instance.
+
+## Completed run and offline analysis
+
+The 500-pair real-model run is summarized in
+[`docs/topology-scale-results/README.md`](docs/topology-scale-results/README.md).
+That folder contains source summary copies, size-specific statistics, figures,
+provider exclusions, failure evidence and a separate offline reuse audit.
+Reproduce the analysis from the original trace archive with
+`scripts/analyze_topology_scale.py`; no new inference is needed.
