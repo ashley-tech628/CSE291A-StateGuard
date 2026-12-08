@@ -50,6 +50,30 @@ def classify_block(pair: dict) -> tuple[str, list[str], int]:
     return verdict, overwritten, len(recovery_events)
 
 
+def clean_semantic_mismatches(pair: dict) -> list[str]:
+    """Compare saved clean outputs with their tool inputs and parent results."""
+    trace = pair["clean"]["trace"]
+    by_result = {result["result_id"]: result for result in trace["results"]}
+    by_call = {call["result_id"]: call for call in trace["model_calls"]}
+    findings = set()
+    for result in trace["results"]:
+        if result["agent_id"] == "resource" and result["result_id"] in by_call:
+            call = by_call[result["result_id"]]
+            observed = json.loads(call["messages"][1]["content"])["observed_state"]
+            requested = (observed["api.replicas"]["value"]
+                         + observed["worker.replicas"]["value"])
+            if result["content"].get("requested_cpu") != requested:
+                findings.add("resource_cpu_miscalculation")
+        if result["agent_id"] == "review":
+            parents = [by_result.get(parent) for parent in result["parent_result_ids"]]
+            resource = next((parent for parent in parents if parent
+                             and parent["agent_id"] == "resource"), None)
+            if resource and (result["content"].get("within_budget") !=
+                             resource["content"].get("within_budget")):
+                findings.add("review_budget_inversion")
+    return sorted(findings) or ["other_clean_failure"]
+
+
 def analyze(inputs: list[Path]) -> dict:
     rows = []
     roots = {}
@@ -90,6 +114,15 @@ def analyze(inputs: list[Path]) -> dict:
         for group in excluded.values() for row in group.values()
         if row["pair_valid"] != "True"
     )
+    clean_mismatches = Counter()
+    for (scenario_id, seed), group in excluded.items():
+        for policy, row in group.items():
+            if row["invalid_reason"] != "clean_control_failed":
+                continue
+            path = (roots[(scenario_id, seed, policy)] / "pairs" / scenario_id /
+                    seed / policy / "paired.json")
+            pair = json.loads(path.read_text(encoding="utf-8"))
+            clean_mismatches.update(clean_semantic_mismatches(pair))
 
     policies = {}
     blocks = []
@@ -144,6 +177,7 @@ def analyze(inputs: list[Path]) -> dict:
             {"policy": policy, "reason": reason, "count": count}
             for (policy, reason), count in sorted(invalid_pairs.items())
         ],
+        "invalid_primary_clean_semantic_mismatches": dict(sorted(clean_mismatches.items())),
         "policies": policies,
         "blocked_recoveries": blocks,
         "blocked_classification_counts": {

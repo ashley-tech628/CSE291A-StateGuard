@@ -29,6 +29,10 @@ relevant-field cells. There are 27 invalid primary policy pairs, all labeled
 `clean_control_failed`. The one recorded clean-run API error belongs to the
 separate diagnostic cohort. This concentration of exclusions, especially in
 diamond, limits generalization from the matched subset.
+The saved clean traces show 9 policy pairs with a Resource CPU-sum mismatch and
+19 with a Review budget-boolean mismatch; one pair has both. These counts
+cover the 27 invalid primary policy pairs and are derived from the model's
+saved observable inputs and parent results, not from provider error labels.
 
 The saved traces distinguish two meanings of `blocked`:
 

@@ -34,6 +34,10 @@ concentrated in diamond (10), versus fan-out (4) and chain (3). Report these
 counts with the 55-cell matched result; a 55/72 complete-case estimate may be
 selected toward easier cases. One clean-run provider error appears in the
 diagnostic cohort, not the primary cohort.
+The 27 invalid primary policy pairs exhibit 9 Resource CPU-sum errors and 19
+Review budget-boolean copy errors in the saved clean traces (one pair has
+both). These are semantic model-output failures under the older v2 prompt,
+not runner failures or a reason to silently discard the cases.
 
 The final `blocked` label needs temporal interpretation. On B's matched cells,
 28 of Dependency Only's 31 blocked recoveries wrote over an administrator
