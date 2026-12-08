@@ -1,0 +1,390 @@
+{
+  "scheduled_runs": 180,
+  "recorded_runs": 180,
+  "valid_runs": 169,
+  "diagnostic_runs": 60,
+  "matched_scenario_seeds": 17,
+  "matched_runs": 85,
+  "exclusions": [
+    {
+      "scenario_id": "dag-chain-deploy-shared-budget-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "always_verify": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "dag-chain-deploy-admin-corrects-config-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-chain-deploy-admin-corrects-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-chain-repair-shared-budget-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "always_verify": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "dag-chain-repair-admin-corrects-config-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-chain-repair-admin-corrects-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-shared-budget-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "always_verify": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-admin-corrects-config-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-admin-corrects-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-shared-budget-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "always_verify": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-admin-corrects-config-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-admin-corrects-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-shared-budget-resource-lost-ack",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "full_restart": "clean_control_failed",
+        "dependency_only": "clean_control_failed",
+        "selective_recovery": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-admin-corrects-config-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-admin-corrects-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-diamond-repair-shared-budget-resource-lost-ack",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "no_recovery": "clean_control_failed",
+        "always_verify": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "dag-diamond-repair-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "full_restart": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "dag-diamond-repair-admin-corrects-config-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "diagnostic_only",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    },
+    {
+      "scenario_id": "dag-diamond-repair-admin-corrects-dependency-lost-ack",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "api_errors_in_clean_run",
+        "full_restart": "diagnostic_only",
+        "always_verify": "diagnostic_only",
+        "dependency_only": "diagnostic_only",
+        "selective_recovery": "diagnostic_only"
+      }
+    }
+  ],
+  "policies": {
+    "no_recovery": {
+      "runs": 17,
+      "task_success": 3,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 0.0,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 1330.0,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 21474.879
+    },
+    "full_restart": {
+      "runs": 17,
+      "task_success": 16,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 4.294,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 2675.0,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 42999.53
+    },
+    "always_verify": {
+      "runs": 17,
+      "task_success": 14,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 0.0,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 1635.118,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 26534.736
+    },
+    "dependency_only": {
+      "runs": 17,
+      "task_success": 6,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 2.412,
+      "mean_retained_results": 1.882,
+      "mean_actual_tokens": 2217.588,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 33526.385
+    },
+    "selective_recovery": {
+      "runs": 17,
+      "task_success": 16,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 2.706,
+      "mean_retained_results": 1.588,
+      "mean_actual_tokens": 2364.941,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 34990.147
+    }
+  },
+  "by_fault_class": {
+    "accidental": {
+      "no_recovery": {
+        "runs": 17,
+        "task_success": 3,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 1330.0,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 21474.879
+      },
+      "full_restart": {
+        "runs": 17,
+        "task_success": 16,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 4.294,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 2675.0,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 42999.53
+      },
+      "always_verify": {
+        "runs": 17,
+        "task_success": 14,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 1635.118,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 26534.736
+      },
+      "dependency_only": {
+        "runs": 17,
+        "task_success": 6,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 2.412,
+        "mean_retained_results": 1.882,
+        "mean_actual_tokens": 2217.588,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 33526.385
+      },
+      "selective_recovery": {
+        "runs": 17,
+        "task_success": 16,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 2.706,
+        "mean_retained_results": 1.588,
+        "mean_actual_tokens": 2364.941,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 34990.147
+      }
+    }
+  },
+  "note": "Matched summaries use only scenario/seed cells valid under every policy. Fault-side cost includes recovery; clean-control cost is separate. Do not pool accidental task success with adversarial safety outcomes.",
+  "deterministic_oracle_failures": [],
+  "unpreserved_external_updates": [
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "dag-diamond-repair-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only"
+    }
+  ],
+  "execution_failures": [],
+  "stop_reason": null
+}

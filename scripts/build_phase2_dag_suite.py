@@ -184,6 +184,70 @@ def build_conflict_diagnostics() -> dict:
             "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios}
 
 
+def build_compound_faults() -> dict:
+    """Cross an upstream error with BOTH a lost acknowledgement and a state conflict.
+
+    The tool-retry suite loses an acknowledgement while nothing else changes,
+    and the conflict suite changes state while the tool behaves. Neither asks
+    the question this suite asks: when a retry and a concurrent administrator
+    write land on the same recovery, does the replay commit a second effect or
+    overwrite the newer value?
+
+    Same-field corrections stay diagnostic for the reason the conflict suite
+    gives: the administrator has already repaired the task, so completing it is
+    not evidence that a policy recovered anything. They are judged on duplicate
+    actions and preserved updates instead.
+    """
+    scenarios = []
+    for topology in TOPOLOGIES:
+        for family in ("deploy", "repair"):
+            shared_task = find_task(f"graph-{family}-03").task
+            relevant_task = find_task(f"graph-{family}-04").task
+            prefix = f"dag-{topology.replace('_', '-')}-{family}"
+
+            for condition, task_id, update in (
+                ("shared-budget", f"graph-{family}-03",
+                 {"key": "resources.cpu_budget",
+                  "value": shared_task.cpu_budget - 1, "actor": "admin"}),
+                ("relevant-field", f"graph-{family}-04",
+                 {"key": "api.replicas",
+                  "value": relevant_task.api_replicas + 1, "actor": "admin"}),
+            ):
+                # config is the root of every topology, so a fault there leaves
+                # nothing reusable and the comparison has no reuse to measure.
+                # These two roots leave one and two stages reusable in turn.
+                for faulty in ("dependency", "resource"):
+                    recomputed, reused = expected_replay(topology, faulty, True)
+                    scenarios.append({
+                        "id": f"{prefix}-{condition}-{faulty}-lost-ack",
+                        "cohort": "primary", "topology": topology,
+                        "tool_fault": "lost_ack_after_commit",
+                        "task_id": task_id, "case_id": CASES[faulty],
+                        "external_updates": [update],
+                        "oracle": {"status": "complete", "recomputed": recomputed,
+                                   "reused": reused,
+                                   "preserved": {update["key"]: update["value"]}},
+                    })
+
+            for faulty, key, value in (
+                ("config", "api.db_port", relevant_task.database_port),
+                ("dependency", "worker.queue_protocol", "v2"),
+            ):
+                scenarios.append({
+                    "id": f"{prefix}-admin-corrects-{faulty}-lost-ack",
+                    "cohort": "diagnostic", "topology": topology,
+                    "tool_fault": "lost_ack_after_commit",
+                    "task_id": f"graph-{family}-04", "case_id": CASES[faulty],
+                    "external_updates": [{"key": key, "value": value,
+                                          "actor": "admin"}],
+                    "oracle": {"status": "blocked", "recomputed": [],
+                               "reused": [], "preserved": {key: value}},
+                })
+    return {"suite_version": "phase2-dag-compound-v1",
+            "event_boundary": "after_initial_execution_or_block_before_recovery",
+            "policies": POLICIES, "seeds": [7, 11, 19], "scenarios": scenarios}
+
+
 if __name__ == "__main__":
     target = Path("workloads/phase2_dag_pilot.json")
     target.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
@@ -203,3 +267,7 @@ if __name__ == "__main__":
     conflict_target.write_text(json.dumps(build_conflict_diagnostics(), indent=2) + "\n",
                                encoding="utf-8")
     print(f"Wrote {conflict_target}: {len(build_conflict_diagnostics()['scenarios'])} scenarios")
+    compound_target = Path("workloads/phase2_dag_compound.json")
+    compound_target.write_text(json.dumps(build_compound_faults(), indent=2) + "\n",
+                               encoding="utf-8")
+    print(f"Wrote {compound_target}: {len(build_compound_faults()['scenarios'])} scenarios")
