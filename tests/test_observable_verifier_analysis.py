@@ -1,6 +1,8 @@
 """The offline reference checks only the evidence sent to the verifier."""
 
-from scripts.analyze_observable_verifier import paired_comparison, reference_verdict
+from scripts.analyze_observable_verifier import (
+    combined_comparison, paired_comparison, reference_verdict,
+)
 
 
 def _observed(**values):
@@ -59,3 +61,24 @@ def test_cost_contrast_uses_only_mutually_completed_cells():
     assert result["effect"]["mutually_completed_cells"] == 1
     assert result["effect"]["token_saving_pct"] == 20
     assert result["effect"]["latency_saving_pct"] == 20
+
+
+def test_cost_complete_denominator_can_be_smaller_than_success_denominator():
+    def row(success, tokens):
+        return {"fault_success": str(success), "actual_tokens_fault": str(tokens),
+                "latency_ms_fault": str(tokens * 10)}
+
+    matched = {
+        ("scenario-a", "7"): {"observable_verify": row(True, 80),
+                              "full_restart": row(True, 100)},
+        ("scenario-b", "7"): {"observable_verify": row(False, 10),
+                              "full_restart": row(True, 100)},
+    }
+    result = combined_comparison(
+        matched, {("scenario-a", "7"): matched[("scenario-a", "7")]},
+        "observable_verify", "full_restart",
+    )
+    assert result["matched_cells"] == 2
+    assert result["cost_complete_cells"] == 1
+    assert result["effect"]["completion_difference_pp"] == -50
+    assert result["effect"]["token_saving_pct"] == 20

@@ -117,6 +117,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("results/phase2-core"))
     parser.add_argument("--scenarios", nargs="*", help="subset of scenario IDs")
     parser.add_argument("--seeds", nargs="*", type=int, help="subset of pinned seeds")
+    parser.add_argument("--policies", nargs="+",
+                        help="subset of policies pinned in the suite")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--llm", action="store_true")
     parser.add_argument("--model")
@@ -131,7 +133,11 @@ def main() -> int:
     if args.max_total_tokens is not None and args.max_total_tokens < 1:
         parser.error("max-total-tokens must be positive")
     suite = load_suite(args.suite)
-    if "observable_verify" in suite.policies and not args.llm and not args.dry_run:
+    policies = tuple(args.policies) if args.policies is not None else suite.policies
+    if (len(policies) != len(set(policies)) or not policies
+            or not set(policies) <= set(suite.policies)):
+        parser.error("policies must be distinct and drawn from the pinned suite")
+    if "observable_verify" in policies and not args.llm and not args.dry_run:
         parser.error("observable_verify requires --llm and a configured model adapter")
     scenarios = [s for s in suite.scenarios
                  if args.scenarios is None or s.scenario_id in args.scenarios]
@@ -143,7 +149,6 @@ def main() -> int:
     if len(seeds) != len(set(seeds)) or not set(seeds) <= set(suite.seeds):
         parser.error("seeds must be distinct and drawn from the pinned suite")
 
-    policies = suite.policies
     planned = len(scenarios) * len(seeds) * len(policies)
     print(f"Phase 2: {len(scenarios)} scenarios x {len(seeds)} seeds x "
           f"{len(policies)} policies = {planned} clean/fault pairs")

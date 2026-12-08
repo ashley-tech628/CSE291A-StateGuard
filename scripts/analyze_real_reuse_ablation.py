@@ -72,11 +72,17 @@ def analyze(roots: list[Path]) -> dict:
         raise ValueError("one condition is missing in a scenario-seed cell")
     matched = {key: group for key, group in grouped.items()
                if all(row["pair_valid"] == "True" for row in group.values())}
+    cost_complete = {key: group for key, group in matched.items()
+                     if all(int(row["usage_missing_calls_clean"]) == 0
+                            and int(row["usage_missing_calls_fault"]) == 0
+                            for row in group.values())}
     by_scenario = defaultdict(list)
     for (scenario_id, _seed), group in matched.items():
         by_scenario[scenario_id].append(group)
     groups = [group for bucket in by_scenario.values() for group in bucket]
     estimate = contrast(groups) if groups else None
+    cost_groups = [group for group in cost_complete.values()]
+    cost_estimate = contrast(cost_groups) if cost_groups else None
     intervals = None
     if groups:
         rng = random.Random(BOOTSTRAP_SEED)
@@ -96,18 +102,40 @@ def analyze(roots: list[Path]) -> dict:
             for name in ("completion_difference_pp", "token_saving_pct",
                          "latency_saving_pct")
         }
+    cost_intervals = None
+    if cost_groups:
+        by_cost_scenario = defaultdict(list)
+        for (scenario_id, _seed), group in cost_complete.items():
+            by_cost_scenario[scenario_id].append(group)
+        names = sorted(by_cost_scenario)
+        rng = random.Random(BOOTSTRAP_SEED)
+        draws = defaultdict(list)
+        for _ in range(BOOTSTRAP_DRAWS):
+            sample = [group for name in rng.choices(names, k=len(names))
+                      for group in by_cost_scenario[name]]
+            result = contrast(sample)
+            for name in ("token_saving_pct", "latency_saving_pct"):
+                if result[name] is not None:
+                    draws[name].append(result[name])
+        cost_intervals = {
+            name: [round(percentile(draws[name], 0.025), 2),
+                   round(percentile(draws[name], 0.975), 2)] if draws[name] else None
+            for name in ("token_saving_pct", "latency_saving_pct")
+        }
     policies = {}
     for condition in sorted(CONDITIONS):
         selected = [group[condition] for group in matched.values()]
+        cost_selected = [group[condition] for group in cost_complete.values()]
         policies[condition] = {
             "completed": sum(row["fault_success"] == "True" for row in selected),
             "matched_denominator": len(selected),
+            "cost_complete_denominator": len(cost_selected),
             "mean_fault_tokens": (round(sum(float(row["actual_tokens_fault"])
-                                            for row in selected) / len(selected), 1)
-                                  if selected else None),
+                                            for row in cost_selected) / len(cost_selected), 1)
+                                  if cost_selected else None),
             "mean_fault_seconds": (round(sum(float(row["latency_ms_fault"])
-                                             for row in selected) / len(selected) / 1000, 2)
-                                   if selected else None),
+                                             for row in cost_selected) / len(cost_selected) / 1000, 2)
+                                   if cost_selected else None),
             "mean_recomputed_stages": (round(sum(int(row["recomputed_stages"])
                                                    for row in selected) / len(selected), 2)
                                        if selected else None),
@@ -120,6 +148,7 @@ def analyze(roots: list[Path]) -> dict:
         "planned_pairs": sum(status["planned_pairs"] for status in statuses),
         "recorded_pairs": sum(status["recorded_pairs"] for status in statuses),
         "scheduled_cells": len(grouped), "matched_cells": len(matched),
+        "cost_complete_cells": len(cost_complete),
         "scenario_clusters": len(by_scenario),
         "invalid_pairs": [
             {"scenario_id": scenario_id, "seed": int(seed), "condition": condition,
@@ -138,9 +167,22 @@ def analyze(roots: list[Path]) -> dict:
                                     for group in grouped.values()})
         },
         "conditions": policies,
-        "paired_effect": ({key: round(value, 2) if isinstance(value, float) else value
-                           for key, value in estimate.items()} if estimate else None),
-        "scenario_cluster_bootstrap_95_pct": intervals,
+        "paired_effect": ({
+            "completion_difference_pp": round(estimate["completion_difference_pp"], 2),
+            "mutually_completed_cost_cells": (
+                cost_estimate["mutually_completed_cells"] if cost_estimate else 0),
+            "token_saving_pct": (round(cost_estimate["token_saving_pct"], 2)
+                                 if cost_estimate and cost_estimate["token_saving_pct"] is not None
+                                 else None),
+            "latency_saving_pct": (round(cost_estimate["latency_saving_pct"], 2)
+                                   if cost_estimate and cost_estimate["latency_saving_pct"] is not None
+                                   else None),
+        } if estimate else None),
+        "scenario_cluster_bootstrap_95_pct": ({
+            "completion_difference_pp": intervals["completion_difference_pp"],
+            "token_saving_pct": (cost_intervals or {}).get("token_saving_pct"),
+            "latency_saving_pct": (cost_intervals or {}).get("latency_saving_pct"),
+        } if intervals else None),
         "bootstrap_draws": BOOTSTRAP_DRAWS, "bootstrap_seed": BOOTSTRAP_SEED,
         "limits": "The no-reuse condition retains provenance-based safety preflight and version checks. Costs are paired only when both conditions complete. Provider alias weights and response sampling are not pinned.",
     }

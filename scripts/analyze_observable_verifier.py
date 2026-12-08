@@ -83,6 +83,39 @@ def paired_comparison(matched: dict, first: str, second: str) -> dict:
     }
 
 
+def combined_comparison(matched: dict, cost_complete: dict,
+                        first: str, second: str) -> dict:
+    all_valid = paired_comparison(matched, first, second)
+    cost_valid = paired_comparison(cost_complete, first, second)
+    if not all_valid["effect"]:
+        return {"matched_cells": 0, "cost_complete_cells": 0, "effect": None}
+    return {
+        "matched_cells": all_valid["matched_cells"],
+        "cost_complete_cells": cost_valid["matched_cells"],
+        "scenario_clusters": all_valid["scenario_clusters"],
+        "effect": {
+            "completion_difference_pp": all_valid["effect"]["completion_difference_pp"],
+            "mutually_completed_cost_cells": (
+                cost_valid["effect"]["mutually_completed_cells"]
+                if cost_valid["effect"] else 0
+            ),
+            "token_saving_pct": (cost_valid["effect"]["token_saving_pct"]
+                                 if cost_valid["effect"] else None),
+            "latency_saving_pct": (cost_valid["effect"]["latency_saving_pct"]
+                                   if cost_valid["effect"] else None),
+        },
+        "scenario_cluster_bootstrap_95_pct": {
+            "completion_difference_pp": all_valid[
+                "scenario_cluster_bootstrap_95_pct"]["completion_difference_pp"],
+            "token_saving_pct": (cost_valid["scenario_cluster_bootstrap_95_pct"][
+                "token_saving_pct"] if cost_valid["effect"] else None),
+            "latency_saving_pct": (cost_valid["scenario_cluster_bootstrap_95_pct"][
+                "latency_saving_pct"] if cost_valid["effect"] else None),
+        },
+        "bootstrap_draws": BOOTSTRAP_DRAWS, "bootstrap_seed": BOOTSTRAP_SEED,
+    }
+
+
 def reference_verdict(data: dict) -> bool:
     role = data["role"]
     candidate = data["candidate"]
@@ -172,22 +205,28 @@ def analyze(inputs: list[Path]) -> dict:
         raise ValueError("missing policy rows in a scenario-seed cell")
     matched = {key: group for key, group in cells.items()
                if all(row["pair_valid"] == "True" for row in group.values())}
+    cost_complete = {key: group for key, group in matched.items()
+                     if all(int(row["usage_missing_calls_clean"]) == 0
+                            and int(row["usage_missing_calls_fault"]) == 0
+                            for row in group.values())}
     invalid = Counter((row["policy"], row["invalid_reason"])
                       for group in cells.values() for row in group.values()
                       if row["pair_valid"] != "True")
     policy_results = {}
     for policy in POLICIES:
         selected = [group[policy] for group in matched.values()]
+        cost_selected = [group[policy] for group in cost_complete.values()]
         policy_results[policy] = {
             "completed": sum(row["fault_success"] == "True" for row in selected),
             "matched_denominator": len(selected),
+            "cost_complete_denominator": len(cost_selected),
             "mean_fault_tokens": (
-                round(sum(float(row["actual_tokens_fault"]) for row in selected)
-                      / len(selected), 1) if selected else None
+                round(sum(float(row["actual_tokens_fault"]) for row in cost_selected)
+                      / len(cost_selected), 1) if cost_selected else None
             ),
             "mean_fault_seconds": (
-                round(sum(float(row["latency_ms_fault"]) for row in selected)
-                      / len(selected) / 1000, 2) if selected else None
+                round(sum(float(row["latency_ms_fault"]) for row in cost_selected)
+                      / len(cost_selected) / 1000, 2) if cost_selected else None
             ),
             "mean_fault_model_calls": (
                 round(sum(int(row["model_calls_fault"]) for row in selected)
@@ -203,16 +242,19 @@ def analyze(inputs: list[Path]) -> dict:
     by_topology = {}
     for topology, scheduled in sorted(scheduled_topologies.items()):
         subset = matched_topologies[topology]
+        cost_subset = [group for group in cost_complete.values()
+                       if next(iter(group.values()))["topology"] == topology]
         by_topology[topology] = {
             "scheduled_cells": scheduled,
             "matched_cells": len(subset),
+            "cost_complete_cells": len(cost_subset),
             "completed": {
                 policy: sum(group[policy]["fault_success"] == "True"
                             for group in subset) for policy in POLICIES
             },
-            "observable_vs_restart": (
-                _paired_effect(subset, "observable_verify", "full_restart")
-                if subset else None
+            "observable_vs_restart_cost_complete": (
+                _paired_effect(cost_subset, "observable_verify", "full_restart")
+                if cost_subset else None
             ),
         }
 
@@ -247,15 +289,20 @@ def analyze(inputs: list[Path]) -> dict:
                             matched_cell=(scenario_id, seed) in matched)
                 decisions.append(call)
     mismatches = Counter()
+    by_role = defaultdict(Counter)
+    by_run = defaultdict(Counter)
     for call in decisions:
         if call["model_valid"] is None:
-            mismatches["verifier_call_error"] += 1
+            category = "verifier_call_error"
         elif call["model_valid"] and not call["expected_valid"]:
-            mismatches["false_accept"] += 1
+            category = "false_accept"
         elif not call["model_valid"] and call["expected_valid"]:
-            mismatches["false_reject"] += 1
+            category = "false_reject"
         else:
-            mismatches["agreement"] += 1
+            category = "agreement"
+        mismatches[category] += 1
+        by_role[call["role"]][category] += 1
+        by_run[call["run"]][category] += 1
     return {
         "source": {
             "commit": manifests[0]["source_commit"],
@@ -267,6 +314,7 @@ def analyze(inputs: list[Path]) -> dict:
         "recorded_pairs": len(rows),
         "scheduled_cells": len(cells),
         "matched_cells": len(matched),
+        "cost_complete_cells": len(cost_complete),
         "invalid_policy_pairs": [
             {"policy": policy, "reason": reason, "count": count}
             for (policy, reason), count in sorted(invalid.items())
@@ -274,8 +322,8 @@ def analyze(inputs: list[Path]) -> dict:
         "policies": policy_results,
         "by_topology": by_topology,
         "paired_comparisons": {
-            f"observable_verify_vs_{other}": paired_comparison(
-                matched, "observable_verify", other
+            f"observable_verify_vs_{other}": combined_comparison(
+                matched, cost_complete, "observable_verify", other
             ) for other in ("always_verify", "selective_recovery", "full_restart")
         },
         "verifier": {
@@ -285,8 +333,20 @@ def analyze(inputs: list[Path]) -> dict:
             "model_calls_clean_and_fault": len(decisions),
             "explicit_state_reads_clean_and_fault": state_reads,
             "judgment_audit": dict(mismatches),
+            "judgment_audit_by_role": {key: dict(value) for key, value in sorted(by_role.items())},
+            "judgment_audit_by_run": {key: dict(value) for key, value in sorted(by_run.items())},
             "provider_tokens_clean_and_fault": sum(
                 call["provider_tokens"] or 0 for call in decisions
+            ),
+            "provider_tokens_by_run": {
+                run: sum(call["provider_tokens"] or 0 for call in decisions
+                         if call["run"] == run)
+                for run in ("clean", "fault")
+            },
+            "mean_verifier_tokens_per_matched_fault_run": (
+                round(sum(call["provider_tokens"] or 0 for call in decisions
+                          if call["run"] == "fault" and call["matched_cell"])
+                      / len(matched), 1) if matched else None
             ),
             "calls_with_missing_usage": sum(
                 call["provider_tokens"] is None for call in decisions
