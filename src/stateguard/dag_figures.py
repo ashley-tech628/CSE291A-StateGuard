@@ -97,14 +97,41 @@ def read_rows(path: Path) -> list[dict[str, Any]]:
     return [{k: _coerce(v, k) for k, v in row.items()} for row in raw]
 
 
-def load_run(run_dir: Path) -> list[dict[str, Any]]:
-    """Read every summary.csv under ``run_dir``, so sharded runs merge."""
-    paths = sorted(run_dir.rglob("summary.csv"))
+REQUIRED_FIELDS = frozenset({
+    "scenario_id", "policy", "seed", "pair_valid", "topology",
+})
+
+
+def load_run(run_dirs: Path | Iterable[Path]) -> list[dict[str, Any]]:
+    """Read every Phase 2 DAG summary.csv under the given directories.
+
+    Sharded runs merge, and several run directories can be read together so a
+    suite split one seed per directory still yields one matched cohort.
+
+    A results tree also holds Phase 1 pairs and the single-question Phase 2
+    exports, whose columns are unrelated. Those are skipped rather than read
+    into a comparison they cannot answer; only the absence of ANY DAG summary
+    is an error, because that means the caller named the wrong directory.
+    """
+    if isinstance(run_dirs, Path):
+        run_dirs = [run_dirs]
+    run_dirs = list(run_dirs)
+    paths = sorted({p for d in run_dirs for p in d.rglob("summary.csv")})
     if not paths:
-        raise FileNotFoundError(f"no summary.csv under {run_dir}")
+        raise FileNotFoundError(f"no summary.csv under {[str(d) for d in run_dirs]}")
     rows: list[dict[str, Any]] = []
+    skipped: list[str] = []
     for path in paths:
-        rows.extend(read_rows(path))
+        batch = read_rows(path)
+        if batch and not REQUIRED_FIELDS <= batch[0].keys():
+            skipped.append(str(path))
+            continue
+        rows.extend(batch)
+    if not rows:
+        raise FileNotFoundError(
+            f"no Phase 2 DAG summary.csv under {[str(d) for d in run_dirs]}; "
+            f"skipped {len(skipped)} file(s) with other columns"
+        )
     return rows
 
 
@@ -377,9 +404,10 @@ def build_figures(rows: Sequence[dict[str, Any]], outdir: Path) -> list[Path]:
 
 
 def analyse(
-    run_dir: Path, outdir: Path, cohort: str = "primary", with_figures: bool = True
+    run_dirs: Path | Iterable[Path], outdir: Path,
+    cohort: str = "primary", with_figures: bool = True,
 ) -> dict[str, Any]:
-    rows, report = matched_rows(load_run(run_dir), cohort=cohort)
+    rows, report = matched_rows(load_run(run_dirs), cohort=cohort)
     summary = build_summary(rows, report)
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "dag-summary.json").write_text(
@@ -392,14 +420,15 @@ def analyse(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True,
-                        help="a Phase 2 run directory (searched recursively)")
-    parser.add_argument("--output", type=Path, help="defaults to the input directory")
+    parser.add_argument("--input", type=Path, required=True, nargs="+",
+                        help="Phase 2 run directories (searched recursively); "
+                             "name one per seed to compare them as one cohort")
+    parser.add_argument("--output", type=Path, help="defaults to the first input directory")
     parser.add_argument("--cohort", default="primary", choices=["primary", "diagnostic"])
     parser.add_argument("--no-figures", action="store_true")
     args = parser.parse_args()
 
-    outdir = args.output or args.input
+    outdir = args.output or args.input[0]
     summary = analyse(args.input, outdir, cohort=args.cohort,
                       with_figures=not args.no_figures)
     print(render_markdown(summary))

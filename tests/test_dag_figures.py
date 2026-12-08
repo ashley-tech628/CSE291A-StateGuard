@@ -83,6 +83,47 @@ def test_load_run_without_any_summary_is_an_error(tmp_path):
         load_run(tmp_path)
 
 
+def write_foreign_csv(path, header=("pair_id", "task_id", "success")):
+    """A Phase 1 paired export: same filename, unrelated columns."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(header))
+        writer.writeheader()
+        writer.writerow(dict.fromkeys(header, "x"))
+    return path
+
+
+def test_load_run_skips_summaries_from_other_experiments(tmp_path):
+    """A results tree holds Phase 1 pairs too; they are not DAG cells."""
+    write_csv(tmp_path / "dag" / "summary.csv", full_cell())
+    write_foreign_csv(tmp_path / "phase1" / "summary.csv")
+    rows = load_run(tmp_path)
+    assert len(rows) == 5
+    assert {r["policy"] for r in rows} == set(POLICY_ORDER)
+
+
+def test_load_run_errors_when_every_summary_is_foreign(tmp_path):
+    """Pointing at the wrong tree must say so, not silently compare nothing."""
+    write_foreign_csv(tmp_path / "phase1" / "summary.csv")
+    with pytest.raises(FileNotFoundError):
+        load_run(tmp_path)
+
+
+def test_load_run_reads_several_directories_as_one_cohort(tmp_path):
+    """Seeds run as separate processes land in separate directories."""
+    seed7 = write_csv(tmp_path / "seed7" / "summary.csv", full_cell(seed=7)).parent
+    seed11 = write_csv(tmp_path / "seed11" / "summary.csv", full_cell(seed=11)).parent
+    rows = load_run([seed7, seed11])
+    assert len(rows) == 10
+    assert {r["seed"] for r in rows} == {7, 11}
+
+
+def test_load_run_does_not_read_a_directory_twice(tmp_path):
+    """Overlapping inputs would double every cell and halve the percentages."""
+    write_csv(tmp_path / "seed7" / "summary.csv", full_cell(seed=7))
+    assert len(load_run([tmp_path, tmp_path / "seed7"])) == 5
+
+
 # --- the common valid cohort -------------------------------------------------
 
 
