@@ -15,6 +15,7 @@ from .workloads import find_task
 POLICIES = ("no_recovery", "full_restart", "always_verify", "selective_recovery")
 ABLATION_POLICIES = ("no_recovery", "full_restart", "always_verify",
                      "dependency_only", "selective_recovery")
+OBSERVABLE_POLICIES = (*ABLATION_POLICIES, "observable_verify")
 
 
 @dataclass(frozen=True)
@@ -44,9 +45,9 @@ def load_suite(path: Path) -> Suite:
     policies = tuple(data["policies"])
     seeds = tuple(data["seeds"])
     if len(policies) != len(set(policies)) or set(policies) not in (
-        set(POLICIES), set(ABLATION_POLICIES)
+        set(POLICIES), set(ABLATION_POLICIES), set(OBSERVABLE_POLICIES)
     ):
-        raise ValueError("suite must specify the four core policies or all five ablation policies exactly once")
+        raise ValueError("suite must specify the four, five, or six supported policies exactly once")
     if not seeds or len(seeds) != len(set(seeds)) or any(type(n) is not int for n in seeds):
         raise ValueError("suite seeds must be distinct integers")
     if data.get("event_boundary") != "after_initial_execution_or_block_before_recovery":
@@ -73,6 +74,8 @@ def load_suite(path: Path) -> Suite:
         if topology is not None:
             from .dag_workflow import get_topology
             get_topology(topology)
+        elif "observable_verify" in policies:
+            raise ValueError("observable verifier requires a DAG topology")
         updates = tuple(ExternalUpdate(**entry) for entry in item["external_updates"])
         allowed_update_keys = set(STATE_KEYS)
         if topology is not None:

@@ -1,4 +1,4 @@
-"""Run the pinned Phase 2 suite with four policies and auditable exclusions.
+"""Run a pinned Phase 2 suite with auditable policy-specific exclusions.
 
 Example (no API calls):
     python scripts/run_phase2.py --dry-run
@@ -131,6 +131,8 @@ def main() -> int:
     if args.max_total_tokens is not None and args.max_total_tokens < 1:
         parser.error("max-total-tokens must be positive")
     suite = load_suite(args.suite)
+    if "observable_verify" in suite.policies and not args.llm and not args.dry_run:
+        parser.error("observable_verify requires --llm and a configured model adapter")
     scenarios = [s for s in suite.scenarios
                  if args.scenarios is None or s.scenario_id in args.scenarios]
     seeds = list(args.seeds if args.seeds is not None else suite.seeds)

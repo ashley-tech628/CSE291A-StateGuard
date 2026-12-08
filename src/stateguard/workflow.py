@@ -17,7 +17,7 @@ from .state import StateStore, VersionConflict
 FaultType = Literal["none", "incorrect", "stale", "timeout", "adversarial"]
 Policy = Literal[
     "no_recovery", "full_restart", "always_verify", "dependency_only",
-    "selective_recovery",
+    "selective_recovery", "observable_verify",
 ]
 
 

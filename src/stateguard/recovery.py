@@ -25,6 +25,7 @@ class RecoveryResult:
     preserved_external_keys: tuple[str, ...]
     trace: AttemptTrace
     check: CheckResult
+    reuse_scope: Literal["provenance", "none"] = "provenance"
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -35,6 +36,7 @@ class RecoveryResult:
             "reused_agents": list(self.reused_agents),
             "reused_from": self.reused_from,
             "preserved_external_keys": list(self.preserved_external_keys),
+            "reuse_scope": self.reuse_scope,
             "checker": self.check.as_dict(),
         }
 
@@ -44,6 +46,7 @@ def recover_selectively(
     faulty_result_id: str, model_adapter: Any = None,
     mode: Literal["dependency_only", "state_aware"] = "state_aware",
     topology: str | None = None,
+    reuse_scope: Literal["provenance", "none"] = "provenance",
 ) -> RecoveryResult:
     """Recompute invalid results and conditionally repair controlled state.
 
@@ -55,6 +58,8 @@ def recover_selectively(
     store = StateStore(db_path)
     if mode not in ("dependency_only", "state_aware"):
         raise ValueError(f"unknown recovery mode: {mode}")
+    if reuse_scope not in ("provenance", "none"):
+        raise ValueError(f"unknown reuse scope: {reuse_scope}")
     recovery_id = f"{initial.attempt_id}-{mode}-recovery"
     if topology is None:
         runner_type = WorkflowRunner
@@ -80,6 +85,8 @@ def recover_selectively(
             store=store, trace=original, faulty_result_id=faulty_result_id,
             mode=mode,
         )
+        reusable_ids = (set(assessment.reusable_result_ids)
+                        if reuse_scope == "provenance" else set())
         preserved_keys = (
             {event.key for event in original.events
              if event.actor != "executor" and event.key == "api.replicas"}
@@ -125,7 +132,7 @@ def recover_selectively(
                                   if result.agent_id in get_topology(topology)}
                 analysis = runner.replay_analysis(
                     store, prior=prior_by_agent,
-                    reusable=set(assessment.reusable_result_ids),
+                    reusable=reusable_ids,
                 )
                 for name in get_topology(topology):
                     if name == "planner":
@@ -143,7 +150,7 @@ def recover_selectively(
                 analysis = {}
                 for name in ("config", "dependency", "resource"):
                     prior = prior_by_agent.get(name)
-                    if prior is not None and prior.result_id in assessment.reusable_result_ids:
+                    if prior is not None and prior.result_id in reusable_ids:
                         copied = replace(
                             prior, run_id=recovery_id,
                             result_id=f"{recovery_id}-reused-{name}",
@@ -214,7 +221,7 @@ def recover_selectively(
             recomputed_agents=tuple(recomputed), reused_agents=tuple(reused),
             reused_from=reused_from,
             preserved_external_keys=tuple(sorted(preserved_keys)),
-            trace=runner.trace, check=check,
+            trace=runner.trace, check=check, reuse_scope=reuse_scope,
         )
     finally:
         runner._store = None

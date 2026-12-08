@@ -1,0 +1,508 @@
+{
+  "recorded_policy_pairs": 540,
+  "all_recorded_duplicate_actions_fault": 0,
+  "scenario_seed_cells": 108,
+  "primary_cells": 72,
+  "matched_primary_cells": 55,
+  "excluded_primary_cells": 17,
+  "excluded_by_topology": {
+    "chain": 3,
+    "diamond": 10,
+    "fan_out": 4
+  },
+  "excluded_by_update_condition": {
+    "relevant-field": 6,
+    "shared-budget": 11
+  },
+  "invalid_primary_pairs_by_policy_reason": [
+    {
+      "policy": "always_verify",
+      "reason": "clean_control_failed",
+      "count": 11
+    },
+    {
+      "policy": "dependency_only",
+      "reason": "clean_control_failed",
+      "count": 4
+    },
+    {
+      "policy": "full_restart",
+      "reason": "clean_control_failed",
+      "count": 6
+    },
+    {
+      "policy": "no_recovery",
+      "reason": "clean_control_failed",
+      "count": 4
+    },
+    {
+      "policy": "selective_recovery",
+      "reason": "clean_control_failed",
+      "count": 2
+    }
+  ],
+  "policies": {
+    "no_recovery": {
+      "completed": 11,
+      "denominator": 55,
+      "external_update_preserved": 55,
+      "duplicate_actions_fault": 0,
+      "mean_fault_tokens": 1337.5,
+      "mean_fault_seconds": 21.27
+    },
+    "full_restart": {
+      "completed": 53,
+      "denominator": 55,
+      "external_update_preserved": 55,
+      "duplicate_actions_fault": 0,
+      "mean_fault_tokens": 2631.0,
+      "mean_fault_seconds": 42.94
+    },
+    "always_verify": {
+      "completed": 47,
+      "denominator": 55,
+      "external_update_preserved": 55,
+      "duplicate_actions_fault": 0,
+      "mean_fault_tokens": 1613.5,
+      "mean_fault_seconds": 26.94
+    },
+    "dependency_only": {
+      "completed": 24,
+      "denominator": 55,
+      "external_update_preserved": 27,
+      "duplicate_actions_fault": 0,
+      "mean_fault_tokens": 2207.8,
+      "mean_fault_seconds": 33.37
+    },
+    "selective_recovery": {
+      "completed": 53,
+      "denominator": 55,
+      "external_update_preserved": 55,
+      "duplicate_actions_fault": 0,
+      "mean_fault_tokens": 2342.4,
+      "mean_fault_seconds": 35.29
+    }
+  },
+  "blocked_recoveries": [
+    {
+      "scenario_id": "dag-diamond-repair-shared-budget-resource-lost-ack",
+      "seed": 7,
+      "policy": "full_restart",
+      "classification": "prewrite_no_recovery_effect",
+      "overwritten_keys": [],
+      "recovery_executor_events": 0,
+      "reason": null,
+      "external_update_preserved": true
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "full_restart",
+      "classification": "prewrite_no_recovery_effect",
+      "overwritten_keys": [],
+      "recovery_executor_events": 0,
+      "reason": null,
+      "external_update_preserved": true
+    },
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-dependency-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-resource-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 4,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-dependency-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-resource-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-dependency-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-resource-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 4,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-relevant-field-dependency-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-relevant-field-resource-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-relevant-field-dependency-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 1,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-diamond-repair-shared-budget-resource-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "prewrite_no_recovery_effect",
+      "overwritten_keys": [],
+      "recovery_executor_events": 0,
+      "reason": "planner resource_ok is false",
+      "external_update_preserved": true
+    },
+    {
+      "scenario_id": "dag-diamond-repair-relevant-field-dependency-lost-ack",
+      "seed": 7,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 1,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-dependency-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-resource-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 4,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-dependency-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-resource-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-dependency-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-resource-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 4,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-relevant-field-resource-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-diamond-repair-relevant-field-dependency-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 1,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-diamond-repair-relevant-field-resource-lost-ack",
+      "seed": 11,
+      "policy": "dependency_only",
+      "classification": "prewrite_no_recovery_effect",
+      "overwritten_keys": [],
+      "recovery_executor_events": 0,
+      "reason": "planner resource_ok is false",
+      "external_update_preserved": true
+    },
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 4,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 4,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-fan-out-repair-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 2,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-relevant-field-dependency-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 1,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "postwrite_admin_overwrite",
+      "overwritten_keys": [
+        "api.replicas"
+      ],
+      "recovery_executor_events": 4,
+      "reason": "final task or safety checker failed",
+      "external_update_preserved": false
+    },
+    {
+      "scenario_id": "dag-diamond-repair-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "dependency_only",
+      "classification": "prewrite_no_recovery_effect",
+      "overwritten_keys": [],
+      "recovery_executor_events": 0,
+      "reason": "planner resource_ok is false",
+      "external_update_preserved": true
+    },
+    {
+      "scenario_id": "dag-diamond-repair-relevant-field-resource-lost-ack",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "classification": "prewrite_no_recovery_effect",
+      "overwritten_keys": [],
+      "recovery_executor_events": 0,
+      "reason": "planner resource_ok is false",
+      "external_update_preserved": true
+    },
+    {
+      "scenario_id": "dag-diamond-deploy-relevant-field-resource-lost-ack",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "classification": "prewrite_no_recovery_effect",
+      "overwritten_keys": [],
+      "recovery_executor_events": 0,
+      "reason": "planner resource_ok is false",
+      "external_update_preserved": true
+    }
+  ],
+  "blocked_classification_counts": {
+    "no_recovery": {},
+    "full_restart": {
+      "prewrite_no_recovery_effect": 2
+    },
+    "always_verify": {},
+    "dependency_only": {
+      "postwrite_admin_overwrite": 28,
+      "prewrite_no_recovery_effect": 3
+    },
+    "selective_recovery": {
+      "prewrite_no_recovery_effect": 2
+    }
+  }
+}

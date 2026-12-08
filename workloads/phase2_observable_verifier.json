@@ -1,0 +1,306 @@
+{
+  "suite_version": "phase2-observable-verifier-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery",
+    "observable_verify"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "scenarios": [
+    {
+      "id": "dag-chain-deploy-none-config",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-deploy-none-resource",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-deploy-relevant-field-config",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-relevant-field-resource",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-none-config",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-none-resource",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-relevant-field-config",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-relevant-field-resource",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-none-config",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-none-resource",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-relevant-field-config",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-relevant-field-resource",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    }
+  ],
+  "source_suite_sha256": "78fd7911214215f6112e0a8e9550e505a8f8ee2914494719840dacf63bfd3b33"
+}

@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass, is_dataclass, replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from .checker import CheckResult, check_trace, plan_completed_from_results, state_differences
 from .faults import FaultCase, FaultSchedule, apply_mutation
@@ -333,8 +333,11 @@ def run_paired(
     external_updates: tuple[ExternalUpdate, ...] | None = None,
     topology: str | None = None,
     tool_fault: str | None = None,
+    recovery_reuse_scope: Literal["provenance", "none"] = "provenance",
 ) -> PairedResult:
     """Run the same workload clean and faulty, and report what differed."""
+    if recovery_reuse_scope != "provenance" and policy != "selective_recovery":
+        raise ValueError("recovery reuse ablation requires selective_recovery")
     workdir.mkdir(parents=True, exist_ok=True)
     base = f"{task.task_id}__{case.case_id}__{policy}__seed-{seed}"
     clean = run_attempt(
@@ -404,6 +407,7 @@ def run_paired(
                 model_adapter=model_adapter,
                 mode="dependency_only" if policy == "dependency_only" else "state_aware",
                 topology=topology,
+                reuse_scope=recovery_reuse_scope,
             )
             fault = replace(
                 fault, check=recovery.check,

@@ -1,0 +1,28 @@
+{
+  "design": "12 frozen DAG scenarios x 3 seeds x 3 recovery conditions",
+  "backend": "deterministic; simulated tokens are not provider tokens",
+  "scope_note": "No-provenance-reuse retains graph-based safety preflight; Dependency Only retains graph reachability but omits field-version checks.",
+  "conditions": {
+    "selective": {
+      "pairs": 36,
+      "completed": 36,
+      "external_update_preserved": 36,
+      "mean_recomputed_stages": 3.333,
+      "mean_simulated_tokens_fault": 375.7
+    },
+    "no_provenance_reuse": {
+      "pairs": 36,
+      "completed": 36,
+      "external_update_preserved": 36,
+      "mean_recomputed_stages": 4.333,
+      "mean_simulated_tokens_fault": 420.7
+    },
+    "no_field_version_checks": {
+      "pairs": 36,
+      "completed": 18,
+      "external_update_preserved": 18,
+      "mean_recomputed_stages": 3.333,
+      "mean_simulated_tokens_fault": 375.7
+    }
+  }
+}
