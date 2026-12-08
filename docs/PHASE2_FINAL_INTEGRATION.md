@@ -1,9 +1,10 @@
 # Phase 2 evidence integration
 
 This branch combines the frozen main experiment with teammates' topology-scale
-(A) and compound-fault (B) studies. The three recorded LLM cohorts were run
-before this merge, at different source commits. Merging their code does not
-retroactively make their model outputs a single experimental cohort.
+(A) and compound-fault (B) studies, then adds a paid-verifier comparison,
+real-model result-reuse ablation, and second-model transfer. Main, A, and B
+were run before the merge at different source commits. Merging their code does
+not retroactively make their model outputs a single experimental cohort.
 
 | Study | Inference source | Prompt | Recorded pairs | Common-valid cells | Main observation |
 | --- | --- | --- | ---: | ---: | --- |
@@ -11,9 +12,11 @@ retroactively make their model outputs a single experimental cohort.
 | A: scale | `de5c70cfc2a2fd125e25e1033ff8d8936c1498ff` | v2 | 500 | 93/100 | Selective 93/93; 21.4% fewer tokens than restart |
 | B: compound | `2ca36f6b7e156a5595cfcf352cab8c45eaf197b3` | v2 | 540 | 55/72 primary | Selective 53/55; Dependency Only 24/55 |
 | Observable verifier | `f459eefd58c30d43f4e39f2c1e452f9c3df47b6e` | v3 | 216 | 34/36 | Real verifier 34/34; extra model calls increase latency |
+| Result-reuse ablation | `0704f7f88db0fd52f1cff82b6e56c76c3f5a9659` | v3 | 72 | 36/36 | Reuse saves 8.88% model tokens and 11.31% time |
+| Second-model transfer | `0704f7f88db0fd52f1cff82b6e56c76c3f5a9659` | v3 | 72 | 35/36 | Muse route: Selective 35/35; 8.35% fewer tokens than restart |
 
-The A and B cost differences are **within-cohort paired comparisons**. Do not
-pool their raw successes, costs, or token means with the v3 main study. Seeds
+All cost differences here are **within-cohort paired comparisons**. Do not
+pool the raw successes, costs, or token means across cohorts. Seeds
 control fault schedules and policy order, not provider sampling. All studies
 use a synthetic structured deployment/repair workload and a model alias rather
 than pinned backend weights.
@@ -75,6 +78,33 @@ re-reading the version. This isolates action identity; it is not an LLM or
 remote-service result. See
 [`report.json`](../results/phase2-recovery-ablation-deterministic/report.json)
 and [`action-dedup.json`](../results/phase2-recovery-ablation-deterministic/action-dedup.json).
+
+## Real-model result-reuse ablation
+
+The 12-scenario suite was rerun on three seeds with two Selective Recovery
+conditions. Both conditions retain the provenance-based safety preflight,
+field-version checks, and stable action IDs. `no_result_reuse` changes only
+whether unaffected earlier agent outputs may be reused after the fault. The
+condition order alternates within each scenario and seed. All 72 clean/fault
+pairs were recorded without runner failures; all 36 scenario-seed cells are
+common-valid and have complete provider usage.
+
+| Condition | Correct final state | Mean recomputed stages | Mean fault tokens | Mean fault seconds |
+| --- | ---: | ---: | ---: | ---: |
+| No result reuse | 36/36 | 4.33 | 2,973.6 | 43.32 |
+| Provenance-guided reuse | 36/36 | 3.33 | 2,709.4 | 38.42 |
+
+On matched cells, provenance-guided reuse saves 8.88% fault-side model tokens
+(scenario-cluster bootstrap 95% interval 4.34%-13.65%) and 11.31% end-to-end
+time (5.23%-17.70%). Each of the 12 scenario clusters contains all three
+seeds. This isolates the *reuse* part of provenance; it does not remove
+provenance from the safety preflight. The synthetic topology and one model alias
+still limit external generalization. See the
+[`analysis`](../results/real-reuse-analysis/report.json),
+[`scenario-level figure`](../results/real-reuse-analysis/reuse-figure.png), and
+[`seed 7`](../results/real-reuse-seed7),
+[`seed 11`](../results/real-reuse-seed11),
+[`seed 19`](../results/real-reuse-seed19) paired traces.
 
 ## Observable verifier comparison
 
@@ -138,6 +168,38 @@ three untracked log names; it cannot reconstruct every filesystem state at
 launch. The analysis requires an explicit `--allow-run-log-only-dirty` flag and
 rejects any other untracked path.
 
+## Second-model transfer
+
+The identical 12-scenario suite was run with the TritonAI
+`api-muse-glimmer-30b` alias, seeds 7/11/19, and the two policies Full Restart
+and Selective Recovery (72 recorded pairs). This is a separate model cohort,
+not a continuation of the GLM runs. All shards have clean source manifests,
+zero runner failures, and the same frozen source commit. One Full Restart
+fault run returned HTTP 422 from the Config Agent (fan-out, no external
+update, Resource fault, seed 7), so its cell is excluded by the prespecified
+common-valid rule. All 35 remaining cells have complete provider usage.
+
+| Policy | Correct final state | Preserved scheduled admin updates | Mean fault tokens | Mean fault seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Full Restart | 35/35 | 18/18 | 5,494.8 | 43.45 |
+| Selective Recovery | 35/35 | 18/18 | 5,035.9 | 38.68 |
+
+Within Muse, Selective saves 8.35% fault-side tokens (scenario-cluster
+bootstrap 95% interval 3.54%-13.65%) and 10.97% time (4.73%-17.58%) against
+Full Restart. On the same suite, the separate GLM observable-verifier cohort
+gives 8.27% token savings (3.45%-13.49%) and 10.39% time savings
+(3.56%-17.70%) for Selective versus Full Restart, using its own 34 matched
+cells. The two within-model effects are descriptively similar. Raw token
+counts cannot be pooled across model tokenizers, and the aliases do not pin
+backend weights or sampling. This is a second route on the same synthetic
+task family, not evidence for generalization to unrelated tasks. See the
+[`transfer analysis`](../results/model-transfer-muse-analysis/report.json),
+[`within-model comparison figure`](../results/model-transfer-muse-analysis/model-transfer-figure.png),
+and paired traces for
+[`seed 7`](../results/model-transfer-muse-seed7),
+[`seed 11`](../results/model-transfer-muse-seed11), and
+[`seed 19`](../results/model-transfer-muse-seed19).
+
 ## Reproduce and validate
 
 ```bash
@@ -153,6 +215,20 @@ python scripts/analyze_observable_verifier.py \
 python scripts/plot_observable_verifier.py \
   --report results/observable-verifier-analysis/report.json \
   --output-prefix results/observable-verifier-analysis/observable-figure
+python scripts/analyze_real_reuse_ablation.py \
+  --input results/real-reuse-seed7 results/real-reuse-seed11 results/real-reuse-seed19 \
+  --output results/real-reuse-analysis/report.json
+python scripts/plot_real_reuse_ablation.py \
+  --input results/real-reuse-seed7 results/real-reuse-seed11 results/real-reuse-seed19 \
+  --report results/real-reuse-analysis/report.json \
+  --output-prefix results/real-reuse-analysis/reuse-figure
+python -m scripts.analyze_model_transfer \
+  --input results/model-transfer-muse-seed7 results/model-transfer-muse-seed11 results/model-transfer-muse-seed19 \
+  --output results/model-transfer-muse-analysis/report.json
+python scripts/plot_model_transfer.py \
+  --glm-report results/observable-verifier-analysis/report.json \
+  --muse-report results/model-transfer-muse-analysis/report.json \
+  --output-prefix results/model-transfer-muse-analysis/model-transfer-figure
 python scripts/run_phase2.py \
   --suite workloads/phase2_observable_verifier.json --dry-run
 python -m pytest -q
@@ -163,3 +239,21 @@ through the environment and use `--llm --model api-glm-5.3-flash` with a fresh
 output path. Start with one scenario/seed and inspect clean validity, verifier
 usage, and saved trace before increasing coverage. Put runner logs outside the
 source checkout or inside the ignored results directory; do not commit credentials.
+
+For the last two real-model cohorts, check out the clean inference commit
+`0704f7f88db0fd52f1cff82b6e56c76c3f5a9659`, install the project and LLM
+requirements, set the two environment variables, and use a *new* output path.
+The following seed-7 commands reproduce the recorded configurations; repeat
+with seeds 11 and 19 in separate output directories. They make paid API calls.
+
+```bash
+python -u scripts/run_real_reuse_ablation.py \
+  --suite workloads/phase2_observable_verifier.json --seeds 7 \
+  --model api-glm-5.3-flash --request-interval 5 --max-attempts 3 \
+  --max-total-tokens 200000 --output results/reuse-replica-seed7
+python -u scripts/run_phase2.py \
+  --suite workloads/phase2_observable_verifier.json --seeds 7 \
+  --policies full_restart selective_recovery --llm \
+  --model api-muse-glimmer-30b --request-interval 5 --max-attempts 3 \
+  --max-total-tokens 200000 --output results/muse-replica-seed7
+```

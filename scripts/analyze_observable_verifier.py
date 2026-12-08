@@ -355,9 +355,12 @@ def analyze(inputs: list[Path], *, allow_run_log_only_dirty: bool = False) -> di
         "policies": policy_results,
         "by_topology": by_topology,
         "paired_comparisons": {
-            f"observable_verify_vs_{other}": combined_comparison(
+            **{f"observable_verify_vs_{other}": combined_comparison(
                 matched, cost_complete, "observable_verify", other
-            ) for other in ("always_verify", "selective_recovery", "full_restart")
+            ) for other in ("always_verify", "selective_recovery", "full_restart")},
+            "selective_recovery_vs_full_restart": combined_comparison(
+                matched, cost_complete, "selective_recovery", "full_restart"
+            ),
         },
         "verifier": {
             "verification_events_clean_and_fault": verification_events,

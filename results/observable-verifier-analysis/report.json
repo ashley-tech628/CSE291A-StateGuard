@@ -238,6 +238,33 @@
       },
       "bootstrap_draws": 5000,
       "bootstrap_seed": 20261207
+    },
+    "selective_recovery_vs_full_restart": {
+      "matched_cells": 34,
+      "cost_complete_cells": 34,
+      "scenario_clusters": 12,
+      "effect": {
+        "completion_difference_pp": 0.0,
+        "mutually_completed_cost_cells": 34,
+        "token_saving_pct": 8.27,
+        "latency_saving_pct": 10.39
+      },
+      "scenario_cluster_bootstrap_95_pct": {
+        "completion_difference_pp": [
+          0.0,
+          0.0
+        ],
+        "token_saving_pct": [
+          3.45,
+          13.49
+        ],
+        "latency_saving_pct": [
+          3.56,
+          17.7
+        ]
+      },
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261207
     }
   },
   "verifier": {

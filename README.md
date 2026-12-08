@@ -273,22 +273,21 @@ The <code>fault_consumed</code> metric is true only when the planner actually us
 - <code>tests/test_experiment.py</code>: propagation, authorization, baseline, and matrix tests
 - <code>.github/workflows/tests.yml</code>: continuous integration
 
-## Roadmap
+## Phase 2 evidence
 
-### Near-term Phase 1 work
+The frozen main matrix, topology-scale study, compound-fault study, paid
+observable-verifier comparison, real-model result-reuse ablation, and
+second-model transfer are complete. Their inference commits, matched-cell
+denominators, exclusions, figures, and reproduction commands are in the
+[technical integration record](docs/PHASE2_FINAL_INTEGRATION.md). A
+[Chinese-language results summary](docs/PHASE2_RESULTS_ZH.md) is available for
+team review. The studies are separate cohorts; raw model-token totals and
+success counts should not be pooled across their source versions or models.
 
-- Add planner faults, executor faults, tool failures, and lost acknowledgments
-- Add chain, fan-out, diamond, independent-branch, and ignored-result workflows
-- Expand LLM runs across tasks and report uncertainty and failure cases
-
-### Phase 2 work
-
-- Run the [executable DAG experiment](PHASE2_DAG_RUNBOOK.md) on TritonAI after its deterministic oracle preflight
-- Extend the implemented dependency-only replay comparison to more task topologies
-- Extend the controlled irreversible-effect preflight to an end-to-end effect and compensation policy
-- Compare policies under unrelated updates, same-field conflicts, and shared-resource conflicts
-- Measure invalidation precision, retained valid work, stale reuse, and recovery overhead
-- Extend the version-check and action-ID experiments with end-to-end fault cases and measure online tracking overhead
+Further research would test unrelated tasks, independently pinned model
+backends, and real external services with irreversible effects. The current
+controlled SQLite action ledger does not establish exactly-once behavior for
+external APIs.
 
 ## Team Workstreams
 

@@ -1,0 +1,73 @@
+{
+  "scheduled_runs": 24,
+  "recorded_runs": 24,
+  "valid_runs": 23,
+  "diagnostic_runs": 0,
+  "matched_scenario_seeds": 11,
+  "matched_runs": 22,
+  "exclusions": [
+    {
+      "scenario_id": "dag-fan-out-deploy-none-resource",
+      "seed": 7,
+      "cohort": "primary",
+      "reasons": {
+        "full_restart": "api_errors_in_fault_run"
+      }
+    }
+  ],
+  "policies": {
+    "full_restart": {
+      "runs": 11,
+      "task_success": 11,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 4.364,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 5502.727,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 43570.128
+    },
+    "selective_recovery": {
+      "runs": 11,
+      "task_success": 11,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 3.455,
+      "mean_retained_results": 0.909,
+      "mean_actual_tokens": 5113.545,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 39090.503
+    }
+  },
+  "by_fault_class": {
+    "accidental": {
+      "full_restart": {
+        "runs": 11,
+        "task_success": 11,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 4.364,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 5502.727,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 43570.128
+      },
+      "selective_recovery": {
+        "runs": 11,
+        "task_success": 11,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 3.455,
+        "mean_retained_results": 0.909,
+        "mean_actual_tokens": 5113.545,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 39090.503
+      }
+    }
+  },
+  "note": "Matched summaries use only scenario/seed cells valid under every policy. Fault-side cost includes recovery; clean-control cost is separate. Do not pool accidental task success with adversarial safety outcomes.",
+  "deterministic_oracle_failures": [],
+  "unpreserved_external_updates": [],
+  "execution_failures": [],
+  "stop_reason": null
+}
