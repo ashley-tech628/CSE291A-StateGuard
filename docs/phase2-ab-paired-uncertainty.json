@@ -1,0 +1,60 @@
+{
+  "method": "resample scenario IDs with replacement, keeping all common-valid seeds and policies within each sampled scenario; ratio of cohort sums",
+  "replicates": 5000,
+  "bootstrap_seed": 20261207,
+  "caveat": "Conditional on common-valid cells. Intervals do not cover selection bias, model alias drift, or only three fixed fault-schedule seeds.",
+  "A_scale": {
+    "matched_cells": 93,
+    "scenario_clusters": 20,
+    "estimates": {
+      "token_saving_pct": {
+        "point": 21.44,
+        "cluster_bootstrap_95_pct": [
+          15.49,
+          26.88
+        ]
+      },
+      "latency_saving_pct": {
+        "point": 23.58,
+        "cluster_bootstrap_95_pct": [
+          16.5,
+          30.79
+        ]
+      },
+      "completion_difference_pp": {
+        "point": 3.23,
+        "cluster_bootstrap_95_pct": [
+          0.0,
+          6.67
+        ]
+      }
+    }
+  },
+  "B_compound_primary": {
+    "matched_cells": 55,
+    "scenario_clusters": 23,
+    "estimates": {
+      "token_saving_pct": {
+        "point": 10.97,
+        "cluster_bootstrap_95_pct": [
+          7.78,
+          14.16
+        ]
+      },
+      "latency_saving_pct": {
+        "point": 17.8,
+        "cluster_bootstrap_95_pct": [
+          14.39,
+          21.05
+        ]
+      },
+      "completion_difference_pp": {
+        "point": 0.0,
+        "cluster_bootstrap_95_pct": [
+          -5.26,
+          5.66
+        ]
+      }
+    }
+  }
+}

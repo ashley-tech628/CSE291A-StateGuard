@@ -17,6 +17,15 @@ control fault schedules and policy order, not provider sampling. All studies
 use a synthetic structured deployment/repair workload and a model alias rather
 than pinned backend weights.
 
+Within each matched cohort, a 5,000-resample scenario-cluster bootstrap gives
+the following paired savings against Full Restart. A: 21.44% fault-side tokens
+(95% interval 15.49%-26.88%) and 23.58% latency (16.50%-30.79%). B: 10.97%
+tokens (7.78%-14.16%) and 17.80% latency (14.39%-21.05%). The intervals keep
+all common-valid seeds and policies together when a scenario is resampled.
+They are conditional on included cells and do not repair selection bias, backend
+drift, or limited task diversity. The complete method and numbers are in
+[`phase2-ab-paired-uncertainty.json`](phase2-ab-paired-uncertainty.json).
+
 ## Compound-fault safety correction
 
 B has zero runner failures, but 17 of 72 primary scenario-seed cells fail the
@@ -88,6 +97,7 @@ python scripts/analyze_compound_safety.py \
   --output results/compound-figures/safety-audit.json
 python scripts/run_recovery_ablation.py
 python scripts/run_action_dedup_ablation.py
+python scripts/analyze_ab_uncertainty.py
 python scripts/run_phase2.py \
   --suite workloads/phase2_observable_verifier.json --dry-run
 python -m pytest -q
