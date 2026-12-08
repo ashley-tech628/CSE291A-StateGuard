@@ -1,1 +1,2 @@
 results/** -text whitespace=cr-at-eol
+docs/topology-scale-results/*.csv -text whitespace=cr-at-eol

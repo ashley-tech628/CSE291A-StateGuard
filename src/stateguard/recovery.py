@@ -120,14 +120,14 @@ def recover_selectively(
             }
             analysis = None
             if reason is None and topology is not None:
-                from .dag_workflow import TOPOLOGIES
+                from .dag_workflow import get_topology
                 prior_by_agent = {result.agent_id: result for result in original.results
-                                  if result.agent_id in TOPOLOGIES[topology]}
+                                  if result.agent_id in get_topology(topology)}
                 analysis = runner.replay_analysis(
                     store, prior=prior_by_agent,
                     reusable=set(assessment.reusable_result_ids),
                 )
-                for name in TOPOLOGIES[topology]:
+                for name in get_topology(topology):
                     if name == "planner":
                         break
                     result = next((r for r in runner.trace.results

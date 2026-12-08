@@ -1,0 +1,93 @@
+[
+  {
+    "scenario_id": "scale-chain-8-dependency",
+    "seed": 7,
+    "policy": "dependency_only",
+    "invalid_reason": "api_errors_in_clean_run",
+    "model_errors": [
+      {
+        "trace_path": "pairs/scale-chain-8-dependency/7/dependency_only/clean-trace.json",
+        "agent_id": "planner",
+        "error": "API request failed: UnprocessableEntityError"
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-chain-6-resource",
+    "seed": 19,
+    "policy": "no_recovery",
+    "invalid_reason": "api_errors_in_clean_run",
+    "model_errors": [
+      {
+        "trace_path": "pairs/scale-chain-6-resource/19/no_recovery/clean-trace.json",
+        "agent_id": "config",
+        "error": "API request failed: UnprocessableEntityError"
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-fanout-12-resource",
+    "seed": 23,
+    "policy": "selective_recovery",
+    "invalid_reason": "api_errors_in_clean_run",
+    "model_errors": [
+      {
+        "trace_path": "pairs/scale-fanout-12-resource/23/selective_recovery/clean-trace.json",
+        "agent_id": "resource-03",
+        "error": "API request failed: UnprocessableEntityError"
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-chain-12-dependency",
+    "seed": 29,
+    "policy": "full_restart",
+    "invalid_reason": "api_errors_in_fault_run",
+    "model_errors": [
+      {
+        "trace_path": "pairs/scale-chain-12-dependency/29/full_restart/fault-trace.json",
+        "agent_id": "config",
+        "error": "API request failed: UnprocessableEntityError"
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-fanout-4-dependency",
+    "seed": 29,
+    "policy": "selective_recovery",
+    "invalid_reason": "api_errors_in_fault_run",
+    "model_errors": [
+      {
+        "trace_path": "pairs/scale-fanout-4-dependency/29/selective_recovery/fault-trace.json",
+        "agent_id": "planner",
+        "error": "API request failed: UnprocessableEntityError"
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-fanout-10-dependency",
+    "seed": 29,
+    "policy": "selective_recovery",
+    "invalid_reason": "api_errors_in_clean_run",
+    "model_errors": [
+      {
+        "trace_path": "pairs/scale-fanout-10-dependency/29/selective_recovery/clean-trace.json",
+        "agent_id": "resource-01",
+        "error": "API request failed: UnprocessableEntityError"
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-fanout-12-resource",
+    "seed": 29,
+    "policy": "full_restart",
+    "invalid_reason": "api_errors_in_fault_run",
+    "model_errors": [
+      {
+        "trace_path": "pairs/scale-fanout-12-resource/29/full_restart/fault-trace.json",
+        "agent_id": "resource-02",
+        "error": "API request failed: UnprocessableEntityError"
+      }
+    ]
+  }
+]

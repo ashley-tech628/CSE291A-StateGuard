@@ -71,9 +71,8 @@ def load_suite(path: Path) -> Suite:
         if tool_fault not in (None, "lost_ack_after_commit") or (tool_fault and not topology):
             raise ValueError(f"unsupported tool fault in {scenario_id}: {tool_fault!r}")
         if topology is not None:
-            from .dag_workflow import TOPOLOGIES
-            if topology not in TOPOLOGIES:
-                raise ValueError(f"unsupported topology in {scenario_id}: {topology!r}")
+            from .dag_workflow import get_topology
+            get_topology(topology)
         updates = tuple(ExternalUpdate(**entry) for entry in item["external_updates"])
         allowed_update_keys = set(STATE_KEYS)
         if topology is not None:
@@ -86,7 +85,7 @@ def load_suite(path: Path) -> Suite:
         if oracle["status"] not in ("complete", "partial", "blocked"):
             raise ValueError(f"invalid oracle status in {scenario_id}")
         stages = ({"config", "dependency", "resource", "planner"}
-                  if topology is None else set(TOPOLOGIES[topology]))
+                  if topology is None else set(get_topology(topology)))
         if not set(oracle["recomputed"]) <= stages:
             raise ValueError(f"invalid recomputed stage in {scenario_id}")
         if not set(oracle["reused"]) <= stages - {"planner"}:

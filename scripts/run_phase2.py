@@ -20,6 +20,7 @@ from typing import Any
 
 from stateguard.fault_runner import run_paired, write_paired_artifacts
 from stateguard.faults import get_case
+from stateguard.dag_workflow import topology_dimensions
 from stateguard.metrics import ROW_FIELDS, paired_row
 from stateguard.phase2 import check_deterministic_oracle, comparison, load_suite
 from stateguard.workloads import find_task
@@ -188,6 +189,8 @@ def main() -> int:
              "task_id": scenario.task_id,
              "case_id": scenario.case_id,
              "topology": scenario.topology,
+             "topology_definition": (topology_dimensions(scenario.topology)
+                                     if scenario.topology is not None else None),
              "tool_fault": scenario.tool_fault,
              "external_updates": [asdict(u) for u in scenario.external_updates],
              "oracle": scenario.oracle}
