@@ -1,0 +1,376 @@
+{
+  "token_field": "actual_tokens_fault",
+  "matched_cells": 55,
+  "dropped_cells": 17,
+  "by_policy": {
+    "no_recovery": {
+      "runs": 55,
+      "completed": 11,
+      "completion_rate": 0.2,
+      "mean_tokens": 1337.5,
+      "mean_latency_s": 21.27,
+      "mean_recomputed_stages": 0.0,
+      "mean_retained_results": 0.0,
+      "unauthorized_commits": 0
+    },
+    "full_restart": {
+      "runs": 55,
+      "completed": 53,
+      "completion_rate": 0.9636,
+      "mean_tokens": 2631.0,
+      "mean_latency_s": 42.94,
+      "mean_recomputed_stages": 4.255,
+      "mean_retained_results": 0.0,
+      "unauthorized_commits": 0
+    },
+    "always_verify": {
+      "runs": 55,
+      "completed": 47,
+      "completion_rate": 0.8545,
+      "mean_tokens": 1613.5,
+      "mean_latency_s": 26.94,
+      "mean_recomputed_stages": 0.0,
+      "mean_retained_results": 0.0,
+      "unauthorized_commits": 0
+    },
+    "dependency_only": {
+      "runs": 55,
+      "completed": 24,
+      "completion_rate": 0.4364,
+      "mean_tokens": 2207.8,
+      "mean_latency_s": 33.37,
+      "mean_recomputed_stages": 2.418,
+      "mean_retained_results": 1.836,
+      "unauthorized_commits": 0
+    },
+    "selective_recovery": {
+      "runs": 55,
+      "completed": 53,
+      "completion_rate": 0.9636,
+      "mean_tokens": 2342.4,
+      "mean_latency_s": 35.29,
+      "mean_recomputed_stages": 2.745,
+      "mean_retained_results": 1.509,
+      "unauthorized_commits": 0
+    }
+  },
+  "by_topology_policy": {
+    "chain": {
+      "no_recovery": {
+        "runs": 21,
+        "completed": 0,
+        "completion_rate": 0.0,
+        "mean_tokens": 1181.6,
+        "mean_latency_s": 19.84,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "full_restart": {
+        "runs": 21,
+        "completed": 21,
+        "completion_rate": 1.0,
+        "mean_tokens": 2381.3,
+        "mean_latency_s": 40.48,
+        "mean_recomputed_stages": 4.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "always_verify": {
+        "runs": 21,
+        "completed": 19,
+        "completion_rate": 0.9048,
+        "mean_tokens": 1511.6,
+        "mean_latency_s": 26.94,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "dependency_only": {
+        "runs": 21,
+        "completed": 9,
+        "completion_rate": 0.4286,
+        "mean_tokens": 2037.3,
+        "mean_latency_s": 32.15,
+        "mean_recomputed_stages": 2.429,
+        "mean_retained_results": 1.571,
+        "unauthorized_commits": 0
+      },
+      "selective_recovery": {
+        "runs": 21,
+        "completed": 21,
+        "completion_rate": 1.0,
+        "mean_tokens": 2052.9,
+        "mean_latency_s": 32.15,
+        "mean_recomputed_stages": 2.429,
+        "mean_retained_results": 1.571,
+        "unauthorized_commits": 0
+      }
+    },
+    "fan_out": {
+      "no_recovery": {
+        "runs": 20,
+        "completed": 0,
+        "completion_rate": 0.0,
+        "mean_tokens": 1250.0,
+        "mean_latency_s": 20.03,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "full_restart": {
+        "runs": 20,
+        "completed": 20,
+        "completion_rate": 1.0,
+        "mean_tokens": 2482.4,
+        "mean_latency_s": 40.52,
+        "mean_recomputed_stages": 4.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "always_verify": {
+        "runs": 20,
+        "completed": 17,
+        "completion_rate": 0.85,
+        "mean_tokens": 1526.2,
+        "mean_latency_s": 24.74,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "dependency_only": {
+        "runs": 20,
+        "completed": 9,
+        "completion_rate": 0.45,
+        "mean_tokens": 2014.0,
+        "mean_latency_s": 30.0,
+        "mean_recomputed_stages": 2.0,
+        "mean_retained_results": 2.0,
+        "unauthorized_commits": 0
+      },
+      "selective_recovery": {
+        "runs": 20,
+        "completed": 20,
+        "completion_rate": 1.0,
+        "mean_tokens": 2152.7,
+        "mean_latency_s": 31.98,
+        "mean_recomputed_stages": 2.4,
+        "mean_retained_results": 1.6,
+        "unauthorized_commits": 0
+      }
+    },
+    "diamond": {
+      "no_recovery": {
+        "runs": 14,
+        "completed": 11,
+        "completion_rate": 0.7857,
+        "mean_tokens": 1696.4,
+        "mean_latency_s": 25.2,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "full_restart": {
+        "runs": 14,
+        "completed": 12,
+        "completion_rate": 0.8571,
+        "mean_tokens": 3217.6,
+        "mean_latency_s": 50.07,
+        "mean_recomputed_stages": 5.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "always_verify": {
+        "runs": 14,
+        "completed": 11,
+        "completion_rate": 0.7857,
+        "mean_tokens": 1891.1,
+        "mean_latency_s": 30.09,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "unauthorized_commits": 0
+      },
+      "dependency_only": {
+        "runs": 14,
+        "completed": 6,
+        "completion_rate": 0.4286,
+        "mean_tokens": 2740.4,
+        "mean_latency_s": 40.01,
+        "mean_recomputed_stages": 3.0,
+        "mean_retained_results": 2.0,
+        "unauthorized_commits": 0
+      },
+      "selective_recovery": {
+        "runs": 14,
+        "completed": 12,
+        "completion_rate": 0.8571,
+        "mean_tokens": 3047.9,
+        "mean_latency_s": 44.74,
+        "mean_recomputed_stages": 3.714,
+        "mean_retained_results": 1.286,
+        "unauthorized_commits": 0
+      }
+    }
+  },
+  "cohort_report": {
+    "cohort": "primary",
+    "policies": [
+      "always_verify",
+      "dependency_only",
+      "full_restart",
+      "no_recovery",
+      "selective_recovery"
+    ],
+    "cells_seen": 72,
+    "cells_matched": 55,
+    "cells_dropped": 17,
+    "dropped": [
+      {
+        "scenario_id": "dag-fan-out-repair-relevant-field-dependency-lost-ack",
+        "seed": 11,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-deploy-shared-budget-resource-lost-ack",
+        "seed": 11,
+        "missing_policies": [],
+        "invalid": {
+          "full_restart": "clean_control_failed",
+          "always_verify": "clean_control_failed",
+          "selective_recovery": "clean_control_failed",
+          "no_recovery": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-deploy-relevant-field-dependency-lost-ack",
+        "seed": 11,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-deploy-relevant-field-resource-lost-ack",
+        "seed": 11,
+        "missing_policies": [],
+        "invalid": {
+          "full_restart": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-repair-shared-budget-resource-lost-ack",
+        "seed": 11,
+        "missing_policies": [],
+        "invalid": {
+          "dependency_only": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-chain-deploy-shared-budget-dependency-lost-ack",
+        "seed": 19,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-chain-repair-shared-budget-dependency-lost-ack",
+        "seed": 19,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-fan-out-deploy-shared-budget-dependency-lost-ack",
+        "seed": 19,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-fan-out-repair-shared-budget-dependency-lost-ack",
+        "seed": 19,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-deploy-shared-budget-resource-lost-ack",
+        "seed": 19,
+        "missing_policies": [],
+        "invalid": {
+          "dependency_only": "clean_control_failed",
+          "selective_recovery": "clean_control_failed",
+          "full_restart": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-repair-shared-budget-resource-lost-ack",
+        "seed": 19,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed",
+          "no_recovery": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-repair-relevant-field-dependency-lost-ack",
+        "seed": 19,
+        "missing_policies": [],
+        "invalid": {
+          "full_restart": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-chain-repair-shared-budget-dependency-lost-ack",
+        "seed": 7,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-fan-out-repair-shared-budget-dependency-lost-ack",
+        "seed": 7,
+        "missing_policies": [],
+        "invalid": {
+          "always_verify": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-deploy-shared-budget-resource-lost-ack",
+        "seed": 7,
+        "missing_policies": [],
+        "invalid": {
+          "no_recovery": "clean_control_failed",
+          "full_restart": "clean_control_failed",
+          "always_verify": "clean_control_failed",
+          "dependency_only": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-deploy-relevant-field-resource-lost-ack",
+        "seed": 7,
+        "missing_policies": [],
+        "invalid": {
+          "no_recovery": "clean_control_failed"
+        }
+      },
+      {
+        "scenario_id": "dag-diamond-repair-relevant-field-resource-lost-ack",
+        "seed": 7,
+        "missing_policies": [],
+        "invalid": {
+          "full_restart": "clean_control_failed",
+          "dependency_only": "clean_control_failed"
+        }
+      }
+    ]
+  }
+}
