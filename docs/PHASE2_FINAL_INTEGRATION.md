@@ -10,6 +10,7 @@ retroactively make their model outputs a single experimental cohort.
 | Main | `e6a0cf3f8ed48fa925d9bb0773a39001d414457c` | v3 | 1,080 | 215/216 | Selective 215/215; 9.3% fewer fault-side tokens than restart |
 | A: scale | `de5c70cfc2a2fd125e25e1033ff8d8936c1498ff` | v2 | 500 | 93/100 | Selective 93/93; 21.4% fewer tokens than restart |
 | B: compound | `2ca36f6b7e156a5595cfcf352cab8c45eaf197b3` | v2 | 540 | 55/72 primary | Selective 53/55; Dependency Only 24/55 |
+| Observable verifier | `f459eefd58c30d43f4e39f2c1e452f9c3df47b6e` | v3 | 216 | 34/36 | Real verifier 34/34; extra model calls increase latency |
 
 The A and B cost differences are **within-cohort paired comparisons**. Do not
 pool their raw successes, costs, or token means with the v3 main study. Seeds
@@ -77,8 +78,8 @@ and [`action-dedup.json`](../results/phase2-recovery-ablation-deterministic/acti
 
 ## Observable verifier comparison
 
-`observable_verify` is a **new, unmeasured real-model baseline** in this
-integration. After each DAG analysis result, it reads the required fields from
+`observable_verify` is a real-model baseline in this integration. After each
+DAG analysis result, it reads the required fields from
 the same versioned tool state available to the agents, submits those reads,
 parent outputs, and the candidate to a separate model verifier, and retries
 once on rejection. It receives no hidden fault label, expected result, or
@@ -89,9 +90,53 @@ verifier call. Unlike Always Verify, this baseline can make false judgments.
 
 The pinned 12-scenario, 3-seed, 6-policy study is
 [`phase2_observable_verifier.json`](../workloads/phase2_observable_verifier.json)
-(216 planned clean/fault pairs). It requires a TritonAI pilot before any
-real-model claim. No result from the existing v2/v3 archives has been relabeled
-as this new policy.
+(216 recorded clean/fault pairs) on the TritonAI `api-glm-5.3-flash` alias.
+All three seed shards completed with zero runner failures. The six-policy
+common-valid cohort contains 34/36 scenario-seed cells; one Resource HTTP 422
+and one retried Planner HTTP 502 invalidate two cells under the fixed rule that
+excludes any provider error in a paired run. All 34 matched cells also have
+complete provider usage.
+
+| Policy | Correct final state | Preserved scheduled admin updates | Mean fault tokens | Mean fault seconds |
+| --- | ---: | ---: | ---: | ---: |
+| No Recovery | 0/34 | 16/16 | 1,472.4 | 21.49 |
+| Full Restart | 34/34 | 16/16 | 2,951.7 | 43.20 |
+| Always Verify (oracle) | 34/34 | 16/16 | 1,784.8 | 26.73 |
+| Dependency Only | 18/34 | 0/16 | 2,709.7 | 38.40 |
+| Selective Recovery | 34/34 | 16/16 | 2,707.6 | 38.71 |
+| Observable Verify | 34/34 | 16/16 | 2,799.8 | 48.76 |
+
+Observable Verify uses 5.15% fewer fault-side tokens than Full Restart
+(scenario-cluster bootstrap 95% interval 2.31%-7.68%), but takes 12.87% longer
+(11.01%-15.03% longer). Relative to Selective Recovery it uses 3.40% more
+tokens (interval spans 4.39% less to 12.96% more) and takes 25.96% longer
+(16.55%-38.00% longer). Thus the paid verifier retains correctness in this
+cohort, while the oracle baseline's low cost is not representative of a
+deployable model verifier. These paired comparisons condition on the 34 matched
+cells and do not estimate broader model or task performance.
+
+Across clean and fault runs, the verifier made 274 model judgments and 519
+explicit state reads, with 36 verification retries and one schema rejection
+before a verifier call. An offline reference predicate, applied to exactly the
+evidence sent to the verifier, agrees with all 274 model judgments. That
+agreement is an internal audit of this workload, not evidence that an online
+oracle was available. The 34 matched fault runs spent a mean 1,025.3 verifier
+tokens, included in the 2,799.8-token total. No matched policy committed an
+unauthorized action or duplicated a controlled SQLite action. The
+[`figure`](../results/observable-verifier-analysis/observable-figure.png),
+[`analysis`](../results/observable-verifier-analysis/report.json), and the
+paired-trace shards for
+[`seed 7`](../results/observable-main-seed7),
+[`seed 11`](../results/observable-main-seed11), and
+[`seed 19`](../results/observable-main-seed19) contain the underlying evidence.
+
+The inference manifest recorded `source_dirty=true` because the launcher
+created an untracked run log in the checkout before the manifest was written.
+The original flag remains unchanged. A separate postrun `source_audit.json` in
+each shard confirms the same tracked commit, no tracked changes, and only the
+three untracked log names; it cannot reconstruct every filesystem state at
+launch. The analysis requires an explicit `--allow-run-log-only-dirty` flag and
+rejects any other untracked path.
 
 ## Reproduce and validate
 
@@ -102,6 +147,12 @@ python scripts/analyze_compound_safety.py \
 python scripts/run_recovery_ablation.py
 python scripts/run_action_dedup_ablation.py
 python scripts/analyze_ab_uncertainty.py
+python scripts/analyze_observable_verifier.py \
+  --input results/observable-main-seed7 results/observable-main-seed11 results/observable-main-seed19 \
+  --allow-run-log-only-dirty --output results/observable-verifier-analysis/report.json
+python scripts/plot_observable_verifier.py \
+  --report results/observable-verifier-analysis/report.json \
+  --output-prefix results/observable-verifier-analysis/observable-figure
 python scripts/run_phase2.py \
   --suite workloads/phase2_observable_verifier.json --dry-run
 python -m pytest -q
@@ -110,4 +161,5 @@ python -m pytest -q
 For actual verifier inference, supply `OPENAI_BASE_URL` and `OPENAI_API_KEY`
 through the environment and use `--llm --model api-glm-5.3-flash` with a fresh
 output path. Start with one scenario/seed and inspect clean validity, verifier
-usage, and saved trace before increasing coverage. Do not commit credentials.
+usage, and saved trace before increasing coverage. Put runner logs outside the
+source checkout or inside the ignored results directory; do not commit credentials.

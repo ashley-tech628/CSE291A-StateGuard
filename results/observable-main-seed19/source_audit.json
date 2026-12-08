@@ -1,0 +1,11 @@
+{
+  "source_commit": "f459eefd58c30d43f4e39f2c1e452f9c3df47b6e",
+  "observed_at_utc": "2026-12-08T08:55:18.977428+00:00",
+  "observed_after_run": true,
+  "tracked_diff_clean": true,
+  "git_status_porcelain": [
+    "?? observable-main-seed11.log",
+    "?? observable-main-seed19.log"
+  ],
+  "limitation": "This is a postrun audit; it does not reconstruct every filesystem state at launch."
+}

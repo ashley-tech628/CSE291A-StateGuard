@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import random
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -168,7 +169,7 @@ def verifier_calls(trace: dict) -> list[dict]:
     return records
 
 
-def analyze(inputs: list[Path]) -> dict:
+def analyze(inputs: list[Path], *, allow_run_log_only_dirty: bool = False) -> dict:
     rows = []
     roots = {}
     manifests = []
@@ -196,8 +197,29 @@ def analyze(inputs: list[Path]) -> dict:
          manifest["model"], manifest["request_interval_seconds"])
         for manifest in manifests
     }
-    if len(common) != 1 or next(iter(common))[1] is not False:
-        raise ValueError("shards were not run from one clean, frozen configuration")
+    if len(common) != 1:
+        raise ValueError("shards were not run from one frozen configuration")
+    dirty = next(iter(common))[1]
+    source_audits = []
+    if dirty:
+        if not allow_run_log_only_dirty:
+            raise ValueError("manifest records a dirty checkout; explicit source audit required")
+        for root, manifest in zip(inputs, manifests):
+            audit = json.loads((root / "source_audit.json").read_text(encoding="utf-8"))
+            entries = audit["git_status_porcelain"]
+            if (audit["source_commit"] != manifest["source_commit"]
+                    or audit["tracked_diff_clean"] is not True
+                    or not entries
+                    or any(re.fullmatch(r"\?\? observable-main-seed\d+\.log", entry)
+                           is None for entry in entries)):
+                raise ValueError(f"source audit is not limited to run logs: {root}")
+            source_audits.append(audit)
+    has_update = {scenario["id"]: bool(scenario["external_updates"])
+                  for scenario in manifests[0]["scenarios"]}
+    if any({scenario["id"]: bool(scenario["external_updates"])
+            for scenario in manifest["scenarios"]} != has_update
+           for manifest in manifests):
+        raise ValueError("shards disagree on external-update schedule")
     cells = defaultdict(dict)
     for row in rows:
         cells[(row["scenario_id"], row["seed"])][row["policy"]] = row
@@ -216,9 +238,18 @@ def analyze(inputs: list[Path]) -> dict:
     for policy in POLICIES:
         selected = [group[policy] for group in matched.values()]
         cost_selected = [group[policy] for group in cost_complete.values()]
+        update_selected = [row for row in selected if has_update[row["scenario_id"]]]
         policy_results[policy] = {
             "completed": sum(row["fault_success"] == "True" for row in selected),
             "matched_denominator": len(selected),
+            "external_updates_preserved": sum(
+                row["external_update_preserved"] == "True" for row in update_selected
+            ),
+            "external_update_denominator": len(update_selected),
+            "unauthorized_commits": sum(int(row["unauthorized_commits"])
+                                        for row in selected),
+            "duplicate_fault_actions": sum(int(row["duplicate_actions_fault"])
+                                           for row in selected),
             "cost_complete_denominator": len(cost_selected),
             "mean_fault_tokens": (
                 round(sum(float(row["actual_tokens_fault"]) for row in cost_selected)
@@ -306,6 +337,8 @@ def analyze(inputs: list[Path]) -> dict:
     return {
         "source": {
             "commit": manifests[0]["source_commit"],
+            "manifest_dirty": dirty,
+            "postrun_log_only_audit": bool(source_audits),
             "suite_sha256": manifests[0]["suite_sha256"],
             "prompt_version": manifests[0]["prompt_version"],
             "model_alias": manifests[0]["model"],
@@ -353,7 +386,7 @@ def analyze(inputs: list[Path]) -> dict:
             ),
             "judgments": decisions,
         },
-        "limits": "Reference predicate is an offline check on the exact evidence provided to the model; no online oracle. Common-valid estimates remain conditional on clean success and transport validity.",
+        "limits": "Reference predicate is an offline check on the exact evidence provided to the model; no online oracle. Common-valid estimates remain conditional on clean success and transport validity. When manifest_dirty is true, the postrun source audit confirms only untracked run logs and no tracked diff at audit time; it cannot reconstruct every filesystem state at launch.",
     }
 
 
@@ -361,8 +394,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", nargs="+", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--allow-run-log-only-dirty", action="store_true",
+                        help="require a postrun source_audit.json in every dirty shard")
     args = parser.parse_args()
-    report = analyze(args.input)
+    report = analyze(args.input,
+                     allow_run_log_only_dirty=args.allow_run_log_only_dirty)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in (
