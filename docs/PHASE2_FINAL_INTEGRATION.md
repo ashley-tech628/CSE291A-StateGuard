@@ -2,7 +2,7 @@
 
 This branch combines the frozen main experiment with teammates' topology-scale
 (A) and compound-fault (B) studies, then adds a paid-verifier comparison,
-real-model result-reuse ablation, and second-model transfer. Main, A, and B
+real-model result-reuse ablation, and two model-transfer studies. Main, A, and B
 were run before the merge at different source commits. Merging their code does
 not retroactively make their model outputs a single experimental cohort.
 
@@ -14,6 +14,7 @@ not retroactively make their model outputs a single experimental cohort.
 | Observable verifier | `f459eefd58c30d43f4e39f2c1e452f9c3df47b6e` | v3 | 216 | 34/36 | Real verifier 34/34; extra model calls increase latency |
 | Result-reuse ablation | `0704f7f88db0fd52f1cff82b6e56c76c3f5a9659` | v3 | 72 | 36/36 | Reuse saves 8.88% model tokens and 11.31% time |
 | Second-model transfer | `0704f7f88db0fd52f1cff82b6e56c76c3f5a9659` | v3 | 72 | 35/36 | Muse route: Selective 35/35; 8.35% fewer tokens than restart |
+| Repair-task model transfer | `d98949f325f1ca50a4d138fdfa6566a5ea8b41ff` | v3 | 432 | GLM 108/108; Muse 106/108 | Same 36 repair scenarios on both routes; Selective saves 9.83% and 10.53% tokens, respectively |
 
 All cost differences here are **within-cohort paired comparisons**. Do not
 pool the raw successes, costs, or token means across cohorts. Seeds
@@ -200,6 +201,60 @@ and paired traces for
 [`seed 11`](../results/model-transfer-muse-seed11), and
 [`seed 19`](../results/model-transfer-muse-seed19).
 
+## Repair-task transfer on two model routes
+
+The earlier second-model study uses deployment tasks only. To test a change in
+task objective, the [protocol](REPAIR_MODEL_TRANSFER_PROTOCOL.md) was frozen
+before inference and selected **all 36 repair scenarios** from the main suite
+without filtering on prior outcomes. Three topologies, three seeds, two model
+routes, and two policies yield 432 scheduled clean/fault policy pairs (108
+scenario-seed cells per model). A deterministic preflight passed 216/216 pairs;
+one-scenario real-model pilots passed for both routes. All six full shards then
+ran from the same clean source commit, suite hash, prompt, and request settings.
+Every shard recorded 72/72 pairs with no runner failure. All common-valid
+cells have complete provider usage; the two provider-error cells remain in the
+raw results and are excluded from the cost analysis.
+
+The Windows deterministic preflight and Linux inference manifests have different
+raw suite-file SHA-256 values because the checkouts use different line endings
+(`cca745cf...` versus `acd99caa...`). Both resolve to Git blob
+`c56a5fdbbbd9c3c9aae8873a4254ea23f084d152` at the frozen commit;
+the six Linux inference manifests have the same raw suite hash.
+
+| Model route | Common-valid cells | Correct final state, FR / SR | Admin updates preserved, FR / SR | SR token saving vs FR (95% cluster interval) | SR time saving vs FR (95% cluster interval) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GLM 5.3 Flash | 108/108 | 108/108; 108/108 | 81/81; 81/81 | 9.83% (6.85%-12.70%) | 12.85% (9.35%-16.12%) |
+| Muse Glimmer 30B | 106/108 | 106/106; 106/106 | 81/81; 81/81 | 10.53% (7.50%-13.47%) | 12.97% (9.04%-16.67%) |
+
+The two excluded Muse cells contain Full Restart fault-side HTTP 422 errors:
+Planner on a diamond Config fault at seed 11 and Dependency Agent on a fan-out
+Resource fault at seed 7. Both are preserved in the traces; neither cell was
+rerun selectively. The common-valid analysis therefore conditions on 106/108
+Muse cells. Neither policy committed an unauthorized action or duplicated a
+controlled SQLite action on the matched cells. Full Restart made 135 redundant
+fault-side rewrites under GLM and 133 under Muse, versus 54 and 53 for
+Selective Recovery; these are ledger counts, not external-service guarantees.
+
+Exploratory topology slices retain savings in each structure: GLM token
+savings are 9.41% in chain, 8.92% in diamond, and 11.38% in fan-out; Muse gives
+9.87%, 10.00%, and 11.89%. Within each model, the primary savings estimate is
+the ratio of summed fault-side costs on mutually completed, common-valid,
+usage-complete cells. A 5,000-draw bootstrap resamples the 36 scenario IDs,
+keeping their three seeds and both policies together. The exploratory
+cross-model difference in *within-model* token saving is 0.69 percentage
+points on the 106 cells valid under both routes (95% interval 0.12-1.31 points);
+the corresponding time difference is 0.09 points (-1.76 to 1.79). This should
+not be read as a direct comparison of raw token counts or as a claim about
+independent task domains. See the [analysis](../results/repair-transfer-analysis/report.json),
+[figure](../results/repair-transfer-analysis/repair-model-transfer-figure.png),
+and complete paired traces for GLM
+([7](../results/repair-transfer-glm-seed7),
+[11](../results/repair-transfer-glm-seed11),
+[19](../results/repair-transfer-glm-seed19)) and Muse
+([7](../results/repair-transfer-muse-seed7),
+[11](../results/repair-transfer-muse-seed11),
+[19](../results/repair-transfer-muse-seed19)).
+
 ## Reproduce and validate
 
 ```bash
@@ -229,6 +284,13 @@ python scripts/plot_model_transfer.py \
   --glm-report results/observable-verifier-analysis/report.json \
   --muse-report results/model-transfer-muse-analysis/report.json \
   --output-prefix results/model-transfer-muse-analysis/model-transfer-figure
+python -m scripts.analyze_repair_model_transfer \
+  --input results/repair-transfer-glm-seed7 results/repair-transfer-glm-seed11 results/repair-transfer-glm-seed19 \
+          results/repair-transfer-muse-seed7 results/repair-transfer-muse-seed11 results/repair-transfer-muse-seed19 \
+  --output results/repair-transfer-analysis/report.json
+python -m scripts.plot_repair_model_transfer \
+  --report results/repair-transfer-analysis/report.json \
+  --output-prefix results/repair-transfer-analysis/repair-model-transfer-figure
 python scripts/run_phase2.py \
   --suite workloads/phase2_observable_verifier.json --dry-run
 python -m pytest -q
@@ -256,4 +318,19 @@ python -u scripts/run_phase2.py \
   --policies full_restart selective_recovery --llm \
   --model api-muse-glimmer-30b --request-interval 5 --max-attempts 3 \
   --max-total-tokens 200000 --output results/muse-replica-seed7
+```
+
+For the repair-task transfer matrix, check out the clean inference commit
+`d98949f325f1ca50a4d138fdfa6566a5ea8b41ff` and use the frozen
+`workloads/phase2_repair_transfer.json`. The command below is one of six
+shards; change the seed to 11 or 19 and the model to
+`api-muse-glimmer-30b` in separate fresh output directories. Keep credentials
+in the environment, not source files. Each shard makes paid API calls.
+
+```bash
+python -u scripts/run_phase2.py \
+  --suite workloads/phase2_repair_transfer.json --seeds 7 \
+  --policies full_restart selective_recovery --llm \
+  --model api-glm-5.3-flash --request-interval 5 --max-attempts 3 \
+  --max-total-tokens 650000 --output results/repair-replica-glm-seed7
 ```

@@ -1,6 +1,6 @@
 # StateGuard Phase 2：实验结果与交付核对
 
-截至 2026 年 12 月，主实验、拓扑规模实验、复合故障实验、可观测 verifier 对照、真实模型结果复用消融和第二模型对照都已完成。六轮共记录 2,480 个 clean/fault 策略配对运行。它们有重叠的任务、seed 和模型，**2,480 不是独立样本数**；每轮结果都按该轮共同有效的场景与 seed 统计。
+截至 2026 年 12 月，主实验、拓扑规模实验、复合故障实验、可观测 verifier 对照、真实模型结果复用消融，以及两轮模型迁移对照都已完成。七轮共记录 2,912 个 clean/fault 策略配对运行。它们有重叠的任务、seed 和模型，**2,912 不是独立样本数**；每轮结果都按该轮共同有效的场景与 seed 统计。
 
 | 实验 | 记录的配对 | 共同有效格 | 主要结果 |
 | --- | ---: | ---: | --- |
@@ -10,6 +10,7 @@
 | 可观测 verifier，GLM 路由 | 216 | 34/36 | 真实模型 verifier 34/34，但其额外调用显著增加延迟 |
 | 结果复用消融，GLM 路由 | 72 | 36/36 | 开启 provenance 引导复用后少 8.88% token、11.31% 时间 |
 | 第二模型，Muse 路由 | 72 | 35/36 | Selective 35/35；较 Full Restart 少 8.35% token、10.97% 时间 |
+| 修复任务双模型迁移 | 432 | GLM 108/108；Muse 106/108 | 同一版代码与任务：Selective 分别少 9.83% / 10.53% token、12.85% / 12.97% 时间 |
 
 ## 各轮实验回答了什么
 
@@ -24,6 +25,10 @@
 **真实模型结果复用消融**只关闭“复用不受故障影响的既有 Agent 输出”；provenance 安全预检、状态版本检查、动作 ID 均保留。这比把整个 provenance 机制关掉更容易解释。72 对全部完成，36 个格全部有效。复用让平均重算阶段从 4.33 降到 3.33，fault-side token 从 2,973.6 降到 2,709.4，时间从 43.32 降到 38.42 秒。配对节省为 8.88% token（场景聚类 bootstrap 95% 区间 4.34%–13.65%）和 11.31% 时间（5.23%–17.70%）。[场景级图](../results/real-reuse-analysis/reuse-figure.png)显示收益随场景变化；[分析表](../results/real-reuse-analysis/report.json)有全部分母。
 
 **第二模型对照**使用 TritonAI 的 `api-muse-glimmer-30b` 路由，在同一套 12 个场景、三个 seed 上比较 Full Restart 与 Selective。72 对全部记录，35/36 个格共同有效，排除的一格是 seed 7 的 Full Restart Config 调用返回 HTTP 422。35 个有效格中两策略均完成，Selective 少 8.35% token（95% 区间 3.54%–13.65%）和 10.97% 时间（4.73%–17.58%）。相同场景的独立 GLM 轮次给出 8.27% token、10.39% 时间节省。两个模型路由上的**相对收益**接近；不能跨模型汇总原始 token 数，也不能由此推断对其他任务同样有效。[模型对照图](../results/model-transfer-muse-analysis/model-transfer-figure.png)和[分析表](../results/model-transfer-muse-analysis/report.json)保留了各自的样本与区间。
+
+**修复任务双模型迁移**进一步检查上面的模型结果是否只在部署任务成立。实验开始前先固定方案，从主任务集中取全部 36 个修复场景，不按旧结果挑选；三种 DAG、三个 seed、两种模型、两种策略共计划并完成 432 对。两台 AWS CPU 实例并行运行，真实推理由 TritonAI 提供。六份运行记录每份 72/72、无 runner failure，且源码提交、任务文件哈希和提示版本一致。GLM 的 108/108 格有效，Muse 的 106/108 格有效；后者两格的 Full Restart 故障侧返回 HTTP 422，保留原记录并按预定规则排除，没有只补跑这两格。
+
+在有效格中，两种策略的最终状态均正确；有管理员更新的格中，两策略在两个模型下都保留 81/81 次更新，未见未授权提交或受控 SQLite ledger 内的重复动作。与 Full Restart 相比，Selective 在 GLM 下节省 9.83% fault-side token（场景聚类 95% 区间 6.85%–12.70%）、12.85% 时间（9.35%–16.12%）；在 Muse 下节省 10.53% token（7.50%–13.47%）、12.97% 时间（9.04%–16.67%）。链式、菱形、fan-out 三种结构分别分析时，两种模型也都有正向节省，不过这属于探索性分组结果。这里比较的是**每个模型内部**的策略差异，不能拿 GLM 和 Muse 的原始 token 数直接相减。完整的[预先固定方案](REPAIR_MODEL_TRANSFER_PROTOCOL.md)、[分析表](../results/repair-transfer-analysis/report.json)、[论文图](../results/repair-transfer-analysis/repair-model-transfer-figure.png)与[原始 paired trace](../results/repair-transfer-glm-seed7)可供核查。
 
 ## 设计检验与边界
 

@@ -1,0 +1,363 @@
+{
+  "source": {
+    "commit": "d98949f325f1ca50a4d138fdfa6566a5ea8b41ff",
+    "suite_sha256": "acd99caaa800077406a9850e2964a3c3e35ab01c1aee9b981e5494108d955a9e",
+    "prompt_version": "stateguard-llm-v3",
+    "models": [
+      "api-glm-5.3-flash",
+      "api-muse-glimmer-30b"
+    ],
+    "seeds": [
+      7,
+      11,
+      19
+    ]
+  },
+  "planned_pairs": 432,
+  "recorded_pairs": 432,
+  "models": {
+    "api-glm-5.3-flash": {
+      "scheduled_cells": 108,
+      "matched_cells": 108,
+      "cost_complete_cells": 108,
+      "invalid_pairs": [],
+      "by_topology": {
+        "chain": {
+          "scheduled_cells": 36,
+          "matched_cells": 36,
+          "selective_vs_restart_exploratory": {
+            "matched_cells": 36,
+            "cost_complete_cells": 36,
+            "scenario_clusters": 12,
+            "effect": {
+              "completion_difference_pp": 0.0,
+              "mutually_completed_cost_cells": 36,
+              "token_saving_pct": 9.41,
+              "latency_saving_pct": 12.53
+            },
+            "scenario_cluster_bootstrap_95_pct": {
+              "completion_difference_pp": [
+                0.0,
+                0.0
+              ],
+              "token_saving_pct": [
+                4.35,
+                14.61
+              ],
+              "latency_saving_pct": [
+                6.46,
+                18.46
+              ]
+            },
+            "bootstrap_draws": 5000,
+            "bootstrap_seed": 20261207
+          }
+        },
+        "diamond": {
+          "scheduled_cells": 36,
+          "matched_cells": 36,
+          "selective_vs_restart_exploratory": {
+            "matched_cells": 36,
+            "cost_complete_cells": 36,
+            "scenario_clusters": 12,
+            "effect": {
+              "completion_difference_pp": 0.0,
+              "mutually_completed_cost_cells": 36,
+              "token_saving_pct": 8.92,
+              "latency_saving_pct": 12.19
+            },
+            "scenario_cluster_bootstrap_95_pct": {
+              "completion_difference_pp": [
+                0.0,
+                0.0
+              ],
+              "token_saving_pct": [
+                4.54,
+                13.16
+              ],
+              "latency_saving_pct": [
+                7.0,
+                17.34
+              ]
+            },
+            "bootstrap_draws": 5000,
+            "bootstrap_seed": 20261207
+          }
+        },
+        "fan_out": {
+          "scheduled_cells": 36,
+          "matched_cells": 36,
+          "selective_vs_restart_exploratory": {
+            "matched_cells": 36,
+            "cost_complete_cells": 36,
+            "scenario_clusters": 12,
+            "effect": {
+              "completion_difference_pp": 0.0,
+              "mutually_completed_cost_cells": 36,
+              "token_saving_pct": 11.38,
+              "latency_saving_pct": 14.01
+            },
+            "scenario_cluster_bootstrap_95_pct": {
+              "completion_difference_pp": [
+                0.0,
+                0.0
+              ],
+              "token_saving_pct": [
+                5.55,
+                17.14
+              ],
+              "latency_saving_pct": [
+                7.41,
+                20.31
+              ]
+            },
+            "bootstrap_draws": 5000,
+            "bootstrap_seed": 20261207
+          }
+        }
+      },
+      "policies": {
+        "full_restart": {
+          "correct_final_state": 108,
+          "valid_denominator": 108,
+          "preserved_external_updates": 81,
+          "external_update_denominator": 81,
+          "unauthorized_commits": 0,
+          "duplicate_actions_fault": 0,
+          "redundant_rewrites_fault": 135,
+          "cost_complete_denominator": 108,
+          "mean_fault_tokens": 2809.1,
+          "mean_fault_seconds": 43.54
+        },
+        "selective_recovery": {
+          "correct_final_state": 108,
+          "valid_denominator": 108,
+          "preserved_external_updates": 81,
+          "external_update_denominator": 81,
+          "unauthorized_commits": 0,
+          "duplicate_actions_fault": 0,
+          "redundant_rewrites_fault": 54,
+          "cost_complete_denominator": 108,
+          "mean_fault_tokens": 2533.0,
+          "mean_fault_seconds": 37.94
+        }
+      },
+      "selective_vs_restart": {
+        "matched_cells": 108,
+        "cost_complete_cells": 108,
+        "scenario_clusters": 36,
+        "effect": {
+          "completion_difference_pp": 0.0,
+          "mutually_completed_cost_cells": 108,
+          "token_saving_pct": 9.83,
+          "latency_saving_pct": 12.85
+        },
+        "scenario_cluster_bootstrap_95_pct": {
+          "completion_difference_pp": [
+            0.0,
+            0.0
+          ],
+          "token_saving_pct": [
+            6.85,
+            12.7
+          ],
+          "latency_saving_pct": [
+            9.35,
+            16.12
+          ]
+        },
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261207
+      }
+    },
+    "api-muse-glimmer-30b": {
+      "scheduled_cells": 108,
+      "matched_cells": 106,
+      "cost_complete_cells": 106,
+      "invalid_pairs": [
+        {
+          "scenario_id": "dag-diamond-repair-none-config",
+          "seed": 11,
+          "policy": "full_restart",
+          "reason": "api_errors_in_fault_run"
+        },
+        {
+          "scenario_id": "dag-fan-out-repair-none-resource",
+          "seed": 7,
+          "policy": "full_restart",
+          "reason": "api_errors_in_fault_run"
+        }
+      ],
+      "by_topology": {
+        "chain": {
+          "scheduled_cells": 36,
+          "matched_cells": 36,
+          "selective_vs_restart_exploratory": {
+            "matched_cells": 36,
+            "cost_complete_cells": 36,
+            "scenario_clusters": 12,
+            "effect": {
+              "completion_difference_pp": 0.0,
+              "mutually_completed_cost_cells": 36,
+              "token_saving_pct": 9.87,
+              "latency_saving_pct": 12.97
+            },
+            "scenario_cluster_bootstrap_95_pct": {
+              "completion_difference_pp": [
+                0.0,
+                0.0
+              ],
+              "token_saving_pct": [
+                5.2,
+                14.68
+              ],
+              "latency_saving_pct": [
+                7.48,
+                18.11
+              ]
+            },
+            "bootstrap_draws": 5000,
+            "bootstrap_seed": 20261207
+          }
+        },
+        "diamond": {
+          "scheduled_cells": 36,
+          "matched_cells": 35,
+          "selective_vs_restart_exploratory": {
+            "matched_cells": 35,
+            "cost_complete_cells": 35,
+            "scenario_clusters": 12,
+            "effect": {
+              "completion_difference_pp": 0.0,
+              "mutually_completed_cost_cells": 35,
+              "token_saving_pct": 10.0,
+              "latency_saving_pct": 12.06
+            },
+            "scenario_cluster_bootstrap_95_pct": {
+              "completion_difference_pp": [
+                0.0,
+                0.0
+              ],
+              "token_saving_pct": [
+                5.3,
+                14.5
+              ],
+              "latency_saving_pct": [
+                6.88,
+                16.78
+              ]
+            },
+            "bootstrap_draws": 5000,
+            "bootstrap_seed": 20261207
+          }
+        },
+        "fan_out": {
+          "scheduled_cells": 36,
+          "matched_cells": 35,
+          "selective_vs_restart_exploratory": {
+            "matched_cells": 35,
+            "cost_complete_cells": 35,
+            "scenario_clusters": 12,
+            "effect": {
+              "completion_difference_pp": 0.0,
+              "mutually_completed_cost_cells": 35,
+              "token_saving_pct": 11.89,
+              "latency_saving_pct": 14.09
+            },
+            "scenario_cluster_bootstrap_95_pct": {
+              "completion_difference_pp": [
+                0.0,
+                0.0
+              ],
+              "token_saving_pct": [
+                5.88,
+                17.86
+              ],
+              "latency_saving_pct": [
+                4.69,
+                22.64
+              ]
+            },
+            "bootstrap_draws": 5000,
+            "bootstrap_seed": 20261207
+          }
+        }
+      },
+      "policies": {
+        "full_restart": {
+          "correct_final_state": 106,
+          "valid_denominator": 106,
+          "preserved_external_updates": 81,
+          "external_update_denominator": 81,
+          "unauthorized_commits": 0,
+          "duplicate_actions_fault": 0,
+          "redundant_rewrites_fault": 133,
+          "cost_complete_denominator": 106,
+          "mean_fault_tokens": 5206.0,
+          "mean_fault_seconds": 43.98
+        },
+        "selective_recovery": {
+          "correct_final_state": 106,
+          "valid_denominator": 106,
+          "preserved_external_updates": 81,
+          "external_update_denominator": 81,
+          "unauthorized_commits": 0,
+          "duplicate_actions_fault": 0,
+          "redundant_rewrites_fault": 53,
+          "cost_complete_denominator": 106,
+          "mean_fault_tokens": 4657.6,
+          "mean_fault_seconds": 38.27
+        }
+      },
+      "selective_vs_restart": {
+        "matched_cells": 106,
+        "cost_complete_cells": 106,
+        "scenario_clusters": 36,
+        "effect": {
+          "completion_difference_pp": 0.0,
+          "mutually_completed_cost_cells": 106,
+          "token_saving_pct": 10.53,
+          "latency_saving_pct": 12.97
+        },
+        "scenario_cluster_bootstrap_95_pct": {
+          "completion_difference_pp": [
+            0.0,
+            0.0
+          ],
+          "token_saving_pct": [
+            7.5,
+            13.47
+          ],
+          "latency_saving_pct": [
+            9.04,
+            16.67
+          ]
+        },
+        "bootstrap_draws": 5000,
+        "bootstrap_seed": 20261207
+      }
+    }
+  },
+  "cross_model_intersection": {
+    "cells": 106,
+    "scenario_clusters": 36,
+    "effect": {
+      "token_saving_difference_pp": 0.69,
+      "latency_saving_difference_pp": 0.09
+    },
+    "scenario_cluster_bootstrap_95_pct": {
+      "token_saving_difference_pp": [
+        0.12,
+        1.31
+      ],
+      "latency_saving_difference_pp": [
+        -1.76,
+        1.79
+      ]
+    },
+    "definition": "Muse within-model savings minus GLM within-model savings on cells valid and cost-complete for both routes.",
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 20261208
+  },
+  "limits": "Model aliases do not pin server weights or decoding. Scenarios are synthetic software-operation repairs. Exclusion is prespecified but the common-valid cohort may be selected toward easier cases; raw token counts are not pooled across models."
+}

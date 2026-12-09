@@ -152,6 +152,10 @@ def analyze(roots: list[Path]) -> dict:
                 "external_update_denominator": len(update_rows),
                 "unauthorized_commits": sum(int(row["unauthorized_commits"])
                                             for row in rows),
+                "duplicate_actions_fault": sum(int(row["duplicate_actions_fault"])
+                                               for row in rows),
+                "redundant_rewrites_fault": sum(
+                    int(row["redundant_rewrites_fault"]) for row in rows),
                 "cost_complete_denominator": len(usage_rows),
                 "mean_fault_tokens": (round(sum(float(row["actual_tokens_fault"])
                                                 for row in usage_rows)
@@ -161,6 +165,19 @@ def analyze(roots: list[Path]) -> dict:
                                                  for row in usage_rows)
                                              / len(usage_rows) / 1000, 2)
                                        if usage_rows else None),
+            }
+        topology_reports = {}
+        for name in sorted({entry["topology"] for entry in scenarios.values()}):
+            selected = {key: group for key, group in valid.items()
+                        if scenarios[key[0]]["topology"] == name}
+            selected_cost = {key: group for key, group in cost.items()
+                             if scenarios[key[0]]["topology"] == name}
+            topology_reports[name] = {
+                "scheduled_cells": sum(scenarios[key[0]]["topology"] == name
+                                       for key in scheduled),
+                "matched_cells": len(selected),
+                "selective_vs_restart_exploratory": combined_comparison(
+                    selected, selected_cost, "selective_recovery", "full_restart"),
             }
         model_reports[model] = {
             "scheduled_cells": len(scheduled),
@@ -173,13 +190,7 @@ def analyze(roots: list[Path]) -> dict:
                 for policy, row in sorted(group.items())
                 if row["pair_valid"] != "True"
             ],
-            "by_topology": {
-                name: {"scheduled_cells": sum(scenarios[key[0]]["topology"] == name
-                                              for key in scheduled),
-                       "matched_cells": sum(scenarios[key[0]]["topology"] == name
-                                            for key in valid)}
-                for name in sorted({entry["topology"] for entry in scenarios.values()})
-            },
+            "by_topology": topology_reports,
             "policies": policies,
             "selective_vs_restart": combined_comparison(
                 valid, cost, "selective_recovery", "full_restart"),

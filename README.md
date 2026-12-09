@@ -277,7 +277,8 @@ The <code>fault_consumed</code> metric is true only when the planner actually us
 
 The frozen main matrix, topology-scale study, compound-fault study, paid
 observable-verifier comparison, real-model result-reuse ablation, and
-second-model transfer are complete. Their inference commits, matched-cell
+deployment and repair-task model-transfer studies are complete. Their inference
+commits, matched-cell
 denominators, exclusions, figures, and reproduction commands are in the
 [technical integration record](docs/PHASE2_FINAL_INTEGRATION.md). A
 [Chinese-language results summary](docs/PHASE2_RESULTS_ZH.md) is available for
