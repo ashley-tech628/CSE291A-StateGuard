@@ -27,6 +27,19 @@ causal state-condition effect from pooled results alone.
 | `workloads/phase2_dag_planner.json` | 12 | 3 | 5 | 180 |
 | `workloads/phase2_dag_tool_retry.json` | 12 | 3 | 5 | 180 |
 | `workloads/phase2_dag_conflicts.json` | 12 | 3 | 5 | 180 |
+| `workloads/phase2_dag_compound.json` | 36 | 3 | 5 | 540 |
+
+`phase2_dag_conflicts.json` has not been run on its own. Its twelve scenarios
+are contained in the diagnostic cohort of `phase2_dag_compound.json`: the two
+files declare the same twelve scenario bodies — same `topology`, `task_id`,
+`case_id`, `external_updates` and `oracle`, and the same seeds and policies —
+and the compound copies add one field, `"tool_fault":
+"lost_ack_after_commit"`, together with the `-lost-ack` scenario-ID suffix.
+The real-model compound run therefore covers the conflict scenarios under an
+additional lost-acknowledgment fault; results are in
+`results/compound-llm-seed{7,11,19}/` and are reported in section 6.1 of
+`docs/PHASE2_RESULTS_ZH.md`. Running `phase2_dag_conflicts.json` separately
+would isolate the state conflict without the lost acknowledgment.
 
 The main suite crosses topology (3), task family (2), state condition (4),
 and injected root (3). Conditions are no update, unrelated administrative

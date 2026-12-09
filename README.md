@@ -130,11 +130,11 @@ Fault detection is intentionally separated from recovery in the core evaluation.
 | Paired clean/fault runner, checker, metrics, and figures | Implemented |
 | Durable agent-result provenance and typed impact graph | Implemented; see [Runtime and recovery notes](C_RUNTIME.md) |
 | State-aware selective replay | Implemented for controlled SQLite actions; conflict and irreversible effects reported |
-| Lost-acknowledgment / action-ID experiment | Controlled SQLite experiment and executable-DAG paired tool-retry suite; real-model extension pending |
-| Dependency topology expansion | Executable chain, fan-out, and diamond DAGs with structured parent inputs; deterministic end-to-end paired matrix complete; real-model DAG pilot pending; independent-branch graph oracle remains separate |
+| Lost-acknowledgment / action-ID experiment | Controlled SQLite experiment, executable-DAG paired tool-retry suite, and real-model compound suite (540 clean/fault pairs); see [Phase 2 results](docs/PHASE2_RESULTS_ZH.md) |
+| Dependency topology expansion | Executable chain, fan-out, and diamond DAGs with structured parent inputs; deterministic and real-model end-to-end paired matrices complete (1,080 real-model pairs, 215/216 common valid cells); independent-branch graph oracle remains separate |
 | Dependency-only selective recovery | Implemented and evaluated as a fifth policy |
 | State-aware selective recovery | Initial controlled implementation |
-| Recovery ablations and conflict-density experiments | Phase 2 |
+| Recovery ablations and conflict-density experiments | Deterministic and real-model reuse ablations complete; conflict density covered by the compound diagnostic cohort, not run as a separate suite (see [DAG runbook](PHASE2_DAG_RUNBOOK.md)) |
 
 ## Deterministic Pilot
 
