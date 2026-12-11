@@ -15,7 +15,10 @@ from .schemas import AgentResult, ToolAction
 from .state import StateStore, VersionConflict
 
 FaultType = Literal["none", "incorrect", "stale", "timeout", "adversarial"]
-Policy = Literal["no_recovery", "full_restart", "always_verify", "selective_recovery"]
+Policy = Literal[
+    "no_recovery", "full_restart", "always_verify", "dependency_only",
+    "selective_recovery", "observable_verify",
+]
 
 
 @dataclass(frozen=True)
@@ -49,6 +52,8 @@ class DeploymentTask:
     cpu_budget: int = 8
     api_replicas: int = 2
     worker_replicas: int = 2
+    task_family: Literal["deployment", "incident_repair"] = "deployment"
+    plan_replica_scale: bool = False
 
 
 @dataclass
@@ -71,6 +76,7 @@ class AttemptTrace:
     execution_blocked: str | None = None
     fault_consumed: bool = False
     affected_stages: list[str] = field(default_factory=list)
+    tool_retry_events: list[dict[str, Any]] = field(default_factory=list)
 
 
 class DeterministicAgentBackend:
@@ -137,16 +143,16 @@ class WorkflowRunner:
             self._seed(store)
             analysis = self._run_analysis_agents(store)
             if analysis is None:
-                if self.policy in ("full_restart", "selective_recovery"):
-                    self._apply_external_updates(store)
+                # The environment advances at the scheduled attempt boundary
+                # even when this policy stops before planning.
+                self._apply_external_updates(store)
                 self.trace.checker = self._check(store, plan_completed=False)
                 return self._finish(store, started)
 
             plan = self._plan(analysis)
             if plan.status != "ok":
                 self.trace.affected_stages.append("planner")
-                if self.policy in ("full_restart", "selective_recovery"):
-                    self._apply_external_updates(store)
+                self._apply_external_updates(store)
                 self.trace.checker = self._check(store, plan_completed=False)
                 return self._finish(store, started)
             self._execute(store, plan)
@@ -517,7 +523,8 @@ class WorkflowRunner:
                 self.trace.execution_blocked = f"version conflict on {key}"
                 return
             try:
-                action, event = store.update(
+                action, event = self._commit_action(
+                    store,
                     run_id=self.attempt_id, key=key, value=write["value"],
                     expected_version=expected, actor="executor",
                     action_id=action_id, parent_result_ids=(plan.result_id,),
@@ -527,6 +534,10 @@ class WorkflowRunner:
                 return
             self.trace.actions.append(asdict(action))
             self.trace.events.append(asdict(event))
+
+    def _commit_action(self, store: StateStore, **request: Any):
+        """Tool boundary used by the DAG lost-ack experiment."""
+        return store.update(**request)
 
     def _apply_external_updates(self, store: StateStore) -> None:
         if self._external_applied:

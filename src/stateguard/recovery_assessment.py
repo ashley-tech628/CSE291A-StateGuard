@@ -8,7 +8,7 @@ must still use conditional writes and run the final checker.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Any
+from typing import Any, Literal
 
 from .provenance import build_provenance
 from .schemas import ExecutionTrace
@@ -17,6 +17,7 @@ from .state import StateStore
 
 @dataclass(frozen=True)
 class RecoveryAssessment:
+    mode: Literal["dependency_only", "state_aware"]
     faulty_result_id: str
     invalid_result_ids: tuple[str, ...]
     reusable_result_ids: tuple[str, ...]
@@ -32,6 +33,7 @@ class RecoveryAssessment:
 
 def assess_recovery(
     *, store: StateStore, trace: ExecutionTrace, faulty_result_id: str,
+    mode: Literal["dependency_only", "state_aware"] = "state_aware",
 ) -> RecoveryAssessment:
     """Inspect one attempt against the *current* SQLite state.
 
@@ -45,11 +47,17 @@ def assess_recovery(
     if faulty_result_id not in by_id:
         raise KeyError(faulty_result_id)
 
+    if mode not in ("dependency_only", "state_aware"):
+        raise ValueError(f"unknown assessment mode: {mode}")
     invalid_roots = {faulty_result_id}
     for result in trace.results:
         if result.status != "ok":
             invalid_roots.add(result.result_id)
-        if result.agent_id != "planner" and not result.read_set:
+        if mode == "dependency_only":
+            continue
+        # A pure join/review node may read only its recorded parent results.
+        # A parentless node with no observed state remains unsafe to reuse.
+        if not result.read_set and not result.parent_result_ids:
             invalid_roots.add(result.result_id)
         if any(parent not in by_id for parent in result.parent_result_ids):
             invalid_roots.add(result.result_id)
@@ -70,13 +78,14 @@ def assess_recovery(
         events.update(impact.event_sequences)
 
     conflicting: set[str] = set()
-    for event in trace.events:
-        if event.sequence in events:
-            try:
-                if store.read(event.key).version != event.after_version:
+    if mode == "state_aware":
+        for event in trace.events:
+            if event.sequence in events:
+                try:
+                    if store.read(event.key).version != event.after_version:
+                        conflicting.add(event.key)
+                except KeyError:
                     conflicting.add(event.key)
-            except KeyError:
-                conflicting.add(event.key)
 
     irreversible = {
         action.action_id for action in trace.actions
@@ -92,6 +101,7 @@ def assess_recovery(
         if rid not in invalid and result.status == "ok"
     ))
     return RecoveryAssessment(
+        mode=mode,
         faulty_result_id=faulty_result_id,
         invalid_result_ids=tuple(sorted(invalid)),
         reusable_result_ids=reusable,
@@ -99,5 +109,8 @@ def assess_recovery(
         conflicting_keys=tuple(sorted(conflicting)),
         irreversible_action_ids=tuple(sorted(irreversible)),
         provenance_issues=graph.issues,
-        preflight_passed=not (conflicting or blocking_issues),
+        preflight_passed=not (
+            conflicting or blocking_issues
+            or (mode == "state_aware" and irreversible)
+        ),
     )

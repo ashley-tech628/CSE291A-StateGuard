@@ -63,7 +63,8 @@ def test_timeout_blocks_the_pipeline_before_the_planner(tmp_path):
     assert result.comparison["propagation_verdict"] == "blocked"
     assert not result.comparison["fault_consumed"]
     assert result.fault.plan_writes == ()
-    assert result.fault.trace.actions == []
+    assert all("-external-" in action["action_id"]
+               for action in result.fault.trace.actions)
     assert "config" in result.fault.trace.affected_stages
 
 

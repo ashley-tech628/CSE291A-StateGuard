@@ -1,0 +1,11 @@
+{
+  "experiment": "controlled-lost-ack-v1",
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "rows": 12,
+  "effect_boundary": "versioned SQLite field; not a remote external service",
+  "oracle_failures": 0
+}

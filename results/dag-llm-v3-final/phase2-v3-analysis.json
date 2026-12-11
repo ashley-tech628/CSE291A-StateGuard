@@ -1,0 +1,228 @@
+{
+  "source_commit": "e6a0cf3f8ed48fa925d9bb0773a39001d414457c",
+  "suite_sha256": "c59a29f6353f9cbd661458321c74e5597fc4d86e0a345f1a485edc621a8594f4",
+  "prompt_version": "stateguard-llm-v3",
+  "model": "api-glm-5.3-flash",
+  "scheduled_cells": 216,
+  "matched_cells": 215,
+  "excluded_cells": 1,
+  "exclusions_by_topology": {
+    "chain": 1
+  },
+  "cost_complete_cells": 215,
+  "bootstrap_clusters": 72,
+  "bootstrap_draws": 3000,
+  "by_policy": {
+    "no_recovery": {
+      "success": {
+        "estimate": 0,
+        "cluster_bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "denominator": 215
+      },
+      "preservation": {
+        "estimate": 1,
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "denominator": 161
+      },
+      "tokens": {
+        "estimate": 1362.5767441860464,
+        "cluster_bootstrap_95": [
+          1323.8748386150235,
+          1402.3289946780894
+        ],
+        "denominator": 215
+      },
+      "seconds": {
+        "estimate": 21.796580586046513,
+        "cluster_bootstrap_95": [
+          21.273006256335456,
+          22.35125750462909
+        ],
+        "denominator": 215
+      }
+    },
+    "full_restart": {
+      "success": {
+        "estimate": 1,
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "denominator": 215
+      },
+      "preservation": {
+        "estimate": 1,
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "denominator": 161
+      },
+      "tokens": {
+        "estimate": 2725.0093023255813,
+        "cluster_bootstrap_95": [
+          2647.1099688473523,
+          2802.8193023255812
+        ],
+        "denominator": 215
+      },
+      "seconds": {
+        "estimate": 43.574428446511625,
+        "cluster_bootstrap_95": [
+          42.522286322739774,
+          44.674343960465116
+        ],
+        "denominator": 215
+      }
+    },
+    "always_verify": {
+      "success": {
+        "estimate": 1,
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "denominator": 215
+      },
+      "preservation": {
+        "estimate": 1,
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "denominator": 161
+      },
+      "tokens": {
+        "estimate": 1641.9441860465117,
+        "cluster_bootstrap_95": [
+          1601.2352325581394,
+          1682.8961805555555
+        ],
+        "denominator": 215
+      },
+      "seconds": {
+        "estimate": 26.816589576744185,
+        "cluster_bootstrap_95": [
+          26.23683555420561,
+          27.426082846724807
+        ],
+        "denominator": 215
+      }
+    },
+    "dependency_only": {
+      "success": {
+        "estimate": 0.7534883720930232,
+        "cluster_bootstrap_95": [
+          0.6527777777777778,
+          0.8472222222222222
+        ],
+        "denominator": 215
+      },
+      "preservation": {
+        "estimate": 0.6708074534161491,
+        "cluster_bootstrap_95": [
+          0.5454545454545454,
+          0.7894736842105263
+        ],
+        "denominator": 161
+      },
+      "tokens": {
+        "estimate": 2423.5441860465116,
+        "cluster_bootstrap_95": [
+          2333.9621527777776,
+          2513.598571088612
+        ],
+        "denominator": 215
+      },
+      "seconds": {
+        "estimate": 37.40972213023256,
+        "cluster_bootstrap_95": [
+          35.96551631868018,
+          38.87086939696262
+        ],
+        "denominator": 215
+      }
+    },
+    "selective_recovery": {
+      "success": {
+        "estimate": 1,
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "denominator": 215
+      },
+      "preservation": {
+        "estimate": 1,
+        "cluster_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "denominator": 161
+      },
+      "tokens": {
+        "estimate": 2470.4232558139533,
+        "cluster_bootstrap_95": [
+          2381.673407266026,
+          2561.33042581826
+        ],
+        "denominator": 215
+      },
+      "seconds": {
+        "estimate": 38.072765660465116,
+        "cluster_bootstrap_95": [
+          36.648260416463735,
+          39.515831431908914
+        ],
+        "denominator": 215
+      }
+    }
+  },
+  "selective_vs_restart": {
+    "success": {
+      "selective_minus_restart": 0,
+      "cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "preservation": {
+      "selective_minus_restart": 0,
+      "cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tokens": {
+      "selective_minus_restart": -254.58604651162796,
+      "cluster_bootstrap_95": [
+        -306.5721962616825,
+        -204.52453488372112
+      ],
+      "relative_to_restart": -0.09342575318710244,
+      "relative_cluster_bootstrap_95": [
+        -0.11252222951722299,
+        -0.07527435189883952
+      ]
+    },
+    "seconds": {
+      "selective_minus_restart": -5.501662786046509,
+      "cluster_bootstrap_95": [
+        -6.521606124163441,
+        -4.499495734363695
+      ],
+      "relative_to_restart": -0.1262589776203238,
+      "relative_cluster_bootstrap_95": [
+        -0.14953572222301,
+        -0.10365392956323527
+      ]
+    }
+  },
+  "interpretation": "Intervals resample whole scenario IDs with all available seeds. Success and latency use common valid cells; token cost also requires complete fault-side provider usage for every policy. Preservation uses only cells with a scheduled external update. The three schedule seeds do not control provider sampling."
+}

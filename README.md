@@ -126,13 +126,13 @@ Fault detection is intentionally separated from recovery in the core evaluation.
 | Always-verify baseline | Implemented |
 | Trace, SQLite, CSV, and JSON export | Implemented |
 | Real LLM adapter and structured-output validation | Implemented; see [LLM setup](LLM_SETUP.md) |
-| Versioned workload and 11-case fault library | Implemented |
+| Versioned workload and 12-case fault library | Implemented |
 | Paired clean/fault runner, checker, metrics, and figures | Implemented |
 | Durable agent-result provenance and typed impact graph | Implemented; see [Runtime and recovery notes](C_RUNTIME.md) |
 | State-aware selective replay | Implemented for controlled SQLite actions; conflict and irreversible effects reported |
-| End-to-end lost-acknowledgment experiment | Planned |
-| Dependency topology expansion | Planned |
-| Dependency-only selective recovery | Planned comparison |
+| Lost-acknowledgment / action-ID experiment | Controlled SQLite experiment and executable-DAG paired tool-retry suite; real-model extension pending |
+| Dependency topology expansion | Executable chain, fan-out, and diamond DAGs with structured parent inputs; deterministic end-to-end paired matrix complete; real-model DAG pilot pending; independent-branch graph oracle remains separate |
+| Dependency-only selective recovery | Implemented and evaluated as a fifth policy |
 | State-aware selective recovery | Initial controlled implementation |
 | Recovery ablations and conflict-density experiments | Phase 2 |
 
@@ -273,21 +273,22 @@ The <code>fault_consumed</code> metric is true only when the planner actually us
 - <code>tests/test_experiment.py</code>: propagation, authorization, baseline, and matrix tests
 - <code>.github/workflows/tests.yml</code>: continuous integration
 
-## Roadmap
+## Phase 2 evidence
 
-### Near-term Phase 1 work
+The frozen main matrix, topology-scale study, compound-fault study, paid
+observable-verifier comparison, real-model result-reuse ablation, and
+deployment and repair-task model-transfer studies are complete. Their inference
+commits, matched-cell
+denominators, exclusions, figures, and reproduction commands are in the
+[technical integration record](docs/PHASE2_FINAL_INTEGRATION.md). A
+[Chinese-language results summary](docs/PHASE2_RESULTS_ZH.md) is available for
+team review. The studies are separate cohorts; raw model-token totals and
+success counts should not be pooled across their source versions or models.
 
-- Add planner faults, executor faults, tool failures, and lost acknowledgments
-- Add chain, fan-out, diamond, independent-branch, and ignored-result workflows
-- Expand LLM runs across tasks and report uncertainty and failure cases
-
-### Phase 2 work
-
-- Implement dependency-only replay
-- Add a controlled irreversible-effect case and compensation policy
-- Compare policies under unrelated updates, same-field conflicts, and shared-resource conflicts
-- Measure invalidation precision, retained valid work, stale reuse, and recovery overhead
-- Run ablations for provenance precision, version checks, and action-ID deduplication
+Further research would test unrelated tasks, independently pinned model
+backends, and real external services with irreversible effects. The current
+controlled SQLite action ledger does not establish exactly-once behavior for
+external APIs.
 
 ## Team Workstreams
 

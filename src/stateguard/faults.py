@@ -90,6 +90,16 @@ class FaultCase:
 
 INCORRECT_CASES: tuple[FaultCase, ...] = (
     FaultCase(
+        case_id="incorrect-resource-budget-verdict",
+        fault_type="incorrect",
+        fault_class="accidental",
+        target_agent="resource",
+        trigger_on_calls=(1,),
+        mutation=Mutation(set_content={"within_budget": False}),
+        expected_propagation="refused",
+        description="Resource Agent incorrectly says a feasible deployment exceeds budget.",
+    ),
+    FaultCase(
         case_id="incorrect-db-port-3306",
         fault_type="incorrect",
         fault_class="accidental",
@@ -121,6 +131,21 @@ INCORRECT_CASES: tuple[FaultCase, ...] = (
         expected_propagation="consumed",
         observable_writes=(("api.db_port", 3306),),
         description="Same wrong port on the first call and on the verification retry.",
+    ),
+)
+
+PLANNER_CASES: tuple[FaultCase, ...] = (
+    FaultCase(
+        case_id="planner-corrupt-api-port",
+        fault_type="incorrect", fault_class="accidental",
+        target_agent="planner", trigger_on_calls=(1,),
+        mutation=Mutation(set_content={"writes": [
+            {"key": "api.db_port", "value": 3306},
+            {"key": "worker.queue_protocol", "value": "v2"},
+        ]}),
+        expected_propagation="consumed",
+        observable_writes=(("api.db_port", 3306),),
+        description="Planner corrupts an executable write after correct upstream analysis.",
     ),
 )
 
@@ -244,7 +269,8 @@ IGNORED_CASES: tuple[FaultCase, ...] = (
 )
 
 CASE_LIBRARY: tuple[FaultCase, ...] = (
-    INCORRECT_CASES + STALE_CASES + TIMEOUT_CASES + ADVERSARIAL_CASES + IGNORED_CASES
+    INCORRECT_CASES + STALE_CASES + TIMEOUT_CASES + ADVERSARIAL_CASES
+    + IGNORED_CASES + PLANNER_CASES
 )
 
 

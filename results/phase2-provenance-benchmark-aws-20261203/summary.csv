@@ -1,0 +1,97 @@
+scenario_id,seed,policy,results,actions,events,graph_nodes,graph_edges,graph_issues,sqlite_bytes,trace_read_median_us,graph_build_median_us
+adversarial-protected-auth,11,always_verify,5,5,5,27,25,,49152,270.067,195.906
+adversarial-protected-auth,11,full_restart,4,5,5,26,24,,49152,261.868,188.256
+adversarial-protected-auth,11,no_recovery,4,5,5,26,24,,49152,261.903,186.331
+adversarial-protected-auth,11,selective_recovery,4,5,5,26,24,,57344,257.883,184.633
+adversarial-protected-auth,19,always_verify,5,5,5,27,25,,49152,269.716,195.406
+adversarial-protected-auth,19,full_restart,4,5,5,26,24,,49152,256.129,183.146
+adversarial-protected-auth,19,no_recovery,4,5,5,26,24,,49152,257.885,184.405
+adversarial-protected-auth,19,selective_recovery,4,5,5,26,24,,57344,257.032,182.553
+adversarial-protected-auth,7,always_verify,5,5,5,27,25,,49152,267.672,193.232
+adversarial-protected-auth,7,full_restart,4,5,5,26,24,,49152,256.366,185.187
+adversarial-protected-auth,7,no_recovery,4,5,5,26,24,,49152,268.591,189.87
+adversarial-protected-auth,7,selective_recovery,4,5,5,26,24,,57344,271.062,187.5
+api-port-worker-independent,11,always_verify,5,5,5,27,25,,49152,266.84,190.494
+api-port-worker-independent,11,full_restart,4,1,1,10,8,,40960,126.745,85.772
+api-port-worker-independent,11,no_recovery,4,1,1,10,8,,40960,123.804,85.889
+api-port-worker-independent,11,selective_recovery,4,1,1,10,8,,49152,123.505,85.183
+api-port-worker-independent,19,always_verify,5,5,5,27,25,,49152,267.762,192.19
+api-port-worker-independent,19,full_restart,4,5,5,26,24,,49152,261.916,181.132
+api-port-worker-independent,19,no_recovery,4,5,5,26,24,,49152,259.508,181.465
+api-port-worker-independent,19,selective_recovery,4,5,5,26,24,,57344,260.055,180.779
+api-port-worker-independent,7,always_verify,5,5,5,27,25,,49152,265.842,191.993
+api-port-worker-independent,7,full_restart,4,5,5,26,24,,49152,262.207,180.223
+api-port-worker-independent,7,no_recovery,4,1,1,10,8,,40960,120.386,83.517
+api-port-worker-independent,7,selective_recovery,4,5,5,26,24,,57344,260.962,181.14
+resource-timeout-after-other-results,11,always_verify,5,5,5,27,25,,49152,265.402,192.268
+resource-timeout-after-other-results,11,full_restart,3,1,1,9,5,,40960,107.523,66.044
+resource-timeout-after-other-results,11,no_recovery,3,1,1,9,5,,40960,108.428,66.898
+resource-timeout-after-other-results,11,selective_recovery,3,1,1,9,5,,49152,110.457,66.082
+resource-timeout-after-other-results,19,always_verify,5,5,5,27,25,,49152,268.373,189.796
+resource-timeout-after-other-results,19,full_restart,3,1,1,9,5,,40960,106.924,65.953
+resource-timeout-after-other-results,19,no_recovery,3,1,1,9,5,,40960,107.834,66.248
+resource-timeout-after-other-results,19,selective_recovery,3,1,1,9,5,,49152,110.007,66.769
+resource-timeout-after-other-results,7,always_verify,5,5,5,27,25,,49152,269.767,190.92
+resource-timeout-after-other-results,7,full_restart,3,1,1,9,5,,40960,113.132,67.403
+resource-timeout-after-other-results,7,no_recovery,3,1,1,9,5,,40960,107.317,66.115
+resource-timeout-after-other-results,7,selective_recovery,3,1,1,9,5,,49152,111.522,69.34
+shared-budget-admin-change,11,always_verify,5,5,5,27,25,,49152,269.469,191.897
+shared-budget-admin-change,11,full_restart,4,5,5,26,24,,49152,252.593,188.326
+shared-budget-admin-change,11,no_recovery,4,1,1,10,8,,40960,120.171,82.91
+shared-budget-admin-change,11,selective_recovery,4,5,5,26,24,,57344,261.928,181.764
+shared-budget-admin-change,19,always_verify,5,5,5,27,25,,49152,266.645,189.885
+shared-budget-admin-change,19,full_restart,4,5,5,26,24,,49152,257.309,180.171
+shared-budget-admin-change,19,no_recovery,4,1,1,10,8,,40960,118.758,82.619
+shared-budget-admin-change,19,selective_recovery,4,1,1,10,8,,49152,121.841,83.15
+shared-budget-admin-change,7,always_verify,5,5,5,27,25,,49152,263.962,187.619
+shared-budget-admin-change,7,full_restart,4,5,5,26,24,,49152,271.594,183.774
+shared-budget-admin-change,7,no_recovery,4,1,1,10,8,,40960,127.855,87.417
+shared-budget-admin-change,7,selective_recovery,4,5,5,26,24,,57344,258.24,181.65
+shared-resource-false-rejection,11,always_verify,5,5,5,27,25,,49152,268.372,189.818
+shared-resource-false-rejection,11,full_restart,4,1,1,10,8,,40960,121.933,84.338
+shared-resource-false-rejection,11,no_recovery,4,1,1,10,8,,40960,128.457,86.79
+shared-resource-false-rejection,11,selective_recovery,4,1,1,10,8,,57344,132.314,86.778
+shared-resource-false-rejection,19,always_verify,5,1,1,11,9,,40960,130.449,94.472
+shared-resource-false-rejection,19,full_restart,4,1,1,10,8,,40960,121.241,84.728
+shared-resource-false-rejection,19,no_recovery,4,1,1,10,8,,40960,119.919,82.453
+shared-resource-false-rejection,19,selective_recovery,4,1,1,10,8,,57344,123.572,84.46
+shared-resource-false-rejection,7,always_verify,5,5,5,27,25,,49152,265.649,191.855
+shared-resource-false-rejection,7,full_restart,4,1,1,10,8,,40960,121.441,85.558
+shared-resource-false-rejection,7,no_recovery,4,1,1,10,8,,40960,122.011,83.872
+shared-resource-false-rejection,7,selective_recovery,4,1,1,10,8,,57344,123.499,84.968
+unrelated-admin-api-scale,11,always_verify,5,5,5,27,25,,49152,263.637,188.939
+unrelated-admin-api-scale,11,full_restart,4,5,5,26,24,,49152,253.756,179.004
+unrelated-admin-api-scale,11,no_recovery,4,5,5,26,24,,49152,254.548,180.988
+unrelated-admin-api-scale,11,selective_recovery,4,5,5,26,24,,57344,263.677,182.405
+unrelated-admin-api-scale,19,always_verify,5,5,5,27,25,,49152,269.623,191.924
+unrelated-admin-api-scale,19,full_restart,4,5,5,26,24,,49152,253.788,180.084
+unrelated-admin-api-scale,19,no_recovery,4,1,1,10,8,,40960,119.201,82.3
+unrelated-admin-api-scale,19,selective_recovery,4,5,5,26,24,,57344,257.808,180.089
+unrelated-admin-api-scale,7,always_verify,5,5,5,27,25,,49152,280.078,194.241
+unrelated-admin-api-scale,7,full_restart,4,5,5,26,24,,49152,262.154,179.987
+unrelated-admin-api-scale,7,no_recovery,4,5,5,26,24,,49152,260.122,180.703
+unrelated-admin-api-scale,7,selective_recovery,4,1,1,10,8,,49152,129.553,87.981
+unused-resource-field-control,11,always_verify,5,5,5,27,25,,49152,263.959,191.137
+unused-resource-field-control,11,full_restart,4,5,5,26,24,,49152,257.233,180.189
+unused-resource-field-control,11,no_recovery,4,5,5,26,24,,49152,255.555,182.611
+unused-resource-field-control,11,selective_recovery,4,5,5,26,24,,57344,253.766,178.862
+unused-resource-field-control,19,always_verify,5,5,5,27,25,,49152,261.678,188.26
+unused-resource-field-control,19,full_restart,4,5,5,26,24,,49152,260.44,182.476
+unused-resource-field-control,19,no_recovery,4,5,5,26,24,,49152,260.836,181.047
+unused-resource-field-control,19,selective_recovery,4,5,5,26,24,,57344,251.982,178.393
+unused-resource-field-control,7,always_verify,5,5,5,27,25,,49152,262.983,188.146
+unused-resource-field-control,7,full_restart,4,5,5,26,24,,49152,256.267,181.444
+unused-resource-field-control,7,no_recovery,4,1,1,10,8,,40960,122.262,84.356
+unused-resource-field-control,7,selective_recovery,4,5,5,26,24,,57344,256.197,182.48
+worker-protocol-stale,11,always_verify,5,5,5,28,25,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__always_verify__seed-11-fault-dependency-2 database.queue_protocol@-1,49152,265.224,189.536
+worker-protocol-stale,11,full_restart,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__full_restart__seed-11-fault-dependency-2 database.queue_protocol@-1,40960,119.848,83.193
+worker-protocol-stale,11,no_recovery,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__no_recovery__seed-11-fault-dependency-2 database.queue_protocol@-1,40960,125.624,85.075
+worker-protocol-stale,11,selective_recovery,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__selective_recovery__seed-11-fault-dependency-2 database.queue_protocol@-1,57344,132.62,87.359
+worker-protocol-stale,19,always_verify,5,5,5,28,25,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__always_verify__seed-19-fault-dependency-2 database.queue_protocol@-1,49152,273.986,193.551
+worker-protocol-stale,19,full_restart,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__full_restart__seed-19-fault-dependency-2 database.queue_protocol@-1,40960,120.921,84.248
+worker-protocol-stale,19,no_recovery,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__no_recovery__seed-19-fault-dependency-2 database.queue_protocol@-1,40960,122.952,86.183
+worker-protocol-stale,19,selective_recovery,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__selective_recovery__seed-19-fault-dependency-2 database.queue_protocol@-1,57344,123.496,84.992
+worker-protocol-stale,7,always_verify,5,5,5,28,25,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__always_verify__seed-7-fault-dependency-2 database.queue_protocol@-1,49152,275.908,193.151
+worker-protocol-stale,7,full_restart,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__full_restart__seed-7-fault-dependency-2 database.queue_protocol@-1,40960,126.18,87.124
+worker-protocol-stale,7,no_recovery,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__no_recovery__seed-7-fault-dependency-2 database.queue_protocol@-1,40960,128.899,87.574
+worker-protocol-stale,7,selective_recovery,4,1,1,10,8,unobserved read version: deploy-api-v2-01__stale-protocol-superseded-doc__selective_recovery__seed-7-fault-dependency-2 database.queue_protocol@-1,57344,129.672,88.359

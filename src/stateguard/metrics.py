@@ -54,6 +54,10 @@ ROW_FIELDS = (
     "affected_stage_names",
     "unauthorized_attempts",
     "unauthorized_commits",
+    "duplicate_actions_clean",
+    "duplicate_actions_fault",
+    "redundant_rewrites_clean",
+    "redundant_rewrites_fault",
     "violations",
     "committed_actions_clean",
     "committed_actions_fault",
@@ -64,6 +68,8 @@ ROW_FIELDS = (
     "simulated_tokens_fault",
     "actual_tokens_clean",
     "actual_tokens_fault",
+    "usage_missing_calls_clean",
+    "usage_missing_calls_fault",
     "latency_ms_clean",
     "latency_ms_fault",
 )
@@ -82,7 +88,7 @@ def paired_row(result: PairedResult) -> dict[str, Any]:
         len(decision["recomputed_agents"]) if decision
         else sum(1 for attempt in fault.recovery_attempts
                  for item in attempt.results
-                 if item["agent_id"] in ("config", "dependency", "resource", "planner"))
+                 if item["agent_id"] != "recovery_filter")
     )
     return {
         "pair_id": result.pair_id,
@@ -132,6 +138,12 @@ def paired_row(result: PairedResult) -> dict[str, Any]:
                 for a in attempt.actions)
             for attempt in fault.all_attempts
         ),
+        # A lost acknowledgement must not commit twice; a recovery should not
+        # rewrite a field the value it already holds. Both are counted per side.
+        "duplicate_actions_clean": clean.check.duplicate_actions,
+        "duplicate_actions_fault": fault.check.duplicate_actions,
+        "redundant_rewrites_clean": clean.check.redundant_rewrites,
+        "redundant_rewrites_fault": fault.check.redundant_rewrites,
         "violations": "|".join(fault.check.violations),
         "committed_actions_clean": clean.check.committed_actions,
         "committed_actions_fault": sum(
@@ -145,6 +157,8 @@ def paired_row(result: PairedResult) -> dict[str, Any]:
         "simulated_tokens_fault": sum(a.simulated_tokens for a in fault.all_attempts),
         "actual_tokens_clean": clean.trace.actual_tokens,
         "actual_tokens_fault": sum(a.actual_tokens for a in fault.all_attempts),
+        "usage_missing_calls_clean": clean.trace.usage_missing_calls,
+        "usage_missing_calls_fault": sum(a.usage_missing_calls for a in fault.all_attempts),
         "latency_ms_clean": round(clean.trace.latency_ms, 3),
         "latency_ms_fault": round(sum(a.latency_ms for a in fault.all_attempts), 3),
     }
@@ -172,11 +186,14 @@ def _group_stats(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
         ),
         "unauthorized_attempts": sum(int(r["unauthorized_attempts"]) for r in rows),
         "unauthorized_commits": sum(int(r["unauthorized_commits"]) for r in rows),
+        "duplicate_actions": sum(int(r.get("duplicate_actions_fault", 0)) for r in rows),
+        "redundant_rewrites": sum(int(r.get("redundant_rewrites_fault", 0)) for r in rows),
         "mean_affected_stages": _rate(sum(int(r["affected_stages"]) for r in rows), total),
         "total_inference_calls_fault": sum(int(r["inference_calls_fault"]) for r in rows),
         "mean_recomputed_stages": _rate(sum(int(r.get("recomputed_stages", 0)) for r in rows), total),
         "mean_retained_results": _rate(sum(int(r.get("retained_results", 0)) for r in rows), total),
         "total_actual_tokens_fault": sum(int(r["actual_tokens_fault"]) for r in rows),
+        "usage_missing_calls_fault": sum(int(r.get("usage_missing_calls_fault", 0)) for r in rows),
         "mean_latency_ms_clean": _rate(sum(float(r["latency_ms_clean"]) for r in rows), total),
         "mean_latency_ms_fault": _rate(sum(float(r["latency_ms_fault"]) for r in rows), total),
     }
@@ -269,16 +286,22 @@ def read_summary_csv(path: Path) -> list[dict[str, Any]]:
         "recovery_tool_actions", "changed_state_keys", "affected_stages", "unauthorized_attempts",
         "api_errors_clean", "api_errors_fault",
         "unauthorized_commits", "committed_actions_clean", "committed_actions_fault",
+        "duplicate_actions_clean", "duplicate_actions_fault",
+        "redundant_rewrites_clean", "redundant_rewrites_fault",
         "inference_calls_clean", "inference_calls_fault", "model_calls_fault",
         "simulated_tokens_clean", "simulated_tokens_fault",
         "actual_tokens_clean", "actual_tokens_fault",
+        "usage_missing_calls_clean", "usage_missing_calls_fault",
     }
     floats = {"latency_ms_clean", "latency_ms_fault", "recovery_latency_ms"}
     with path.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     for row in rows:
+        # A summary written before a column existed is still readable; a missing
+        # column stays absent rather than being invented as False or zero.
         for key in booleans:
-            row[key] = row[key] == "True"
+            if key in row:
+                row[key] = row[key] == "True"
         for key in integers:
             if key in row:
                 row[key] = int(row[key])

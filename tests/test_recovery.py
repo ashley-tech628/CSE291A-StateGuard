@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from stateguard.experiment import run_scenario
 from stateguard.fault_runner import run_paired
 from stateguard.faults import get_case
@@ -136,3 +138,22 @@ def test_restart_replays_admin_event_even_when_fault_stopped_planner(tmp_path: P
     assert first["events"][0]["key"] == "api.replicas"
     assert restarted["events"][-1]["key"] == "api.replicas"
     assert restarted["final_state"]["api.replicas"] == 4
+
+
+@pytest.mark.parametrize("policy", [
+    "no_recovery", "full_restart", "always_verify", "selective_recovery",
+])
+def test_external_update_is_recorded_after_blocked_analysis_for_every_policy(
+    tmp_path: Path, policy: str,
+):
+    pair = run_paired(
+        task=default_task(), case=get_case("timeout-config-agent"),
+        policy=policy, workdir=tmp_path / policy,
+        external_updates=(ExternalUpdate("api.replicas", 4),),
+    )
+    fault = pair.fault.trace
+    if policy != "always_verify":
+        assert not any(result["agent_id"] == "planner" for result in fault.results)
+    assert fault.final_state["api.replicas"] == 4
+    assert [(event["key"], event["actor"]) for event in fault.events
+            if event["actor"] == "admin"] == [("api.replicas", "admin")]

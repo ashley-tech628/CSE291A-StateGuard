@@ -1,0 +1,310 @@
+{
+  "suite_version": "phase2-dag-planner-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "scenarios": [
+    {
+      "id": "dag-chain-deploy-none-planner",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-deploy-shared-budget-planner",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-none-planner",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "repair-live-config-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-repair-shared-budget-planner",
+      "cohort": "primary",
+      "topology": "chain",
+      "task_id": "repair-live-config-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-none-planner",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-shared-budget-planner",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-none-planner",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "repair-live-config-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-shared-budget-planner",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "task_id": "repair-live-config-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-none-planner",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource",
+          "review"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-shared-budget-planner",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "deploy-api-v2-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-none-planner",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "repair-live-config-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource",
+          "review"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-repair-shared-budget-planner",
+      "cohort": "primary",
+      "topology": "diamond",
+      "task_id": "repair-live-config-01",
+      "case_id": "planner-corrupt-api-port",
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    }
+  ]
+}

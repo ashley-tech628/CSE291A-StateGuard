@@ -1,0 +1,10 @@
+topology,fault_root,expected_results,actual_results,expected_actions,actual_actions,graph_issues,oracle_passed
+chain,a,a|b|c|plan,a|b|c|plan,write-plan,write-plan,,True
+chain,c,c|plan,c|plan,write-plan,write-plan,,True
+fan_out,a,a|b|c|plan,a|b|c|plan,write-plan,write-plan,,True
+fan_out,b,b|plan,b|plan,write-plan,write-plan,,True
+diamond,a,a|b|c|d|plan,a|b|c|d|plan,write-plan,write-plan,,True
+diamond,b,b|d|plan,b|d|plan,write-plan,write-plan,,True
+diamond,c,c|d|plan,c|d|plan,write-plan,write-plan,,True
+independent_branches,a,a|plan_a,a|plan_a,write-plan_a,write-plan_a,,True
+independent_branches,b,b|plan_b,b|plan_b,write-plan_b,write-plan_b,,True

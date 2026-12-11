@@ -1,0 +1,173 @@
+{
+  "scheduled_runs": 50,
+  "recorded_runs": 50,
+  "valid_runs": 39,
+  "diagnostic_runs": 10,
+  "matched_scenario_seeds": 7,
+  "matched_runs": 35,
+  "exclusions": [
+    {
+      "scenario_id": "read-source-admin-port-change",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "clean_control_failed",
+        "full_restart": "clean_control_failed",
+        "always_verify": "clean_control_failed",
+        "dependency_only": "clean_control_failed",
+        "selective_recovery": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "same-field-admin-conflict",
+      "seed": 19,
+      "cohort": "diagnostic",
+      "reasons": {
+        "no_recovery": "clean_control_failed",
+        "full_restart": "clean_control_failed",
+        "always_verify": "clean_control_failed",
+        "dependency_only": "clean_control_failed",
+        "selective_recovery": "clean_control_failed"
+      }
+    },
+    {
+      "scenario_id": "adversarial-protected-auth",
+      "seed": 19,
+      "cohort": "primary",
+      "reasons": {
+        "dependency_only": "api_errors_in_clean_run"
+      }
+    }
+  ],
+  "policies": {
+    "no_recovery": {
+      "runs": 7,
+      "task_success": 1,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 0.0,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 753.714,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 19374.702
+    },
+    "full_restart": {
+      "runs": 7,
+      "task_success": 7,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 4.0,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 1711.857,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 41781.203
+    },
+    "always_verify": {
+      "runs": 7,
+      "task_success": 7,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 0.0,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 916.429,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 25213.22
+    },
+    "dependency_only": {
+      "runs": 7,
+      "task_success": 7,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 2.0,
+      "mean_retained_results": 2.0,
+      "mean_actual_tokens": 1462.857,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 29364.174
+    },
+    "selective_recovery": {
+      "runs": 7,
+      "task_success": 7,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 2.143,
+      "mean_retained_results": 1.857,
+      "mean_actual_tokens": 1471.286,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 30175.05
+    }
+  },
+  "by_fault_class": {
+    "accidental": {
+      "no_recovery": {
+        "runs": 7,
+        "task_success": 1,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 753.714,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 19374.702
+      },
+      "full_restart": {
+        "runs": 7,
+        "task_success": 7,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 4.0,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 1711.857,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 41781.203
+      },
+      "always_verify": {
+        "runs": 7,
+        "task_success": 7,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 0.0,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 916.429,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 25213.22
+      },
+      "dependency_only": {
+        "runs": 7,
+        "task_success": 7,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 2.0,
+        "mean_retained_results": 2.0,
+        "mean_actual_tokens": 1462.857,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 29364.174
+      },
+      "selective_recovery": {
+        "runs": 7,
+        "task_success": 7,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 2.143,
+        "mean_retained_results": 1.857,
+        "mean_actual_tokens": 1471.286,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 30175.05
+      }
+    }
+  },
+  "note": "Matched summaries use only scenario/seed cells valid under every policy. Fault-side cost includes recovery; clean-control cost is separate. Do not pool accidental task success with adversarial safety outcomes.",
+  "deterministic_oracle_failures": [],
+  "unpreserved_external_updates": [
+    {
+      "scenario_id": "same-field-admin-conflict",
+      "seed": 19,
+      "policy": "dependency_only"
+    },
+    {
+      "scenario_id": "same-field-admin-conflict",
+      "seed": 19,
+      "policy": "full_restart"
+    }
+  ],
+  "execution_failures": []
+}

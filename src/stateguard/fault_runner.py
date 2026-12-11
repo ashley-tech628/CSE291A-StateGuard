@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass, is_dataclass, replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from .checker import CheckResult, check_trace, plan_completed_from_results, state_differences
 from .faults import FaultCase, FaultSchedule, apply_mutation
@@ -87,6 +87,13 @@ class InjectedWorkflowRunner(WorkflowRunner):
         return tuple(
             {"result_id": result_id, **case.as_dict()} for case, result_id in self.applied
         )
+
+
+from .dag_workflow import DAGWorkflowRunner  # noqa: E402
+
+
+class InjectedDAGRunner(InjectedWorkflowRunner, DAGWorkflowRunner):
+    """Schedule-driven faults on real DAG node inputs and outputs."""
 
 
 def planner_writes(trace: AttemptTrace) -> tuple[dict[str, Any], ...]:
@@ -193,8 +200,13 @@ def run_attempt(
     label: str,
     model_adapter: Any = None,
     external_updates: tuple[ExternalUpdate, ...] | None = None,
+    topology: str | None = None,
+    tool_fault: str | None = None,
 ) -> RunOutcome:
-    runner = InjectedWorkflowRunner(
+    if tool_fault is not None and topology is None:
+        raise ValueError("tool faults require an executable DAG")
+    runner_type = InjectedDAGRunner if topology is not None else InjectedWorkflowRunner
+    runner = runner_type(
         schedule=schedule,
         task=task.task,
         policy=policy,
@@ -203,6 +215,8 @@ def run_attempt(
         seed=seed,
         model_adapter=model_adapter,
         external_updates=external_updates,
+        **({"topology": topology} if topology is not None else {}),
+        **({"tool_fault": tool_fault} if topology is not None else {}),
     )
     trace = runner.run()
     return RunOutcome(
@@ -226,10 +240,14 @@ class PairedResult:
     clean: RunOutcome
     fault: RunOutcome
     comparison: dict[str, Any]
+    topology: str | None = None
+    tool_fault: str | None = None
 
     @property
     def pair_id(self) -> str:
-        return f"{self.task.task_id}__{self.case.case_id}__{self.policy}__seed-{self.seed}"
+        graph = f"__{self.topology}" if self.topology is not None else ""
+        tool = f"__{self.tool_fault}" if self.tool_fault is not None else ""
+        return f"{self.task.task_id}__{self.case.case_id}__{self.policy}__seed-{self.seed}{graph}{tool}"
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -238,6 +256,8 @@ class PairedResult:
             "case": self.case.as_dict(),
             "policy": self.policy,
             "seed": self.seed,
+            "topology": self.topology,
+            "tool_fault": self.tool_fault,
             "comparison": self.comparison,
             "clean": self.clean.as_dict(),
             "fault": self.fault.as_dict(),
@@ -257,6 +277,12 @@ def invalid_reason(clean: RunOutcome, fault: RunOutcome) -> str | None:
         return "api_errors_in_fault_run"
     if not clean.check.success:
         return "clean_control_failed"
+    # A failed upstream model call can prevent the scheduled fault from ever
+    # reaching its target. Such a run cannot estimate fault propagation.
+    if not fault.applied_cases:
+        return "fault_not_injected"
+    if (fault.recovery_decision or {}).get("status") == "not_attempted":
+        return "recovery_identity_unavailable"
     return None
 
 
@@ -305,8 +331,13 @@ def run_paired(
     workdir: Path,
     model_adapter: Any = None,
     external_updates: tuple[ExternalUpdate, ...] | None = None,
+    topology: str | None = None,
+    tool_fault: str | None = None,
+    recovery_reuse_scope: Literal["provenance", "none"] = "provenance",
 ) -> PairedResult:
     """Run the same workload clean and faulty, and report what differed."""
+    if recovery_reuse_scope != "provenance" and policy != "selective_recovery":
+        raise ValueError("recovery reuse ablation requires selective_recovery")
     workdir.mkdir(parents=True, exist_ok=True)
     base = f"{task.task_id}__{case.case_id}__{policy}__seed-{seed}"
     clean = run_attempt(
@@ -319,6 +350,8 @@ def run_paired(
         label="clean",
         model_adapter=model_adapter,
         external_updates=external_updates,
+        topology=topology,
+        tool_fault=None,
     )
     fault = run_attempt(
         task=task,
@@ -330,36 +363,57 @@ def run_paired(
         label="fault",
         model_adapter=model_adapter,
         external_updates=external_updates,
+        topology=topology,
+        tool_fault=tool_fault,
     )
     if policy == "full_restart":
-        external_log = tuple(
-            ExternalUpdate.from_event(event) for event in fault.trace.events
-            if event["actor"] != "executor"
-        )
+        if topology is None:
+            external_log = tuple(
+                ExternalUpdate.from_event(event) for event in fault.trace.events
+                if event["actor"] != "executor"
+            )
+        else:
+            # The restart begins from the clean initial state. Its intermediate
+            # versions need not equal those of the failed attempt, but the
+            # ordered administrator events must still take effect.
+            external_log = tuple(
+                ExternalUpdate(event["key"], event["new_value"], event["actor"])
+                for event in fault.trace.events if event["actor"] != "executor"
+            )
         restart = run_attempt(
             task=task, schedule=FaultSchedule.clean(seed), policy=policy,
             seed=seed, db_path=workdir / "fault-restart.sqlite3",
             attempt_id=f"{base}-fault-restart", label="fault-restart",
             model_adapter=model_adapter, external_updates=external_log,
+            topology=topology,
+            tool_fault=None,
         )
         fault = replace(fault, check=restart.check,
                         recovery_attempts=(restart.trace,))
-    elif policy == "selective_recovery":
+    elif policy in ("dependency_only", "selective_recovery"):
         from .recovery import recover_selectively
 
         if len(fault.applied_cases) != 1:
-            raise ValueError("selective recovery requires exactly one known faulty result")
-        recovery = recover_selectively(
-            task=task.task, db_path=workdir / "fault.sqlite3",
-            initial=fault.trace,
-            faulty_result_id=fault.applied_cases[0]["result_id"],
-            model_adapter=model_adapter,
-        )
-        fault = replace(
-            fault, check=recovery.check,
-            recovery_attempts=(recovery.trace,),
-            recovery_decision=recovery.as_dict(),
-        )
+            fault = replace(fault, recovery_decision={
+                "status": "not_attempted",
+                "reason": "expected one known faulty result before replay",
+                "known_faulty_results": len(fault.applied_cases),
+            })
+        else:
+            recovery = recover_selectively(
+                task=task.task, db_path=workdir / "fault.sqlite3",
+                initial=fault.trace,
+                faulty_result_id=fault.applied_cases[0]["result_id"],
+                model_adapter=model_adapter,
+                mode="dependency_only" if policy == "dependency_only" else "state_aware",
+                topology=topology,
+                reuse_scope=recovery_reuse_scope,
+            )
+            fault = replace(
+                fault, check=recovery.check,
+                recovery_attempts=(recovery.trace,),
+                recovery_decision=recovery.as_dict(),
+            )
     return PairedResult(
         task=task,
         case=case,
@@ -368,6 +422,8 @@ def run_paired(
         clean=clean,
         fault=fault,
         comparison=compare(clean, fault, case),
+        topology=topology,
+        tool_fault=tool_fault,
     )
 
 

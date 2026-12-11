@@ -1,0 +1,12 @@
+{
+  "experiment": "provenance-topology-v1",
+  "queries": 9,
+  "topologies": [
+    "chain",
+    "fan_out",
+    "diamond",
+    "independent_branches"
+  ],
+  "oracle_failures": 0,
+  "scope": "provenance impact only; no LLM or end-to-end recovery"
+}

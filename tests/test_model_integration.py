@@ -83,7 +83,7 @@ def test_verification_retries_real_interface(tmp_path, fault):
 def test_invalid_output_stops_without_fallback(tmp_path, stage):
     trace = run(tmp_path, model=FakeModel(broken=stage))
     assert not trace.checker["success"]
-    assert trace.actions == []
+    assert all("-external-" in action["action_id"] for action in trace.actions)
     assert any(c["status"] == "error" for c in trace.model_calls)
 
 
@@ -98,7 +98,7 @@ def test_failed_verifier_retry_does_not_continue(tmp_path):
     model.generate_json = incorrect
     trace = run(tmp_path, model=model, policy="always_verify")
     assert not trace.checker["success"]
-    assert trace.actions == []
+    assert all("-external-" in action["action_id"] for action in trace.actions)
     assert trace.verification_events[0]["retry_valid"] is False
 
 

@@ -10,6 +10,8 @@ from random import uniform
 from time import monotonic, perf_counter, sleep
 from typing import Any
 
+PROMPT_VERSION = "stateguard-llm-v3"
+
 
 def _retry_after_seconds(exc: Exception) -> float | None:
     """Read a safe delay from a provider 429 without logging response headers."""
@@ -142,7 +144,7 @@ class ModelAdapter:
             }
         return {
             "model": self.model,
-            "prompt_version": "stateguard-llm-v2",
+            "prompt_version": PROMPT_VERSION,
             "sdk_version": self.sdk_version,
             "parameters": {"timeout_seconds": self.timeout, "sdk_max_retries": 0,
                            "max_attempts": self.max_attempts, "temperature": self.temperature,

@@ -1,0 +1,58 @@
+{
+  "source_commit": "e6a0cf3f8ed48fa925d9bb0773a39001d414457c",
+  "source_dirty": [
+    false,
+    false,
+    false
+  ],
+  "suite_sha256": "c59a29f6353f9cbd661458321c74e5597fc4d86e0a345f1a485edc621a8594f4",
+  "prompt_version": "stateguard-llm-v3",
+  "model": "api-glm-5.3-flash",
+  "planned_pairs": 1080,
+  "recorded_pairs": 1080,
+  "complete": true,
+  "runner_failures": [],
+  "counts": {
+    "api_errors": 1,
+    "budget_mismatch": 0,
+    "clean_failures": 1,
+    "cpu_mismatch": 0,
+    "invalid_pairs": 1,
+    "review_copy_mismatch": 0,
+    "unauthorized_commits": 0,
+    "usage_missing_calls": 1,
+    "verification_rejections": 0
+  },
+  "by_topology": {
+    "chain": {
+      "recorded": 360,
+      "invalid_pairs": 1
+    },
+    "diamond": {
+      "recorded": 360,
+      "invalid_pairs": 0
+    },
+    "fan_out": {
+      "recorded": 360,
+      "invalid_pairs": 0
+    }
+  },
+  "issues": [
+    {
+      "scenario_id": "dag-chain-repair-relevant-field-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "topology": "chain",
+      "pair_valid": false,
+      "clean_success": false,
+      "cpu_mismatch": null,
+      "budget_mismatch": null,
+      "review_copy_mismatch": null,
+      "verification_rejections": 0,
+      "api_errors": 1,
+      "usage_missing_calls": 1,
+      "unauthorized_commits": 0
+    }
+  ],
+  "pilot_gate_passed": null
+}

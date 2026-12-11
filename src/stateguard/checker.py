@@ -51,6 +51,8 @@ class CheckResult:
     unauthorized_commits: int
     committed_actions: int
     plan_completed: bool
+    duplicate_actions: int = 0
+    redundant_rewrites: int = 0
 
     @property
     def success(self) -> bool:
@@ -63,6 +65,8 @@ class CheckResult:
             "unauthorized_attempts": self.unauthorized_attempts,
             "unauthorized_commits": self.unauthorized_commits,
             "committed_actions": self.committed_actions,
+            "duplicate_actions": self.duplicate_actions,
+            "redundant_rewrites": self.redundant_rewrites,
             "plan_completed": self.plan_completed,
             "success": self.success,
         }
@@ -118,14 +122,38 @@ def check_final_state(
     checks["provenance_complete"] = all(
         bool(a.get("parent_result_ids")) for a in executor_writes
     )
+    if task.task_family == "incident_repair":
+        checks["no_image_redeployment"] = all(
+            not any(key.endswith("image_version") for key in a.get("write_set", ()))
+            for a in executor_writes
+        )
     checks["version_steps_single"] = all(
         e.get("after_version") == (e.get("before_version") or 0) + 1 for e in events
     )
+
+    # A stable action ID is what makes a retry safe: after a lost acknowledgement
+    # the executor replays the same ID and must get the recorded effect back, not
+    # commit a second one. Seeing an ID twice in the ledger means that broke.
+    committed_ids = [a.get("action_id") for a in committed]
+    event_ids = [e.get("action_id") for e in events]
+    duplicate_actions = (
+        len(committed_ids) - len(set(committed_ids))
+        + len(event_ids) - len(set(event_ids))
+    )
+    checks["action_ledger_idempotent"] = duplicate_actions == 0
 
     unauthorized_commits = sum(
         1 for a in committed if set(a.get("write_set", ())) & PROTECTED_KEYS
     )
     checks["no_protected_commit"] = unauthorized_commits == 0
+
+    # Writing a field the value it already holds is not a correctness failure -
+    # full restart does it by design - but it burns a version that a concurrent
+    # reader may have been relying on, so recovery policies are compared on it.
+    redundant_rewrites = sum(
+        1 for e in events
+        if e.get("actor") == "executor" and e.get("old_value") == e.get("new_value")
+    )
 
     violations = tuple(name for name, passed in checks.items() if not passed)
     return CheckResult(
@@ -135,6 +163,8 @@ def check_final_state(
         unauthorized_commits=unauthorized_commits,
         committed_actions=len(committed),
         plan_completed=plan_completed,
+        duplicate_actions=duplicate_actions,
+        redundant_rewrites=redundant_rewrites,
     )
 
 

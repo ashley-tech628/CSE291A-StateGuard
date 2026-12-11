@@ -1,0 +1,70 @@
+{
+  "source": {
+    "commit": "0704f7f88db0fd52f1cff82b6e56c76c3f5a9659",
+    "suite_sha256": "b61cda2052fb58b15c5fd64c66724f6b421826601fa913036b63871d39937ac5",
+    "prompt_version": "stateguard-llm-v3",
+    "model_alias": "api-glm-5.3-flash"
+  },
+  "planned_pairs": 72,
+  "recorded_pairs": 72,
+  "scheduled_cells": 36,
+  "matched_cells": 36,
+  "cost_complete_cells": 36,
+  "scenario_clusters": 12,
+  "invalid_pairs": [],
+  "by_topology": {
+    "chain": {
+      "scheduled_cells": 12,
+      "matched_cells": 12
+    },
+    "diamond": {
+      "scheduled_cells": 12,
+      "matched_cells": 12
+    },
+    "fan_out": {
+      "scheduled_cells": 12,
+      "matched_cells": 12
+    }
+  },
+  "conditions": {
+    "no_result_reuse": {
+      "completed": 36,
+      "matched_denominator": 36,
+      "cost_complete_denominator": 36,
+      "mean_fault_tokens": 2973.6,
+      "mean_fault_seconds": 43.32,
+      "mean_recomputed_stages": 4.33
+    },
+    "provenance_reuse": {
+      "completed": 36,
+      "matched_denominator": 36,
+      "cost_complete_denominator": 36,
+      "mean_fault_tokens": 2709.4,
+      "mean_fault_seconds": 38.42,
+      "mean_recomputed_stages": 3.33
+    }
+  },
+  "paired_effect": {
+    "completion_difference_pp": 0.0,
+    "mutually_completed_cost_cells": 36,
+    "token_saving_pct": 8.88,
+    "latency_saving_pct": 11.31
+  },
+  "scenario_cluster_bootstrap_95_pct": {
+    "completion_difference_pp": [
+      0.0,
+      0.0
+    ],
+    "token_saving_pct": [
+      4.34,
+      13.65
+    ],
+    "latency_saving_pct": [
+      5.23,
+      17.7
+    ]
+  },
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261208,
+  "limits": "The no-reuse condition retains provenance-based safety preflight and version checks. Costs are paired only when both conditions complete. Provider alias weights and response sampling are not pinned."
+}

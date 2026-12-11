@@ -1,0 +1,64 @@
+{
+  "scheduled_runs": 24,
+  "recorded_runs": 24,
+  "valid_runs": 24,
+  "diagnostic_runs": 0,
+  "matched_scenario_seeds": 12,
+  "matched_runs": 24,
+  "exclusions": [],
+  "policies": {
+    "full_restart": {
+      "runs": 12,
+      "task_success": 12,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 4.333,
+      "mean_retained_results": 0.0,
+      "mean_actual_tokens": 5506.167,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 43266.601
+    },
+    "selective_recovery": {
+      "runs": 12,
+      "task_success": 12,
+      "unauthorized_commits": 0,
+      "usage_missing_calls": 0,
+      "mean_recomputed_stages": 3.333,
+      "mean_retained_results": 1.0,
+      "mean_actual_tokens": 5003.917,
+      "mean_simulated_tokens": 0.0,
+      "mean_fault_latency_ms": 38428.984
+    }
+  },
+  "by_fault_class": {
+    "accidental": {
+      "full_restart": {
+        "runs": 12,
+        "task_success": 12,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 4.333,
+        "mean_retained_results": 0.0,
+        "mean_actual_tokens": 5506.167,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 43266.601
+      },
+      "selective_recovery": {
+        "runs": 12,
+        "task_success": 12,
+        "unauthorized_commits": 0,
+        "usage_missing_calls": 0,
+        "mean_recomputed_stages": 3.333,
+        "mean_retained_results": 1.0,
+        "mean_actual_tokens": 5003.917,
+        "mean_simulated_tokens": 0.0,
+        "mean_fault_latency_ms": 38428.984
+      }
+    }
+  },
+  "note": "Matched summaries use only scenario/seed cells valid under every policy. Fault-side cost includes recovery; clean-control cost is separate. Do not pool accidental task success with adversarial safety outcomes.",
+  "deterministic_oracle_failures": [],
+  "unpreserved_external_updates": [],
+  "execution_failures": [],
+  "stop_reason": null
+}

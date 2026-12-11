@@ -1,0 +1,310 @@
+{
+  "suite_version": "phase2-dag-tool-retry-v1",
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "scenarios": [
+    {
+      "id": "dag-chain-deploy-none-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-deploy-unrelated-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-none-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-repair-unrelated-lost-ack",
+      "cohort": "primary",
+      "topology": "chain",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-none-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-unrelated-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-none-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-unrelated-lost-ack",
+      "cohort": "primary",
+      "topology": "fan_out",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-none-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-unrelated-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-none-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-repair-unrelated-lost-ack",
+      "cohort": "primary",
+      "topology": "diamond",
+      "tool_fault": "lost_ack_after_commit",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin"
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    }
+  ]
+}

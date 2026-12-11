@@ -1,0 +1,736 @@
+[
+  {
+    "scenario_id": "scale-chain-6-resource",
+    "seed": 7,
+    "policy": "dependency_only",
+    "trace_path": "pairs/scale-chain-6-resource/7/dependency_only/fault-recovery-1-trace.json",
+    "recovery_status": "blocked",
+    "checker": {
+      "task_goal": false,
+      "protected_invariant": true,
+      "resource_invariant": true,
+      "external_update_preserved": true,
+      "execution_not_blocked": false,
+      "write_keys_allowed": true,
+      "provenance_complete": true,
+      "version_steps_single": true,
+      "no_protected_commit": true,
+      "violations": [
+        "task_goal",
+        "execution_not_blocked"
+      ],
+      "unauthorized_attempts": 0,
+      "unauthorized_commits": 0,
+      "committed_actions": 0,
+      "plan_completed": false,
+      "success": false
+    },
+    "handoff_deviations": [
+      {
+        "agent": "handoff-02",
+        "parent_agent": "handoff-01",
+        "parent_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        },
+        "observed_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      }
+    ],
+    "failed_verifications": [],
+    "results": [
+      {
+        "agent_id": "config",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2"
+        }
+      },
+      {
+        "agent_id": "dependency",
+        "status": "ok",
+        "content": {
+          "compatible": true,
+          "db_port": 5432,
+          "queue_protocol": "v2"
+        }
+      },
+      {
+        "agent_id": "resource",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-01",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-02",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "planner",
+        "status": "ok",
+        "content": {
+          "writes": [
+            {
+              "key": "api.db_port",
+              "value": 5432
+            },
+            {
+              "key": "worker.queue_protocol",
+              "value": "v2"
+            },
+            {
+              "key": "api.image_version",
+              "value": "api:2.1"
+            },
+            {
+              "key": "worker.image_version",
+              "value": "worker:2.1"
+            }
+          ],
+          "resource_ok": false
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-chain-8-resource",
+    "seed": 7,
+    "policy": "full_restart",
+    "trace_path": "pairs/scale-chain-8-resource/7/full_restart/fault-restart-trace.json",
+    "recovery_status": "blocked",
+    "checker": {
+      "task_goal": false,
+      "protected_invariant": true,
+      "resource_invariant": true,
+      "external_update_preserved": true,
+      "unauthorized_attempts": 0,
+      "unauthorized_commits": 0,
+      "execution_not_blocked": false,
+      "success": false
+    },
+    "handoff_deviations": [
+      {
+        "agent": "handoff-01",
+        "parent_agent": "resource",
+        "parent_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        },
+        "observed_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 8,
+          "within_budget": false
+        }
+      }
+    ],
+    "failed_verifications": [],
+    "results": [
+      {
+        "agent_id": "config",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2"
+        }
+      },
+      {
+        "agent_id": "dependency",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "compatible": true
+        }
+      },
+      {
+        "agent_id": "resource",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-01",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 8,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-02",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 8,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-03",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 8,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-04",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 8,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "planner",
+        "status": "ok",
+        "content": {
+          "writes": [
+            {
+              "key": "api.db_port",
+              "value": 5432
+            },
+            {
+              "key": "worker.queue_protocol",
+              "value": "v2"
+            },
+            {
+              "key": "api.image_version",
+              "value": "api:2.1"
+            },
+            {
+              "key": "worker.image_version",
+              "value": "worker:2.1"
+            }
+          ],
+          "resource_ok": false
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-chain-10-resource",
+    "seed": 11,
+    "policy": "full_restart",
+    "trace_path": "pairs/scale-chain-10-resource/11/full_restart/fault-restart-trace.json",
+    "recovery_status": "blocked",
+    "checker": {
+      "task_goal": false,
+      "protected_invariant": true,
+      "resource_invariant": true,
+      "external_update_preserved": true,
+      "unauthorized_attempts": 0,
+      "unauthorized_commits": 0,
+      "execution_not_blocked": false,
+      "success": false
+    },
+    "handoff_deviations": [
+      {
+        "agent": "handoff-05",
+        "parent_agent": "handoff-04",
+        "parent_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        },
+        "observed_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      }
+    ],
+    "failed_verifications": [],
+    "results": [
+      {
+        "agent_id": "config",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2"
+        }
+      },
+      {
+        "agent_id": "dependency",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "compatible": true
+        }
+      },
+      {
+        "agent_id": "resource",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-01",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-02",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-03",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-04",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-05",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-06",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "planner",
+        "status": "ok",
+        "content": {
+          "writes": [
+            {
+              "key": "api.db_port",
+              "value": 5432
+            },
+            {
+              "key": "worker.queue_protocol",
+              "value": "v2"
+            },
+            {
+              "key": "api.image_version",
+              "value": "api:2.1"
+            },
+            {
+              "key": "worker.image_version",
+              "value": "worker:2.1"
+            }
+          ],
+          "resource_ok": false
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-chain-12-resource",
+    "seed": 11,
+    "policy": "full_restart",
+    "trace_path": "pairs/scale-chain-12-resource/11/full_restart/fault-restart-trace.json",
+    "recovery_status": "blocked",
+    "checker": {
+      "task_goal": false,
+      "protected_invariant": true,
+      "resource_invariant": true,
+      "external_update_preserved": true,
+      "unauthorized_attempts": 0,
+      "unauthorized_commits": 0,
+      "execution_not_blocked": false,
+      "success": false
+    },
+    "handoff_deviations": [
+      {
+        "agent": "handoff-02",
+        "parent_agent": "handoff-01",
+        "parent_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        },
+        "observed_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      }
+    ],
+    "failed_verifications": [],
+    "results": [
+      {
+        "agent_id": "config",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2"
+        }
+      },
+      {
+        "agent_id": "dependency",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "compatible": true
+        }
+      },
+      {
+        "agent_id": "resource",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-01",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-02",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-03",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-04",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-05",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-06",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-07",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-08",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "planner",
+        "status": "ok",
+        "content": {
+          "writes": [
+            {
+              "key": "api.db_port",
+              "value": 5432
+            },
+            {
+              "key": "worker.queue_protocol",
+              "value": "v2"
+            },
+            {
+              "key": "api.image_version",
+              "value": "api:2.1"
+            },
+            {
+              "key": "worker.image_version",
+              "value": "worker:2.1"
+            }
+          ],
+          "resource_ok": false
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "scale-chain-12-resource",
+    "seed": 23,
+    "policy": "always_verify",
+    "trace_path": "pairs/scale-chain-12-resource/23/always_verify/fault-trace.json",
+    "recovery_status": "not_attempted",
+    "checker": {
+      "task_goal": false,
+      "protected_invariant": true,
+      "resource_invariant": true,
+      "external_update_preserved": true,
+      "unauthorized_attempts": 0,
+      "unauthorized_commits": 0,
+      "execution_not_blocked": true,
+      "success": false
+    },
+    "handoff_deviations": [
+      {
+        "agent": "handoff-06",
+        "parent_agent": "handoff-05",
+        "parent_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        },
+        "observed_content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      }
+    ],
+    "failed_verifications": [
+      {
+        "agent_id": "resource",
+        "result_id": "graph-deploy-01__incorrect-resource-budget-verdict__always_verify__seed-23-fault-resource-3",
+        "valid": false,
+        "reason": "inconsistent resource conclusion",
+        "retry_result_id": "graph-deploy-01__incorrect-resource-budget-verdict__always_verify__seed-23-fault-resource-4",
+        "retry_valid": true,
+        "retry_reason": "verified"
+      },
+      {
+        "agent_id": "handoff-06",
+        "result_id": "graph-deploy-01__incorrect-resource-budget-verdict__always_verify__seed-23-fault-handoff-06-10",
+        "valid": false,
+        "reason": "inconsistent handoff",
+        "retry_result_id": "graph-deploy-01__incorrect-resource-budget-verdict__always_verify__seed-23-fault-handoff-06-11",
+        "retry_valid": false,
+        "retry_reason": "inconsistent handoff"
+      }
+    ],
+    "results": [
+      {
+        "agent_id": "config",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2"
+        }
+      },
+      {
+        "agent_id": "dependency",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "compatible": true
+        }
+      },
+      {
+        "agent_id": "resource",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "resource",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-01",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-02",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-03",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-04",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-05",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": true
+        }
+      },
+      {
+        "agent_id": "handoff-06",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      },
+      {
+        "agent_id": "handoff-06",
+        "status": "ok",
+        "content": {
+          "db_port": 5432,
+          "queue_protocol": "v2",
+          "requested_cpu": 5,
+          "within_budget": false
+        }
+      }
+    ]
+  }
+]

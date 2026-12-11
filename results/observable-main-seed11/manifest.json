@@ -1,0 +1,592 @@
+{
+  "suite_version": "phase2-observable-verifier-v1",
+  "suite_sha256": "b61cda2052fb58b15c5fd64c66724f6b421826601fa913036b63871d39937ac5",
+  "source_commit": "f459eefd58c30d43f4e39f2c1e452f9c3df47b6e",
+  "source_dirty": true,
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "scenario_ids": [
+    "dag-chain-deploy-none-config",
+    "dag-chain-deploy-none-resource",
+    "dag-chain-deploy-relevant-field-config",
+    "dag-chain-deploy-relevant-field-resource",
+    "dag-fan-out-deploy-none-config",
+    "dag-fan-out-deploy-none-resource",
+    "dag-fan-out-deploy-relevant-field-config",
+    "dag-fan-out-deploy-relevant-field-resource",
+    "dag-diamond-deploy-none-config",
+    "dag-diamond-deploy-none-resource",
+    "dag-diamond-deploy-relevant-field-config",
+    "dag-diamond-deploy-relevant-field-resource"
+  ],
+  "seeds": [
+    11
+  ],
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery",
+    "observable_verify"
+  ],
+  "planned_pairs": 72,
+  "backend": "real-model",
+  "model": "api-glm-5.3-flash",
+  "prompt_version": "stateguard-llm-v3",
+  "max_attempts": 3,
+  "request_interval_seconds": 5.0,
+  "max_total_tokens": 500000,
+  "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "host_platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+  "seed_note": "Seeds pin fault schedules and policy order, not model sampling.",
+  "cost_note": "Real-model tokens use provider usage; deterministic tokens are simulated units.",
+  "policy_order_note": "Policy order rotates by seed to reduce time-of-run confounding.",
+  "scenarios": [
+    {
+      "id": "dag-chain-deploy-none-config",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-deploy-none-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-deploy-relevant-field-config",
+      "cohort": "primary",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-deploy-relevant-field-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-none-config",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-none-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-relevant-field-config",
+      "cohort": "primary",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-deploy-relevant-field-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-none-config",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-none-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-relevant-field-config",
+      "cohort": "primary",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-deploy-relevant-field-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    }
+  ]
+}

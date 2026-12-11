@@ -1,0 +1,1869 @@
+{
+  "scope": "Matched pairs, two selective methods; frozen impact sets, exact reused content/read-sets and final SQLite read versions. No external state updates. Final task success is separate; not a general proof of semantic validity.",
+  "checked_pairs": 186,
+  "passed_pairs": 186,
+  "reused_results_checked": 682,
+  "read_versions_checked": 1672,
+  "pairs": [
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": false,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-resource",
+      "seed": 7,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 27,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-resource",
+      "seed": 7,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 27,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-resource",
+      "seed": 11,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 27,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-resource",
+      "seed": 11,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 27,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-resource",
+      "seed": 19,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 27,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-resource",
+      "seed": 19,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 27,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 5,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 23,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 23,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 23,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-dependency",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-4-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-dependency",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-6-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-dependency",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-8-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-dependency",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 1,
+      "read_versions_checked": 2,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-10-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-chain-12-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-4-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 2,
+      "read_versions_checked": 3,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-dependency",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 11,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-6-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 4,
+      "read_versions_checked": 9,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-dependency",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 17,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-8-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 6,
+      "read_versions_checked": 15,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-10-resource",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 8,
+      "read_versions_checked": 21,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 29,
+      "policy": "selective_recovery",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    },
+    {
+      "scenario_id": "scale-fanout-12-dependency",
+      "seed": 29,
+      "policy": "dependency_only",
+      "impact_sets_and_reuse_pass": true,
+      "reused_results_checked": 10,
+      "read_versions_checked": 29,
+      "final_task_success": true,
+      "errors": []
+    }
+  ]
+}

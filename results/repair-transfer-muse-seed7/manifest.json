@@ -1,0 +1,1800 @@
+{
+  "suite_version": "phase2-repair-transfer-v1",
+  "suite_sha256": "acd99caaa800077406a9850e2964a3c3e35ab01c1aee9b981e5494108d955a9e",
+  "source_commit": "d98949f325f1ca50a4d138fdfa6566a5ea8b41ff",
+  "source_dirty": false,
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "scenario_ids": [
+    "dag-chain-repair-none-config",
+    "dag-chain-repair-none-dependency",
+    "dag-chain-repair-none-resource",
+    "dag-chain-repair-unrelated-config",
+    "dag-chain-repair-unrelated-dependency",
+    "dag-chain-repair-unrelated-resource",
+    "dag-chain-repair-shared-budget-config",
+    "dag-chain-repair-shared-budget-dependency",
+    "dag-chain-repair-shared-budget-resource",
+    "dag-chain-repair-relevant-field-config",
+    "dag-chain-repair-relevant-field-dependency",
+    "dag-chain-repair-relevant-field-resource",
+    "dag-fan-out-repair-none-config",
+    "dag-fan-out-repair-none-dependency",
+    "dag-fan-out-repair-none-resource",
+    "dag-fan-out-repair-unrelated-config",
+    "dag-fan-out-repair-unrelated-dependency",
+    "dag-fan-out-repair-unrelated-resource",
+    "dag-fan-out-repair-shared-budget-config",
+    "dag-fan-out-repair-shared-budget-dependency",
+    "dag-fan-out-repair-shared-budget-resource",
+    "dag-fan-out-repair-relevant-field-config",
+    "dag-fan-out-repair-relevant-field-dependency",
+    "dag-fan-out-repair-relevant-field-resource",
+    "dag-diamond-repair-none-config",
+    "dag-diamond-repair-none-dependency",
+    "dag-diamond-repair-none-resource",
+    "dag-diamond-repair-unrelated-config",
+    "dag-diamond-repair-unrelated-dependency",
+    "dag-diamond-repair-unrelated-resource",
+    "dag-diamond-repair-shared-budget-config",
+    "dag-diamond-repair-shared-budget-dependency",
+    "dag-diamond-repair-shared-budget-resource",
+    "dag-diamond-repair-relevant-field-config",
+    "dag-diamond-repair-relevant-field-dependency",
+    "dag-diamond-repair-relevant-field-resource"
+  ],
+  "seeds": [
+    7
+  ],
+  "policies": [
+    "full_restart",
+    "selective_recovery"
+  ],
+  "planned_pairs": 72,
+  "backend": "real-model",
+  "model": "api-muse-glimmer-30b",
+  "prompt_version": "stateguard-llm-v3",
+  "max_attempts": 3,
+  "request_interval_seconds": 5.0,
+  "max_total_tokens": 650000,
+  "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "host_platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+  "seed_note": "Seeds pin fault schedules and policy order, not model sampling.",
+  "cost_note": "Real-model tokens use provider usage; deterministic tokens are simulated units.",
+  "policy_order_note": "Policy order rotates by seed to reduce time-of-run confounding.",
+  "scenarios": [
+    {
+      "id": "dag-chain-repair-none-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-repair-none-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-repair-none-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-chain-repair-unrelated-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-unrelated-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-unrelated-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-shared-budget-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-shared-budget-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-shared-budget-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-relevant-field-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-relevant-field-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-chain-repair-relevant-field-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "chain",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-none-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-none-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-none-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-unrelated-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-unrelated-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-unrelated-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-shared-budget-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-shared-budget-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-shared-budget-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-relevant-field-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-relevant-field-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-fan-out-repair-relevant-field-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "fan_out",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-none-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-repair-none-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-repair-none-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "dag-diamond-repair-unrelated-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-unrelated-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-unrelated-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-02",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "deploy.change_ticket",
+          "value": "TKT-1",
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "deploy.change_ticket": "TKT-1"
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-shared-budget-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-shared-budget-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-shared-budget-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-03",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "resources.cpu_budget",
+          "value": 7,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "resources.cpu_budget": 7
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-relevant-field-config",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-db-port-3306",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "config",
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-relevant-field-dependency",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    },
+    {
+      "id": "dag-diamond-repair-relevant-field-resource",
+      "cohort": "primary",
+      "task_id": "graph-repair-04",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "diamond",
+      "topology_definition": {
+        "agent_count": 5,
+        "depth": 4,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "review": [
+            "dependency",
+            "resource"
+          ],
+          "planner": [
+            "review"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [
+        {
+          "key": "api.replicas",
+          "value": 3,
+          "actor": "admin",
+          "expected_old_value": null,
+          "expected_before_version": null
+        }
+      ],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "review",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {
+          "api.replicas": 3
+        }
+      }
+    }
+  ]
+}

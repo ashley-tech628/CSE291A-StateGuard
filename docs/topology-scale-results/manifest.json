@@ -1,0 +1,1206 @@
+{
+  "suite_version": "phase2-scale-main-v1",
+  "suite_sha256": "976d89edd155e28d018383f48a7f9cd6f355bd1b370acece528f5ab9d10f78ea",
+  "source_commit": "de5c70cfc2a2fd125e25e1033ff8d8936c1498ff",
+  "source_dirty": false,
+  "event_boundary": "after_initial_execution_or_block_before_recovery",
+  "scenario_ids": [
+    "scale-chain-4-dependency",
+    "scale-chain-4-resource",
+    "scale-chain-6-dependency",
+    "scale-chain-6-resource",
+    "scale-chain-8-dependency",
+    "scale-chain-8-resource",
+    "scale-chain-10-dependency",
+    "scale-chain-10-resource",
+    "scale-chain-12-dependency",
+    "scale-chain-12-resource",
+    "scale-fanout-4-dependency",
+    "scale-fanout-4-resource",
+    "scale-fanout-6-dependency",
+    "scale-fanout-6-resource",
+    "scale-fanout-8-dependency",
+    "scale-fanout-8-resource",
+    "scale-fanout-10-dependency",
+    "scale-fanout-10-resource",
+    "scale-fanout-12-dependency",
+    "scale-fanout-12-resource"
+  ],
+  "seeds": [
+    7,
+    11,
+    19,
+    23,
+    29
+  ],
+  "policies": [
+    "no_recovery",
+    "full_restart",
+    "always_verify",
+    "dependency_only",
+    "selective_recovery"
+  ],
+  "planned_pairs": 500,
+  "backend": "real-model",
+  "model": "api-glm-5.3-flash",
+  "max_attempts": 2,
+  "request_interval_seconds": 5.0,
+  "max_total_tokens": 5000000,
+  "python_version": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "host_platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+  "seed_note": "Seeds pin fault schedules and policy order, not model sampling.",
+  "cost_note": "Real-model tokens use provider usage; deterministic tokens are simulated units.",
+  "policy_order_note": "Policy order rotates by seed to reduce time-of-run confounding.",
+  "scenarios": [
+    {
+      "id": "scale-chain-4-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-chain-4",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-4-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-chain-4",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 4,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "planner": [
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-6-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-chain-6",
+      "topology_definition": {
+        "agent_count": 6,
+        "depth": 6,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "planner": [
+            "handoff-02"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-6-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-chain-6",
+      "topology_definition": {
+        "agent_count": 6,
+        "depth": 6,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "planner": [
+            "handoff-02"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-8-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-chain-8",
+      "topology_definition": {
+        "agent_count": 8,
+        "depth": 8,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "handoff-03": [
+            "handoff-02"
+          ],
+          "handoff-04": [
+            "handoff-03"
+          ],
+          "planner": [
+            "handoff-04"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "handoff-03",
+          "handoff-04",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-8-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-chain-8",
+      "topology_definition": {
+        "agent_count": 8,
+        "depth": 8,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "handoff-03": [
+            "handoff-02"
+          ],
+          "handoff-04": [
+            "handoff-03"
+          ],
+          "planner": [
+            "handoff-04"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "handoff-03",
+          "handoff-04",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-10-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-chain-10",
+      "topology_definition": {
+        "agent_count": 10,
+        "depth": 10,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "handoff-03": [
+            "handoff-02"
+          ],
+          "handoff-04": [
+            "handoff-03"
+          ],
+          "handoff-05": [
+            "handoff-04"
+          ],
+          "handoff-06": [
+            "handoff-05"
+          ],
+          "planner": [
+            "handoff-06"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "handoff-03",
+          "handoff-04",
+          "handoff-05",
+          "handoff-06",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-10-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-chain-10",
+      "topology_definition": {
+        "agent_count": 10,
+        "depth": 10,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "handoff-03": [
+            "handoff-02"
+          ],
+          "handoff-04": [
+            "handoff-03"
+          ],
+          "handoff-05": [
+            "handoff-04"
+          ],
+          "handoff-06": [
+            "handoff-05"
+          ],
+          "planner": [
+            "handoff-06"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "handoff-03",
+          "handoff-04",
+          "handoff-05",
+          "handoff-06",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-12-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-chain-12",
+      "topology_definition": {
+        "agent_count": 12,
+        "depth": 12,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "handoff-03": [
+            "handoff-02"
+          ],
+          "handoff-04": [
+            "handoff-03"
+          ],
+          "handoff-05": [
+            "handoff-04"
+          ],
+          "handoff-06": [
+            "handoff-05"
+          ],
+          "handoff-07": [
+            "handoff-06"
+          ],
+          "handoff-08": [
+            "handoff-07"
+          ],
+          "planner": [
+            "handoff-08"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "handoff-03",
+          "handoff-04",
+          "handoff-05",
+          "handoff-06",
+          "handoff-07",
+          "handoff-08",
+          "planner"
+        ],
+        "reused": [
+          "config"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-chain-12-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-chain-12",
+      "topology_definition": {
+        "agent_count": 12,
+        "depth": 12,
+        "max_layer_width": 1,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "dependency"
+          ],
+          "handoff-01": [
+            "resource"
+          ],
+          "handoff-02": [
+            "handoff-01"
+          ],
+          "handoff-03": [
+            "handoff-02"
+          ],
+          "handoff-04": [
+            "handoff-03"
+          ],
+          "handoff-05": [
+            "handoff-04"
+          ],
+          "handoff-06": [
+            "handoff-05"
+          ],
+          "handoff-07": [
+            "handoff-06"
+          ],
+          "handoff-08": [
+            "handoff-07"
+          ],
+          "planner": [
+            "handoff-08"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "handoff-01",
+          "handoff-02",
+          "handoff-03",
+          "handoff-04",
+          "handoff-05",
+          "handoff-06",
+          "handoff-07",
+          "handoff-08",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-4-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-fanout-4",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-4-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-fanout-4",
+      "topology_definition": {
+        "agent_count": 4,
+        "depth": 3,
+        "max_layer_width": 2,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-6-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-fanout-6",
+      "topology_definition": {
+        "agent_count": 6,
+        "depth": 3,
+        "max_layer_width": 4,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource",
+          "resource-01",
+          "resource-02"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-6-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-fanout-6",
+      "topology_definition": {
+        "agent_count": 6,
+        "depth": 3,
+        "max_layer_width": 4,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource-01",
+          "resource-02"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-8-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-fanout-8",
+      "topology_definition": {
+        "agent_count": 8,
+        "depth": 3,
+        "max_layer_width": 6,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "resource-03": [
+            "config"
+          ],
+          "resource-04": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02",
+            "resource-03",
+            "resource-04"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource",
+          "resource-01",
+          "resource-02",
+          "resource-03",
+          "resource-04"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-8-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-fanout-8",
+      "topology_definition": {
+        "agent_count": 8,
+        "depth": 3,
+        "max_layer_width": 6,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "resource-03": [
+            "config"
+          ],
+          "resource-04": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02",
+            "resource-03",
+            "resource-04"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource-01",
+          "resource-02",
+          "resource-03",
+          "resource-04"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-10-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-fanout-10",
+      "topology_definition": {
+        "agent_count": 10,
+        "depth": 3,
+        "max_layer_width": 8,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "resource-03": [
+            "config"
+          ],
+          "resource-04": [
+            "config"
+          ],
+          "resource-05": [
+            "config"
+          ],
+          "resource-06": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02",
+            "resource-03",
+            "resource-04",
+            "resource-05",
+            "resource-06"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource",
+          "resource-01",
+          "resource-02",
+          "resource-03",
+          "resource-04",
+          "resource-05",
+          "resource-06"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-10-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-fanout-10",
+      "topology_definition": {
+        "agent_count": 10,
+        "depth": 3,
+        "max_layer_width": 8,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "resource-03": [
+            "config"
+          ],
+          "resource-04": [
+            "config"
+          ],
+          "resource-05": [
+            "config"
+          ],
+          "resource-06": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02",
+            "resource-03",
+            "resource-04",
+            "resource-05",
+            "resource-06"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource-01",
+          "resource-02",
+          "resource-03",
+          "resource-04",
+          "resource-05",
+          "resource-06"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-12-dependency",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "stale-protocol-superseded-doc",
+      "topology": "scale-fanout-12",
+      "topology_definition": {
+        "agent_count": 12,
+        "depth": 3,
+        "max_layer_width": 10,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "resource-03": [
+            "config"
+          ],
+          "resource-04": [
+            "config"
+          ],
+          "resource-05": [
+            "config"
+          ],
+          "resource-06": [
+            "config"
+          ],
+          "resource-07": [
+            "config"
+          ],
+          "resource-08": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02",
+            "resource-03",
+            "resource-04",
+            "resource-05",
+            "resource-06",
+            "resource-07",
+            "resource-08"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "dependency",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "resource",
+          "resource-01",
+          "resource-02",
+          "resource-03",
+          "resource-04",
+          "resource-05",
+          "resource-06",
+          "resource-07",
+          "resource-08"
+        ],
+        "preserved": {}
+      }
+    },
+    {
+      "id": "scale-fanout-12-resource",
+      "cohort": "primary",
+      "task_id": "graph-deploy-01",
+      "case_id": "incorrect-resource-budget-verdict",
+      "topology": "scale-fanout-12",
+      "topology_definition": {
+        "agent_count": 12,
+        "depth": 3,
+        "max_layer_width": 10,
+        "parents": {
+          "config": [],
+          "dependency": [
+            "config"
+          ],
+          "resource": [
+            "config"
+          ],
+          "resource-01": [
+            "config"
+          ],
+          "resource-02": [
+            "config"
+          ],
+          "resource-03": [
+            "config"
+          ],
+          "resource-04": [
+            "config"
+          ],
+          "resource-05": [
+            "config"
+          ],
+          "resource-06": [
+            "config"
+          ],
+          "resource-07": [
+            "config"
+          ],
+          "resource-08": [
+            "config"
+          ],
+          "planner": [
+            "dependency",
+            "resource",
+            "resource-01",
+            "resource-02",
+            "resource-03",
+            "resource-04",
+            "resource-05",
+            "resource-06",
+            "resource-07",
+            "resource-08"
+          ]
+        },
+        "scheduling": "serial"
+      },
+      "tool_fault": null,
+      "external_updates": [],
+      "oracle": {
+        "status": "complete",
+        "recomputed": [
+          "resource",
+          "planner"
+        ],
+        "reused": [
+          "config",
+          "dependency",
+          "resource-01",
+          "resource-02",
+          "resource-03",
+          "resource-04",
+          "resource-05",
+          "resource-06",
+          "resource-07",
+          "resource-08"
+        ],
+        "preserved": {}
+      }
+    }
+  ]
+}

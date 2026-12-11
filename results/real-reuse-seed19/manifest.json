@@ -1,0 +1,33 @@
+{
+  "source_commit": "0704f7f88db0fd52f1cff82b6e56c76c3f5a9659",
+  "source_dirty": false,
+  "suite_sha256": "b61cda2052fb58b15c5fd64c66724f6b421826601fa913036b63871d39937ac5",
+  "suite_version": "phase2-observable-verifier-v1",
+  "prompt_version": "stateguard-llm-v3",
+  "model_alias": "api-glm-5.3-flash",
+  "conditions": [
+    "provenance_reuse",
+    "no_result_reuse"
+  ],
+  "seeds": [
+    19
+  ],
+  "scenario_ids": [
+    "dag-chain-deploy-none-config",
+    "dag-chain-deploy-none-resource",
+    "dag-chain-deploy-relevant-field-config",
+    "dag-chain-deploy-relevant-field-resource",
+    "dag-fan-out-deploy-none-config",
+    "dag-fan-out-deploy-none-resource",
+    "dag-fan-out-deploy-relevant-field-config",
+    "dag-fan-out-deploy-relevant-field-resource",
+    "dag-diamond-deploy-none-config",
+    "dag-diamond-deploy-none-resource",
+    "dag-diamond-deploy-relevant-field-config",
+    "dag-diamond-deploy-relevant-field-resource"
+  ],
+  "planned_pairs": 24,
+  "request_interval_seconds": 5.0,
+  "max_attempts": 3,
+  "effect_definition": "Only graph-guided result reuse is disabled; provenance safety preflight and field-version checks stay enabled."
+}

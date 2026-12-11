@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "planned_pairs": 500,
+  "recorded_pairs": 500,
+  "actual_tokens_recorded": 3382922,
+  "fault_model_calls_recorded": 5733,
+  "stop_reason": null,
+  "failures": []
+}
